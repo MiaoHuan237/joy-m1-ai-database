@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "joy-m1"
+version = "0.1.0"
+description = "Local M1 source registry and guarded candidate validation"
+requires-python = ">=3.9"
+dependencies = ["jsonschema>=4.23,<5", "pypdf>=5,<7"]
+
+[project.scripts]
+joy-m1 = "joy_m1.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

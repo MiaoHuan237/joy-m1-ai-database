@@ -1,0 +1,372 @@
+"""Guarded local storage. No publication, remote database, or M2 fallback."""
+import fcntl
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import stat
+from contextlib import contextmanager
+from uuid import uuid4
+
+from jsonschema import Draft202012Validator
+from pypdf import PdfReader
+
+ROOT = Path('/Users/miaohuanjoy/Desktop/joy-m1-ai-database')
+EXPECTED = ('M1 Quick Drill-定积分题目.pdf', '定积分答案1.pdf', '定积分答案2.pdf')
+CHECKS = ('mapping', 'boundaries', 'subquestions', 'math', 'assets', 'answers', 'printed_pages', 'reading_order')
+
+
+class SafetyError(ValueError):
+    """Fail closed on unknown identity, unsafe path, or missing evidence."""
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode()
+
+
+class Store:
+    def __init__(self, root=ROOT):
+        self.root = Path(os.path.abspath(root))
+        if not self.root.is_relative_to(ROOT) or ROOT.resolve() != ROOT:
+            raise SafetyError('M1 root must remain inside the authorized project')
+        self.path('.')
+
+    def path(self, name, write=False):
+        p = Path(name)
+        p = Path(os.path.abspath(p if p.is_absolute() else self.root / p))
+        if not p.is_relative_to(self.root):
+            raise SafetyError('Path outside this M1 store')
+        # Reject links on every component, including dangling symlinks.
+        for part in (p, *p.parents):
+            if part.is_symlink():
+                raise SafetyError('Symbolic links are forbidden')
+            if part.exists():
+                st = part.stat()
+                if stat.S_ISREG(st.st_mode) and st.st_nlink != 1:
+                    raise SafetyError('Hard links are forbidden')
+                if not stat.S_ISREG(st.st_mode) and not stat.S_ISDIR(st.st_mode):
+                    raise SafetyError('Only regular files/directories are allowed')
+        if write:
+            rel = p.relative_to(self.root)
+            if not rel.parts or rel.parts[0] not in ('data', 'exports', 'backups'):
+                raise SafetyError('Writes allowed only in data, exports, backups; never releases')
+        return p
+
+    def read(self, name):
+        return self.path(name).read_bytes()
+
+    def json(self, name):
+        return json.loads(self.read(name))
+
+    def write(self, name, data, replace=False):
+        p = self.path(name, write=True)
+        p.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        if p.exists() and not replace:
+            if self.read(p) == data:
+                return p
+            raise SafetyError('Refusing to overwrite different content: ' + str(p))
+        tmp = self.path(p.parent / ('.tmp-' + uuid4().hex), write=True)
+        try:
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(data); stream.flush(); os.fsync(stream.fileno())
+            self.path(p, write=True)
+            if p.exists() and not replace:
+                raise SafetyError('Destination appeared during write')
+            os.replace(tmp, p)
+        finally:
+            if tmp.exists(): tmp.unlink()
+        return p
+
+    @contextmanager
+    def lock(self):
+        p = self.path('data/state/m1.lock', write=True)
+        p.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        fd = os.open(p, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, 'r+') as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+            yield
+
+    def registry(self):
+        p = self.path('data/state/registry.json')
+        return self.json(p) if p.exists() else []
+
+    def register(self, filename):
+        p = self.path(filename)
+        if p.parent != self.root / 'data/inbox' or p.name not in EXPECTED:
+            raise SafetyError('Only the three authorized chapter files in data/inbox may be registered')
+        data = self.read(p)
+        if not data.startswith(b'%PDF-'):
+            raise SafetyError('Not a PDF')
+        try:
+            pdf = PdfReader(io.BytesIO(data), strict=True)
+            if pdf.is_encrypted: raise SafetyError('Encrypted PDF requires review')
+            pages = len(pdf.pages)
+        except Exception as exc:
+            raise SafetyError('Unreadable PDF: ' + str(exc)) from exc
+        if pages < 1: raise SafetyError('Empty PDF')
+        sha = digest(data)
+        entry = {'file_name':p.name, 'origin_path':str(p), 'sha256':sha,
+                 'raw_path':f'data/raw/{sha}.pdf', 'page_count':pages,
+                 'role':'questions' if p.name == EXPECTED[0] else 'source_answers'}
+        with self.lock():
+            registry = self.registry()
+            for previous in registry:
+                if previous['file_name'] == p.name:
+                    if previous['sha256'] != sha:
+                        raise SafetyError('Changed source identity; preserve old registration and review')
+                    if digest(self.read(previous['raw_path'])) != sha:
+                        raise SafetyError('Stored raw source corrupted')
+                    return previous
+                if previous['sha256'] == sha:
+                    raise SafetyError('Same bytes assigned to different source roles')
+            self.write(entry['raw_path'], data)
+            self.write('data/state/registry.json', encode(registry + [entry]), replace=True)
+        return entry
+
+    def _sources(self):
+        entries = self.registry()
+        by_hash = {}
+        for entry in entries:
+            if not entry['raw_path'].startswith('data/raw/'):
+                raise SafetyError('Invalid raw location')
+            if digest(self.read(entry['raw_path'])) != entry['sha256']:
+                raise SafetyError('Source hash mismatch')
+            if entry['sha256'] in by_hash:
+                raise SafetyError('Duplicate source identity')
+            by_hash[entry['sha256']] = entry
+        return by_hash
+
+    def validate(self, batch_path, review_path=None):
+        try:
+            return self._validate(self.read(batch_path), self.read('config/intake-scope.json'),
+                                  self.read(review_path) if review_path is not None else None)
+        except (OSError, ValueError, TypeError) as exc:
+            return {'errors':[{'record_id':None,'code':'E_INPUT','severity':'ERROR','message':str(exc)}],
+                    'review_needed':[], 'warnings':[], 'can_accept':False}
+
+    def _validate(self, data, scope_bytes, review_bytes):
+        """Validate immutable input snapshots; used both at intake and on every read."""
+        errors, reviews, warnings = [], [], []
+        def issue(code, message, qid=None, severity='ERROR'):
+            item={'record_id':qid,'code':code,'severity':severity,'message':message}
+            {'ERROR':errors,'REVIEW':reviews,'WARNING':warnings}[severity].append(item)
+        try:
+            batch=json.loads(data)
+            scope=json.loads(scope_bytes)
+            sources=self._sources()
+            schema=self.json('config/question.schema.json')
+            validator=Draft202012Validator(schema)
+            taxonomy=self.json('config/taxonomy.json')['canonical_ids']
+            records=batch['records']; part=batch['part']; source=batch['source']
+            source_schema = {
+                'type':'object',
+                'required':['source_id','subject','source_title','source_type','edition','publisher','publication_year','language','notes'],
+                'properties': {
+                    'source_id':{'const':'m1qd'}, 'subject':{'const':'M1'},
+                    'source_title':{'const':'M1 Quick Drill'}, 'source_type':{'const':'textbook'},
+                    'edition':{'type':['string','null']}, 'publisher':{'type':['string','null']},
+                    'publication_year':{'type':['integer','null'],'minimum':1000,'maximum':9999},
+                    'language':{'type':'string','minLength':1}, 'notes':{'type':['string','null']}}}
+            if batch.get('subject') != 'M1' or not Draft202012Validator(source_schema).is_valid(source):
+                issue('E002','Incomplete or invalid M1 logical source registration')
+            if any(source.get(k) is None for k in ('edition','publisher','publication_year','notes')):
+                issue('W001','Source metadata is incomplete',severity='WARNING')
+            if not isinstance(part.get('source_chapter'),str) or not part['source_chapter'].strip():
+                issue('R002','Part chapter is unknown',severity='REVIEW')
+            if 'notes' not in part or (part['notes'] is not None and not isinstance(part['notes'],str)):
+                issue('E013','Part notes field missing or invalid')
+            if not isinstance(records,list) or not records:
+                raise SafetyError('Empty or invalid record list')
+            source_hash=part['file_sha256']; registered=sources.get(source_hash)
+            if not registered or registered['role'] != 'questions':
+                raise SafetyError('Unregistered question source')
+            if part.get('file_name') != registered['file_name']:
+                issue('E013','Part file name does not match registered source')
+            if type(part['page_count']) is not int or part['page_count'] != registered['page_count']:
+                issue('E006','Part page count differs from actual PDF')
+            if type(part['part_order']) is not int or part['part_order'] < 1 or part['source_part_id'] != f"m1qd-ch{part['part_order']:02d}" or part['source_id'] != 'm1qd':
+                issue('E014','Part identity/order mismatch')
+            ids=[]; texts=set(); positions=[]
+            for index,q in enumerate(records,1):
+                qid=q.get('question_id'); ids.append(qid)
+                structural=list(validator.iter_errors(q))
+                for error in structural: issue('E012',error.message,qid)
+                if structural: continue
+                if qid != f"{part['source_part_id']}-{index:06d}": issue('E011','IDs must follow complete chapter reading order',qid)
+                if q['source_id'] != 'm1qd' or q['source_part_id'] != part['source_part_id']: issue('E015','Source foreign key mismatch',qid)
+                if q['source_chapter'] != part['source_chapter'] or not q['source_chapter']: issue('R002','Source chapter unresolved',qid,'REVIEW')
+                if q['canonical_chapter_id'] not in taxonomy: issue('R001','Canonical mapping unresolved',qid,'REVIEW')
+                if not 1 <= q['pdf_page_start'] <= q['pdf_page_end'] <= part['page_count']: issue('E006','Invalid PDF range',qid)
+                positions.append(q['pdf_page_start'])
+                if (q['printed_page_start'] is None) != (q['printed_page_end'] is None): issue('R006','Inconsistent printed pages',qid,'REVIEW')
+                if not q['question_text_raw'].strip() or '[UNREADABLE]' in q['question_text_raw']: issue('R004','Unresolved question text',qid,'REVIEW')
+                if q['question_text_raw'] in texts: issue('E008','Duplicate question text',qid)
+                texts.add(q['question_text_raw'])
+                if q['status'] != 'reviewed': issue('R005','Record has not completed review',qid,'REVIEW')
+                if q['answer'] is not None or q['solution'] is not None: issue('E_ANSWER','Keep typed answers/independent solutions in provenance sidecar',qid)
+                prov=batch['provenance'][qid]
+                if not all(k in prov for k in ('answers','assets','independent_solution','adaptations','joy_topics','marks')):
+                    issue('E_PROVENANCE','Incomplete content separation',qid)
+                # Content stays data; paths are resolved by the guarded store, never executed.
+                asset_refs={a['reference'] for a in q['assets']}
+                if set(prov['assets']) != asset_refs: issue('E009','Asset provenance mismatch',qid)
+                for asset in q['assets']:
+                    if not q['pdf_page_start'] <= asset['pdf_page'] <= q['pdf_page_end']: issue('E009','Asset outside question pages',qid)
+                    binding=prov['assets'][asset['reference']]
+                    if binding['source_sha256'] != source_hash: issue('E009','Asset bound to different source',qid)
+                    ref=asset['reference']
+                    if not ref.startswith('data/raw/'): issue('E009','Assets must be project raw files',qid)
+                    if digest(self.read(ref)) != binding['sha256']: issue('E009','Asset bytes changed',qid)
+                for answer in prov['answers']:
+                    entry=sources.get(answer.get('sha256'))
+                    if answer.get('kind') not in ('source_final_answer','source_partial_solution','source_full_solution') or not isinstance(answer.get('text'),str) or not answer['text'].strip():
+                        issue('E_ANSWER','Invalid source answer kind/text',qid)
+                    if not entry or entry['role'] != 'source_answers' or type(answer.get('pdf_page')) is not int or not 1 <= answer['pdf_page'] <= entry['page_count']:
+                        issue('E_ANSWER','Answer source/page missing',qid)
+                if q['difficulty'] is None or not prov['answers'] or prov['marks'] is None:
+                    issue('W004','Difficulty, marks or source answer absent',qid,'WARNING')
+            if positions != sorted(positions): issue('E011','Reading order page reversal')
+            if len(set(ids)) != len(ids): issue('E008','Duplicate question IDs')
+            if set(batch['provenance']) != set(ids): issue('E_PROVENANCE','Orphan or missing sidecar')
+            actual_hashes={e['file_name']:e['sha256'] for e in sources.values()}
+            if scope.get('subject') != 'M1' or scope.get('status') != 'ready' or scope.get('authorization_type') != 'delegated_candidate_execution' or scope.get('release_authorized') is not False:
+                issue('R_SCOPE','Delegated candidate scope not ready',severity='REVIEW')
+            if set(actual_hashes) != set(EXPECTED) or scope.get('source_hashes') != actual_hashes or scope.get('question_ids') != ids or scope.get('source_part_id') != part['source_part_id']:
+                issue('R_SCOPE','File identities and complete question range not bound to scope',severity='REVIEW')
+            if review_bytes is None:
+                issue('R_REVIEW','Independent review is required',severity='REVIEW')
+            else:
+                review=json.loads(review_bytes)
+                if review.get('kind') != 'independent_review' or not review.get('reviewer') or not batch.get('transcriber') or review['reviewer'] == batch['transcriber']:
+                    issue('R_REVIEW','Independent reviewer identity absent or same as transcriber',severity='REVIEW')
+                if review.get('batch_sha256') != digest(data) or review.get('scope_sha256') != digest(scope_bytes):
+                    issue('R_REVIEW','Review does not match exact batch and scope bytes',severity='REVIEW')
+                if review.get('findings') != [] or any(review.get('checks',{}).get(k) is not True for k in CHECKS):
+                    issue('R_REVIEW','Completeness checks/findings unresolved',severity='REVIEW')
+        except (KeyError, TypeError, ValueError, OSError) as exc:
+            issue('E_INPUT',str(exc))
+        return {'errors':errors,'review_needed':reviews,'warnings':warnings,'can_accept':not errors and not reviews}
+
+    def accept(self, batch_path, review_path):
+        with self.lock():
+            batch_bytes=self.read(batch_path)
+            scope_bytes=self.read('config/intake-scope.json')
+            review_bytes=self.read(review_path)
+            report=self._validate(batch_bytes,scope_bytes,review_bytes)
+            if not report['can_accept']: raise SafetyError(json.dumps(report,ensure_ascii=False))
+            batch=json.loads(batch_bytes)
+            batch_sha=digest(batch_bytes)
+            target=f'data/candidates/{batch_sha}.json'
+            if self.path(target).exists():
+                self.query('candidate')
+                return self.path(target)
+            existing={q['question_id'] for q in self.query('candidate')['records']}
+            if existing.intersection(q['question_id'] for q in batch['records']):
+                raise SafetyError('Existing identity changed: stage a revision, never overwrite candidate')
+            package={'subject':'M1','authorization_type':'delegated_candidate_execution',
+                     'batch':batch,'batch_sha256':batch_sha,'batch_bytes':batch_bytes.decode(),
+                     'review':json.loads(review_bytes),'scope':json.loads(scope_bytes),
+                     'scope_bytes':scope_bytes.decode(), 'validation':report}
+            return self.write(target,encode(package))
+
+    def query(self, dataset='formal', search=None):
+        if dataset not in ('formal','candidate'): raise SafetyError('Unknown dataset')
+        if dataset == 'formal':
+            release=self.path('releases/current.json')
+            if not release.exists():
+                return {'subject':'M1','dataset':'formal','status':'no_formal_release','complete_questions':0,'subquestions':0,'records':[],'provenance':{}}
+            raise SafetyError('Formal release reader requires a separately approved release contract; no fallback')
+        self._sources()
+        records=[]; provenance={}; source_parts={}; seen=set()
+        directory=self.path('data/candidates')
+        for p in sorted(directory.glob('*.json')):
+            package=self.json(p); batch=package['batch']
+            if package['subject'] != 'M1' or batch['subject'] != 'M1' or digest(package['batch_bytes'].encode()) != package['batch_sha256'] or json.loads(package['batch_bytes']) != batch:
+                raise SafetyError('Invalid candidate identity')
+            if package['review']['batch_sha256'] != package['batch_sha256'] or package['review']['scope_sha256'] != digest(package['scope_bytes'].encode()) or json.loads(package['scope_bytes']) != package['scope']:
+                raise SafetyError('Candidate review binding changed')
+            report=self._validate(package['batch_bytes'].encode(),package['scope_bytes'].encode(),encode(package['review']))
+            if not report['can_accept']:
+                raise SafetyError('Stored candidate no longer meets source/review contract: ' + json.dumps(report,ensure_ascii=False))
+            for q in batch['records']:
+                qid=q['question_id']
+                if qid in seen: raise SafetyError('Duplicate stored question identity')
+                seen.add(qid)
+                for ref,binding in batch['provenance'][qid]['assets'].items():
+                    if digest(self.read(ref)) != binding['sha256']: raise SafetyError('Asset changed')
+                if search is None or search in qid or search in q['question_text_raw']:
+                    records.append(q); provenance[qid]=batch['provenance'][qid]
+                    source_parts[batch['part']['source_part_id']]=batch['part']
+        return {'subject':'M1','dataset':'candidate','status':'unpublished_candidates',
+                'complete_questions':len(records),'subquestions':sum(len(q['subquestion_labels']) for q in records),
+                'records':records,'provenance':provenance,'source_parts':source_parts}
+
+    def check(self):
+        sources=self._sources()
+        missing=[n for n in EXPECTED if n not in {s['file_name'] for s in sources.values()}]
+        candidate=self.query('candidate')
+        return {'subject':'M1','root':str(self.root),'formal':self.query()['status'],
+                'registered_files':len(sources),'missing_files':missing,
+                'candidate_complete_questions':candidate['complete_questions'],
+                'candidate_subquestions':candidate['subquestions'],
+                'scope_status':self.json('config/intake-scope.json')['status']}
+
+    def export(self, output, dataset='formal'):
+        p=self.path(output,write=True)
+        if not p.is_relative_to(self.root/'exports'): raise SafetyError('Export must be under exports/')
+        return self.write(p,encode(self.query(dataset)))
+
+    @staticmethod
+    def _tag(tag):
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,79}',tag): raise SafetyError('Invalid backup name')
+
+    def backup(self, tag):
+        self._tag(tag)
+        with self.lock():
+            self.check()
+            target=self.path('backups/'+tag,write=True)
+            if target.exists(): raise SafetyError('Backup already exists')
+            files=[]
+            for folder in ('config','data/raw','data/staging','data/candidates'):
+                for p in sorted(self.path(folder).rglob('*')):
+                    self.path(p)
+                    if p.is_file(): files.append(p)
+            registry=self.path('data/state/registry.json')
+            if registry.exists(): files.append(registry)
+            # Read and validate everything before creating the destination.
+            contents={str(p.relative_to(self.root)):self.read(p) for p in files}
+            target.mkdir(parents=True,mode=0o700)
+            for rel,data in contents.items(): self.write(target/rel,data)
+            self.write(target/'manifest.json',encode({'subject':'M1','kind':'candidate-recovery-not-release',
+                'files':[{'path':rel,'sha256':digest(data)} for rel,data in contents.items()]}))
+            return target
+
+    def restore(self, backup, tag):
+        self._tag(tag)
+        with self.lock():
+            source=self.path(backup)
+            if not source.is_relative_to(self.root/'backups'): raise SafetyError('Restore source must be a local backup')
+            manifest=self.json(source/'manifest.json')
+            if manifest.get('subject') != 'M1' or manifest.get('kind') != 'candidate-recovery-not-release': raise SafetyError('Not M1 candidate recovery')
+            contents={}
+            for item in manifest['files']:
+                rel=Path(item['path'])
+                if rel.is_absolute() or '..' in rel.parts or str(rel) in contents or not (str(rel).startswith(('config/','data/raw/','data/staging/','data/candidates/')) or str(rel)=='data/state/registry.json'):
+                    raise SafetyError('Unsafe recovery entry')
+                data=self.read(source/rel)
+                if digest(data) != item['sha256']: raise SafetyError('Backup hash mismatch')
+                contents[str(rel)]=data
+            target=self.path('backups/restored/'+tag,write=True)
+            if target.exists(): raise SafetyError('Restore never overwrites an existing directory')
+            target.mkdir(parents=True,mode=0o700)
+            for rel,data in contents.items(): self.write(target/rel,data)
+            for rel,data in contents.items():
+                if self.read(target/rel) != data: raise SafetyError('Restore read-back mismatch')
+            return target

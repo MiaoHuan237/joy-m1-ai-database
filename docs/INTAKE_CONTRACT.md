@@ -1,0 +1,29 @@
+# 首章候选实施补充（不改变 question schema 0.3.0）
+
+历史合同 v1.1 原文见 docs/history/docs/INGESTION_STANDARD.md。历史文档中的阶段、章号、PASS、估计题数和下一步均仅是历史证据。当前任务以用户 2026-10-30 要求及本补充为准。旧项目没有可复用代码、数据库或批准链。
+
+## 资料登记
+
+仅接受 data/inbox 中这三个确切文件名：M1 Quick Drill-定积分题目.pdf、定积分答案1.pdf、定积分答案2.pdf。读取 PDF 结构及实际页数，拒绝加密/空 PDF；原字节复制至 data/raw/<sha256>.pdf；登记原路径、角色、页数和 SHA。不同内容同名、不同角色相同内容均拒绝。登记只证明文件可读与身份，不证明教材真实性或正确映射。
+
+## 候选文件与边界
+
+data/staging 中 batch JSON 包含 subject=M1、source、part、records、provenance、transcriber。source 保存 v1.1 全部 logical registration 字段：source_id、subject、source_title、source_type、edition、publisher、publication_year、language、notes；未知 metadata 如实为 null。part 保存 file_name、notes，并明确原书 source_part_id、part_order、source_chapter、file_sha256、page_count。records 完全沿用旧 question schema，answer/solution 置 null，由 sidecar 区分来源答案和独立解析。
+
+provenance 按 question_id 键控，包含 answers、assets、independent_solution、adaptations、joy_topics、marks。answers 每项包括 kind（source_final_answer / source_partial_solution / source_full_solution）、text、sha256、pdf_page。assets 以 record 的 reference 为键，保存 sha256 与 source_sha256；图片原件或裁图放 data/raw，页码取 record 中 asset.pdf_page。独立解析与改编题不冒称来源答案。不缺原题即可明确保存空答案、空难度和空分值。
+
+config/intake-scope.json 只记录本轮委托执行，绝非逐批用户精确批准。当前 status=blocked_missing_sources、hashes/IDs 空，候选写入被关闭。取得三份原件并核验原书章号、全章题目边界、reading order、映射后，才将实际 SHA 与完整题 ID 列表写入 scope。不得以文件名或旧报告估计题数启用。先验证少量结构，再连续处理可用全章；完整边界未确认时不得分配最终 ID。
+
+当前 accept 接口按已确认的全章范围写入不可变候选批次；不完整、来源冲突或缺独立复核时保留 staging，不能靠减少 scope 掩盖缺题。候选修改须先重新复核，现有同 ID 不自动覆盖。future revisions 的发布合并不是本轮功能。
+
+独立复核 JSON 必须记录 kind=independent_review、reviewer（与 transcriber 不同）、精确 batch 原字节 SHA、scope 原字节 SHA、findings=[]，并对 mapping/boundaries/subquestions/math/assets/answers/printed_pages/reading_order 逐项 checks=true。复核者必须实际对照资料；这些 JSON 字段是审计证据，不是数字签名、权限系统，也不会证明填写者真实独立。工程测试仅验证门槛执行，不代替内容复核。结构/页码/来源/资产问题机械拒绝；语义、完整题边界、小问层级与图片归属由真实独立复核确认。
+
+## 查询、导出与恢复
+
+默认 formal 查询当前无正式库时返回 no_formal_release，绝不回退。正式 release 格式及 promotion 尚未建立，即使有人手工放入 releases/current.json 也报错，不擅自读取未批准数据。
+
+显式 candidate 查询/导出返回原题和 sidecar，计数区分完整题与小问标签数（嵌套标签含父标签，非叶子计分单元数）。导出只写 exports，拒绝覆盖不同内容。
+
+backup 备份 config、raw、staging、candidates 及独立登记状态，逐文件 SHA。恢复只到 backups/restored/<新名称>，逐文件校验、回读，不覆盖活动状态或正式库。该恢复包不是 release，也不含凭证、虚拟环境或整个旧 Git。代码/文档由本地 Git 保存。
+
+适用单用户本地工作目录；操作入口检查链接与越界并对自身写操作加锁，不是针对另一个同时恶意改变目录的本机进程设计的 OS 沙箱。不能以 CLI 保护代替文件系统权限。

@@ -1,0 +1,15 @@
+{
+  "subject": "M1",
+  "authorization_type": "delegated_candidate_execution",
+  "authorized_by": "user request in this chat, 2026-10-30",
+  "status": "blocked_missing_sources",
+  "expected_files": [
+    "M1 Quick Drill-定积分题目.pdf",
+    "定积分答案1.pdf",
+    "定积分答案2.pdf"
+  ],
+  "source_hashes": {},
+  "question_ids": [],
+  "source_part_id": null,
+  "release_authorized": false
+}

@@ -1,0 +1,37 @@
+{
+  "subject": "M1",
+  "target_exam_years": "2027 and later, annual recheck required",
+  "canonical_ids": [
+    "m1-fk-01-binomial-expansion",
+    "m1-fk-02-exponential-logarithmic-functions",
+    "m1-ca-03-derivative-of-a-function",
+    "m1-ca-04-differentiation-of-a-function",
+    "m1-ca-05-second-derivatives",
+    "m1-ca-06-applications-of-differentiation",
+    "m1-ca-07-indefinite-integration-and-applications",
+    "m1-ca-08-definite-integration-and-applications",
+    "m1-ca-09-trapezoidal-rule",
+    "m1-st-10-conditional-probability-bayes-theorem",
+    "m1-st-11-discrete-random-variables",
+    "m1-st-12-probability-distribution-expectation-variance",
+    "m1-st-13-binomial-distribution",
+    "m1-st-14-poisson-distribution",
+    "m1-st-15-applications-binomial-poisson",
+    "m1-st-16-normal-distribution-basics",
+    "m1-st-17-standardisation-normal-table",
+    "m1-st-18-applications-normal-distribution",
+    "m1-st-19-sampling-distribution-point-estimates",
+    "m1-st-20-confidence-interval-population-mean",
+    "m1-fl-21-inquiry-investigation"
+  ],
+  "joy_navigation": [
+    "基礎知識",
+    "微分",
+    "微分應用",
+    "積分與梯形法則",
+    "概率",
+    "隨機變量與分布",
+    "抽樣及估計"
+  ],
+  "fine_topics": []
+}

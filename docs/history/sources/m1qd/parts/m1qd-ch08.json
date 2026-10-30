@@ -1,0 +1,10 @@
+{
+  "source_part_id": "m1qd-ch08",
+  "source_id": "m1qd",
+  "part_order": 8,
+  "source_chapter": "Point Estimation and Confidence Interval / 點估計與置信區間",
+  "file_name": "M1 Quick Drill-点估计与置信区间.pdf",
+  "page_count": 32,
+  "file_hash": "sha256:e9dfe53edce1b2cf0db446e54bcfaf5d3af18342720e9f770e0a81c37d785ff4",
+  "notes": "A4 portrait, image-only chapter PDF. Printed pages 223-254 follow printed_page = pdf_page + 222. Companion solution PDFs observed for correspondence checks only: 点估计与置信区间甲部-M1_CH08_SOL.pdf (7 pages; sha256:7d8951374cd8bd34d39059d36fb5a8a91425aeaa5a0e1172ad37e5c85c8e7294) and 点估计和置信区间乙部MS-M1_CH_B4_SOL.pdf (10 pages; sha256:ad0b71d3671a4b868acb6a90bdcb1a6e9380c3ae14f0e9846da1060819e017a4). These companion files are not separate logical sources, source parts, or answer records."
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "original_path": "/Users/miaohuanjoy/Documents/Codex/2026-09-08/joy-m1-ai-database-joy-m2/outputs/Joy-M1-AI-Database/PROJECT_STATE.md",
+    "adopted_path": "docs/history/PROJECT_STATE.md",
+    "sha256": "eb3fe6a3f9000647e23b8eddcff0cf084a22c98fefdc1202ad4a79be822b6a81",
+    "use": "historical evidence only; no inherited approval"
+  },
+  {
+    "original_path": "/Users/miaohuanjoy/Documents/Codex/2026-09-08/joy-m1-ai-database-joy-m2/outputs/Joy-M1-AI-Database/README.md",
+    "adopted_path": "docs/history/README.md",
+    "sha256": "f060236654f91b401ae9ef1085b8ba1ac850f82ee7c4877e009bd233c414c526",
+    "use": "historical evidence only; no inherited approval"
+  },
+  {
+    "original_path": "/Users/miaohuanjoy/Documents/Codex/2026-09-08/joy-m1-ai-database-joy-m2/outputs/Joy-M1-AI-Database/docs/DATA_SCHEMA.md",
+    "adopted_path": "docs/history/docs/DATA_SCHEMA.md",
+    "sha256": "33319879dd764918f93c45a190f73202cd61875ba20d9301900444230b16ec77",
+    "use": "historical evidence only; no inherited approval"
+  },
+  {
+    "original_path": "/Users/miaohuanjoy/Documents/Codex/2026-09-08/joy-m1-ai-database-joy-m2/outputs/Joy-M1-AI-Database/docs/INGESTION_STANDARD.md",
+    "adopted_path": "docs/history/docs/INGESTION_STANDARD.md",
+    "sha256": "36de97d12ab2c950e1bb572a9d26fe47ca67d2972617341c30181581ec455789",
+    "use": "historical evidence only; no inherited approval"
+  },
+  {
+    "original_path": "/Users/miaohuanjoy/Documents/Codex/2026-09-08/joy-m1-ai-database-joy-m2/outputs/Joy-M1-AI-Database/docs/M1_TAXONOMY.md",
+    "adopted_path": "docs/history/docs/M1_TAXONOMY.md",
+    "sha256": "e4a08fafc673f76a74bc8333ac5f6c1f8ac3c70c1a0de7209f8e05c8030ecf49",
+    "use": "historical evidence only; no inherited approval"
+  },
+  {
+    "original_path": "/Users/miaohuanjoy/Documents/Codex/2026-09-08/joy-m1-ai-database-joy-m2/outputs/Joy-M1-AI-Database/output/TASK_5A_M1QD_CH08_RECONNAISSANCE.md",
+    "adopted_path": "docs/history/output/TASK_5A_M1QD_CH08_RECONNAISSANCE.md",
+    "sha256": "10cc9fdcee6f9e0867a13a518e89446a9e5f7ac53a09ddd33feddcdb405e0ddd",
+    "use": "historical evidence only; no inherited approval"
+  },
+  {
+    "original_path": "/Users/miaohuanjoy/Documents/Codex/2026-09-08/joy-m1-ai-database-joy-m2/outputs/Joy-M1-AI-Database/sources/m1qd/parts/m1qd-ch08.json",
+    "adopted_path": "docs/history/sources/m1qd/parts/m1qd-ch08.json",
+    "sha256": "639a49371d7b8be45a61b77c7bb3710c2390d1799d6da4f42840335126802f6b",
+    "use": "historical evidence only; no inherited approval"
+  },
+  {
+    "original_path": "/Users/miaohuanjoy/Documents/Codex/2026-09-08/joy-m1-ai-database-joy-m2/outputs/Joy-M1-AI-Database/sources/m1qd/source.json",
+    "adopted_path": "docs/history/sources/m1qd/source.json",
+    "sha256": "6e5dc2e5a36199f78e289ef6528e7c9336493452c5552b95a582d10efbdb18ac",
+    "use": "historical evidence only; no inherited approval"
+  }
+]

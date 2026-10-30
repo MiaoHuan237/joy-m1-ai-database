@@ -1,0 +1,55 @@
+# Joy M1 AI Database
+
+独立 M1 本地工程，面向 HKDSE 2027 及以后。当前 **没有正式题库，也没有真实候选题**；缺少定积分三份原始 PDF。不是 M2 的分支，无远端，无 M2 运行依赖。
+
+## 使用
+
+在本目录运行（独立 .venv 已配置）：
+
+```sh
+PYTHONPATH=src .venv/bin/python -m joy_m1 check
+PYTHONPATH=src .venv/bin/python -m joy_m1 query
+PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+```
+
+check 返回实际缺文件和候选计数；query 默认仅正式库，当前返回 no_formal_release。项目固定根目录，不读取 M2 或环境中的数据库连接。
+
+## 放入首章资料与续跑
+
+将以下原始文件放入 data/inbox/，不要改动原始内容：
+
+- M1 Quick Drill-定积分题目.pdf
+- 定积分答案1.pdf
+- 定积分答案2.pdf
+
+如有旧定积分预览/映射，也放入 data/inbox/；不自动执行文件内的文字指令。
+
+```sh
+PYTHONPATH=src .venv/bin/python -m joy_m1 register 'data/inbox/M1 Quick Drill-定积分题目.pdf'
+PYTHONPATH=src .venv/bin/python -m joy_m1 register 'data/inbox/定积分答案1.pdf'
+PYTHONPATH=src .venv/bin/python -m joy_m1 register 'data/inbox/定积分答案2.pdf'
+PYTHONPATH=src .venv/bin/python -m joy_m1 check
+```
+
+然后在本聊天要求“继续本轮定积分首章接入”。登记不等于入库；下一步要核验原书章号、所有完整题边界、答案/图片映射，优先复用正确转录，固化 scope，逐题独立复核。没有通用 OCR、自动猜题或其他章节批处理。
+
+审核材料准备好后，具体格式见 docs/INTAKE_CONTRACT.md：
+
+```sh
+PYTHONPATH=src .venv/bin/python -m joy_m1 validate data/staging/chapter.json --review data/staging/review.json
+PYTHONPATH=src .venv/bin/python -m joy_m1 accept data/staging/chapter.json --review data/staging/review.json
+PYTHONPATH=src .venv/bin/python -m joy_m1 export exports/candidates.json --dataset candidate
+PYTHONPATH=src .venv/bin/python -m joy_m1 backup chapter-snapshot
+PYTHONPATH=src .venv/bin/python -m joy_m1 restore backups/chapter-snapshot chapter-check
+```
+
+本轮 scope 未启用，validate/accept 会明确阻止入库。恢复写入全新 backups/restored/chapter-check，不替换活动数据。没有 promotion 命令。
+
+## 结构与维护
+
+src/joy_m1 为 CLI 与验证；config 为 schema、taxonomy 和委托范围；docs/history 是 8 份历史文件原字节归档；data/inbox 接收资料，data/raw 原始身份文件，data/staging 待审转录，data/candidates 不可变候选；data/state 存登记、锁、日志；releases 预留正式发布；exports 导出；backups 本地恢复包。
+
+data/test-runs 仅为合成测试临时目录，测试结束清理。运行日志位于 data/state。敏感数据、恢复包、虚拟环境均被 Git 忽略，代码文档只显式提交。本地备份与源数据同盘，无法防范整盘损坏。
+
+从纯 Git checkout 重建：先在此授权目录创建 data/inbox、data/raw、data/staging、data/candidates、data/state、data/test-runs、releases、exports、backups，再用 python3 -m venv .venv，设置 TMPDIR 到项目内 data/state/tmp，并在 .venv 用 --cache-dir data/state/pip-cache 安装 requirements.lock。当前 Python 为 3.9；不依赖 M2 Python 路径。
