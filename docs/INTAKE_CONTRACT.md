@@ -1,10 +1,10 @@
-# 首章候选实施补充（不改变 question schema 0.3.0）
+# M1候选实施补充（不改变 question schema 0.3.0）
 
 历史合同 v1.1 原文见 docs/history/docs/INGESTION_STANDARD.md。历史文档中的阶段、章号、PASS、估计题数和下一步均仅是历史证据。当前任务以用户 2026-10-30 要求及本补充为准。旧项目没有可复用代码、数据库或批准链。
 
 ## 资料登记
 
-仅接受 data/inbox 中这三个确切文件名：M1 Quick Drill-定积分题目.pdf、定积分答案1.pdf、定积分答案2.pdf。读取 PDF 结构及实际页数，拒绝加密/空 PDF；原字节复制至 data/raw/<sha256>.pdf；登记原路径、角色、页数和 SHA。不同内容同名、不同角色相同内容均拒绝。登记只证明文件可读与身份，不证明教材真实性或正确映射。
+首章接受 data/inbox 中这三个确切文件名：M1 Quick Drill-定积分题目.pdf、定积分答案1.pdf、定积分答案2.pdf。读取 PDF 结构及实际页数，拒绝加密/空 PDF；原字节复制至 data/raw/<sha256>.pdf；登记原路径、角色、页数和 SHA。不同内容同名、不同角色相同内容均拒绝。登记只证明文件可读与身份，不证明教材真实性或正确映射。
 
 ## 候选文件与边界
 
@@ -27,3 +27,11 @@ accept 按已确认全章范围建立稳定 ID；question_ids 保留完整连续
 backup 备份 config、raw、staging、candidates 及独立登记状态，逐文件 SHA。恢复只到 backups/restored/<新名称>，逐文件校验、回读，不覆盖活动状态或正式库。该恢复包不是 release，也不含凭证、虚拟环境或整个旧 Git。代码/文档由本地 Git 保存。
 
 适用单用户本地工作目录；操作入口检查链接与越界并对自身写操作加锁，不是针对另一个同时恶意改变目录的本机进程设计的 OS 沙箱。不能以 CLI 保护代替文件系统权限。
+
+## 求导法应用模块扩展（2026-11-01）
+
+用户明确请求继续求导法应用入库后，新增一组精确来源名：`M1 Quick Drill-求导法的应用.pdf`、`quick Drill-求导法的应用MSM1_CH03_SOL.pdf`、`quickdrill-求导法的应用乙部MS-M1_CH_B1_SOL.pdf`。没有开放其他文件名、教材或课程。
+
+`check`、`validate`、`accept`可传`--scope config/intake-scope-differentiation.json`；默认仍为首章`config/intake-scope.json`。每个scope只准使用它的三个来源。题干和答案不能跨模块混用；每次查询仍核验所有已登记原PDF及候选内的scope/review快照。新增资料不能改变首章候选字节、ID或授权。
+
+第3章范围固化为30完整练习，6例题排除，ID为m1qd-ch03-000001至000030；候选与待审分区穷尽此范围。原题PDF、两份答案PDF及三辅助ZIP原字节均按SHA保存；MMD行范围仅用于辅助追溯，PDF页码来自原件逐页核对。错误来源也可以类型为source_full_solution：这表示完整覆盖所问部分，不表示内容正确；有冲突的完整题仍留staging，不进候选。

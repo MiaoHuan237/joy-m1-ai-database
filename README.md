@@ -1,6 +1,6 @@
 # Joy M1 AI Database
 
-独立 M1 本地工程，面向 HKDSE 2027 及以后。当前 **没有正式题库**；定积分三份原始 PDF 已取得，候选接入与待审计数见只读 `check` 及 PROJECT_STATE.md。不是 M2 的分支，无远端，无 M2 运行依赖。
+独立 M1 本地工程，面向 HKDSE 2027 及以后。当前 **没有正式题库**；积分法应用与求导法应用两个模块的原始 PDF 已取得，候选接入与待审计数见只读 `check` 及 PROJECT_STATE.md。不是 M2 的分支，无远端，无 M2 运行依赖。
 
 ## 使用
 
@@ -67,3 +67,20 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1q
 ```
 
 资料继续放 `data/inbox/`。本轮只登记指定三份PDF；其他章节须单独确定范围，不自动扫描或接入。修订PDF不要覆盖已登记同名原件，应保留原件并在聊天说明更正来源。解决待审问题后，沿用现有ID重新生成变更批次并独立复核；已接收候选不覆盖。本轮没有promotion。
+
+## 求导法应用模块（2026-11-01）
+
+原始资料仍放 `data/inbox/`；MMD ZIP仅作辅助，不能替代PDF。此模块已明确授权的文件名为：
+
+- `M1 Quick Drill-求导法的应用.pdf`
+- `quick Drill-求导法的应用MSM1_CH03_SOL.pdf`
+- `quickdrill-求导法的应用乙部MS-M1_CH_B1_SOL.pdf`
+
+```sh
+PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope config/intake-scope-differentiation.json
+PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1qd-ch03-
+```
+
+`check` 的候选数是两章累计数；上述query仅返回求导法应用。新scope与首章scope分开；每个候选保存自己的来源和复核快照，不用新scope重写首章。
+
+本次审计材料位于 `data/staging/diff-intake-20261101/`。恢复包、导出和当前结果见 PROJECT_STATE.md。以后新资料仍放 `data/inbox/` 并在本聊天指定模块；未知来源不会自动登记。待核实题须提供勘误或明确修订依据后重新核验，不覆盖原候选。

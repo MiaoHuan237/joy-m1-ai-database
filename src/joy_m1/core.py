@@ -15,6 +15,9 @@ from pypdf import PdfReader
 
 ROOT = Path('/Users/miaohuanjoy/Desktop/joy-m1-ai-database')
 EXPECTED = ('M1 Quick Drill-定积分题目.pdf', '定积分答案1.pdf', '定积分答案2.pdf')
+DIFFERENTIATION_FILES = ('M1 Quick Drill-求导法的应用.pdf', 'quick Drill-求导法的应用MSM1_CH03_SOL.pdf', 'quickdrill-求导法的应用乙部MS-M1_CH_B1_SOL.pdf')
+SOURCE_SETS = (EXPECTED, DIFFERENTIATION_FILES)
+FILE_ROLES = {name: ('questions' if i == 0 else 'source_answers') for files in SOURCE_SETS for i, name in enumerate(files)}
 CHECKS = ('mapping', 'boundaries', 'subquestions', 'math', 'assets', 'answers', 'printed_pages', 'reading_order')
 
 
@@ -99,8 +102,8 @@ class Store:
 
     def register(self, filename):
         p = self.path(filename)
-        if p.parent != self.root / 'data/inbox' or p.name not in EXPECTED:
-            raise SafetyError('Only the three authorized chapter files in data/inbox may be registered')
+        if p.parent != self.root / 'data/inbox' or p.name not in FILE_ROLES:
+            raise SafetyError('Only explicitly authorized module files in data/inbox may be registered')
         data = self.read(p)
         if not data.startswith(b'%PDF-'):
             raise SafetyError('Not a PDF')
@@ -114,7 +117,7 @@ class Store:
         sha = digest(data)
         entry = {'file_name':p.name, 'origin_path':str(p), 'sha256':sha,
                  'raw_path':f'data/raw/{sha}.pdf', 'page_count':pages,
-                 'role':'questions' if p.name == EXPECTED[0] else 'source_answers'}
+                 'role':FILE_ROLES[p.name]}
         with self.lock():
             registry = self.registry()
             for previous in registry:
@@ -143,9 +146,9 @@ class Store:
             by_hash[entry['sha256']] = entry
         return by_hash
 
-    def validate(self, batch_path, review_path=None):
+    def validate(self, batch_path, review_path=None, scope_path='config/intake-scope.json'):
         try:
-            return self._validate(self.read(batch_path), self.read('config/intake-scope.json'),
+            return self._validate(self.read(batch_path), self.read(scope_path),
                                   self.read(review_path) if review_path is not None else None)
         except (OSError, ValueError, TypeError) as exc:
             return {'errors':[{'record_id':None,'code':'E_INPUT','severity':'ERROR','message':str(exc)}],
@@ -160,7 +163,11 @@ class Store:
         try:
             batch=json.loads(data)
             scope=json.loads(scope_bytes)
-            sources=self._sources()
+            all_sources=self._sources()
+            expected=tuple(scope.get('expected_files',()))
+            if expected not in SOURCE_SETS:
+                raise SafetyError('Unknown authorized module source set')
+            sources={sha:e for sha,e in all_sources.items() if e['file_name'] in expected}
             schema=self.json('config/question.schema.json')
             validator=Draft202012Validator(schema)
             taxonomy=self.json('config/taxonomy.json')['canonical_ids']
@@ -265,7 +272,7 @@ class Store:
             actual_hashes={e['file_name']:e['sha256'] for e in sources.values()}
             if scope.get('subject') != 'M1' or scope.get('status') != 'ready' or scope.get('authorization_type') != 'delegated_candidate_execution' or scope.get('release_authorized') is not False:
                 issue('R_SCOPE','Delegated candidate scope not ready',severity='REVIEW')
-            if set(actual_hashes) != set(EXPECTED) or scope.get('source_hashes') != actual_hashes or candidate_ids != ids or scope.get('source_part_id') != part['source_part_id']:
+            if set(actual_hashes) != set(expected) or scope.get('source_hashes') != actual_hashes or candidate_ids != ids or scope.get('source_part_id') != part['source_part_id']:
                 issue('R_SCOPE','File identities and complete question range not bound to scope',severity='REVIEW')
             if review_bytes is None:
                 issue('R_REVIEW','Independent review is required',severity='REVIEW')
@@ -281,10 +288,10 @@ class Store:
             issue('E_INPUT',str(exc))
         return {'errors':errors,'review_needed':reviews,'warnings':warnings,'can_accept':not errors and not reviews}
 
-    def accept(self, batch_path, review_path):
+    def accept(self, batch_path, review_path, scope_path='config/intake-scope.json'):
         with self.lock():
             batch_bytes=self.read(batch_path)
-            scope_bytes=self.read('config/intake-scope.json')
+            scope_bytes=self.read(scope_path)
             review_bytes=self.read(review_path)
             report=self._validate(batch_bytes,scope_bytes,review_bytes)
             if not report['can_accept']: raise SafetyError(json.dumps(report,ensure_ascii=False))
@@ -335,15 +342,18 @@ class Store:
                 'complete_questions':len(records),'subquestions':sum(len(q['subquestion_labels']) for q in records),
                 'records':records,'provenance':provenance,'source_parts':source_parts}
 
-    def check(self):
+    def check(self, scope_path='config/intake-scope.json'):
+        scope=self.json(scope_path)
+        expected=tuple(scope.get('expected_files',()))
+        if expected not in SOURCE_SETS: raise SafetyError('Unknown authorized module source set')
         sources=self._sources()
-        missing=[n for n in EXPECTED if n not in {s['file_name'] for s in sources.values()}]
+        missing=[n for n in expected if n not in {s['file_name'] for s in sources.values()}]
         candidate=self.query('candidate')
         return {'subject':'M1','root':str(self.root),'formal':self.query()['status'],
                 'registered_files':len(sources),'missing_files':missing,
                 'candidate_complete_questions':candidate['complete_questions'],
                 'candidate_subquestions':candidate['subquestions'],
-                'scope_status':self.json('config/intake-scope.json')['status']}
+                'scope_status':scope['status']}
 
     def export(self, output, dataset='formal'):
         p=self.path(output,write=True)

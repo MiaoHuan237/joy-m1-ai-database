@@ -90,6 +90,36 @@ class StoreTests(unittest.TestCase):
         self.store.accept(b,r); self.store.accept(b,r)
         self.assertEqual(self.store.query('candidate')['records'][0]['question_id'],second)
 
+    def test_two_chapters_preserve_old_package_and_reject_cross_source(self):
+        b,r,batch=self.fixture(); old=self.store.accept(b,r); old_bytes=old.read_bytes()
+        names=['M1 Quick Drill-求导法的应用.pdf','quick Drill-求导法的应用MSM1_CH03_SOL.pdf','quickdrill-求导法的应用乙部MS-M1_CH_B1_SOL.pdf']
+        entries=[]
+        for name in names:
+            path=self.inbox/name; writer=PdfWriter(); writer.add_blank_page(width=200,height=100)
+            writer.add_metadata({'/Title':'SYNTHETIC '+name})
+            with path.open('wb') as f:writer.write(f)
+            try: entries.append(self.store.register(path))
+            except SafetyError as exc:self.fail('Authorized second chapter rejected: '+str(exc))
+        new=copy.deepcopy(batch); old_id=new['records'][0]['question_id']; qid='m1qd-ch98-000001'
+        new['part'].update(source_part_id='m1qd-ch98',part_order=98,file_sha256=entries[0]['sha256'],file_name=names[0])
+        new['records'][0].update(question_id=qid,source_part_id='m1qd-ch98')
+        new['provenance'][qid]=new['provenance'].pop(old_id)
+        new['provenance'][qid]['answers'][0]['sha256']=entries[1]['sha256']
+        scope=json.loads((self.root/'config/intake-scope.json').read_text())
+        scope.update(expected_files=names,source_hashes={e['file_name']:e['sha256'] for e in entries},question_ids=[qid],source_part_id='m1qd-ch98')
+        sp=self.root/'config/new-scope.json'; sp.write_text(json.dumps(scope)); b.write_text(json.dumps(new))
+        review=json.loads(r.read_text());review.update(batch_sha256=digest(b.read_bytes()),scope_sha256=digest(sp.read_bytes()));r.write_text(json.dumps(review))
+        self.assertTrue(self.store.validate(b,r,scope_path=sp)['can_accept'])
+        self.store.accept(b,r,scope_path=sp); self.store.accept(b,r,scope_path=sp)
+        self.assertEqual(self.store.query('candidate')['complete_questions'],2)
+        self.assertEqual(old.read_bytes(),old_bytes)
+        self.assertFalse(self.store.validate(b,r)['can_accept'])
+        new['provenance'][qid]['answers'][0]['sha256']=batch['provenance'][old_id]['answers'][0]['sha256']
+        b.write_text(json.dumps(new));review['batch_sha256']=digest(b.read_bytes());r.write_text(json.dumps(review))
+        self.assertFalse(self.store.validate(b,r,scope_path=sp)['can_accept'])
+        unknown=self.inbox/'unknown.pdf';unknown.write_bytes(self.files[0].read_bytes())
+        with self.assertRaises(SafetyError):self.store.register(unknown)
+
     def test_boundary_rejects_external_m2_and_parent(self):
         for p in ('/Users/miaohuanjoy/Desktop/joy-m2-ai-database-current/out.json', '/tmp/m1-out.json', '../escape.json'):
             with self.subTest(p=p), self.assertRaises(SafetyError): self.store.export(p, 'candidate')

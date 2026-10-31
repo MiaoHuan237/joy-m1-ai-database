@@ -1,3 +1,28 @@
+# Project State — 当前状态 2026-11-01（求导法应用接入完成）
+
+实际项目根、realpath与Git根均为 `/Users/miaohuanjoy/Desktop/joy-m1-ai-database`；独立main，无远端，无M2读写或运行依赖。目标2027及以后；沿用已核对课程分类，年度适用限制见docs/CURRICULUM.md。
+
+- 求导法应用原始3PDF和3辅助ZIP全部取得，原字节SHA一致。题目45页、答案15+8页；原件留在inbox，归档在data/raw。原书第3章，含乙部I；30完整练习（训练12、甲部12、乙部6），6例题排除。ID m1qd-ch03-000001..000030。
+- **本模块23题已入候选，7题待核实；两章累计46候选、18待核实。没有正式发布或promotion。** 本模块全章88层级标签/80叶子标签，另1道无小问题；候选63标签/58叶子标签。累计候选138层级标签；不把标签数当完整题数。
+- 30/30题有原题及来源答案映射、分值。难度与独立详解空。1张题干方格纸和3张答案图已绑定PDF与SHA；其中候选使用2张答案图，其余题干方格纸及1张答案图随乙部2保留待核实。5张笔记图排除练习计数。
+- 来源冲突7题：甲7/8/10、乙1/2/3/6；保留原文。MMD的漏分、OCR公式错位和漏解按PDF补回。教材评分不称官方评分。复核者实际逐题核验，不是主执行自检，也不是用户逐批批准。
+- 新增明确模块来源白名单和--scope选项；首章scope、ID与候选字节不变。22项工程测试通过；当前真实批次0错误/0待复核，24警告为未知版本/年份和难度，不猜填。
+- 真实重复accept、累计与分章只读查询、导出回读通过。原3PDF/3ZIP再次核验与inbox原字节相同。默认正式查询仍为no_formal_release。
+- 本地备份 `backups/m1-ch03-ch05-candidates-20261101`；恢复 `backups/restored/m1-ch03-ch05-verify-20261101`，287文件SHA全部相同，46题/138标签及完整provenance等值。同盘备份，不是异地备份。
+
+## 本轮结果与后续
+
+- 可读清单及7题原因：exports/differentiation-review-20261101.md；模块导出：exports/m1-ch03-candidates-20261101.json；累计导出：exports/m1-all-candidates-20261101.json。
+- 审计目录：data/staging/diff-intake-20261101/，含source-manifest、question-index、all-records、candidate-batch、transcription-changes、final-independent-review、final-independent-audit、audit/accept-readback。
+- 候选批次SHA：592217eda1df3bb1a8661f591f9d515063197bd909379d061000f8119e942d7b（非release digest）。
+- 验证记录：docs/DIFF_VERIFICATION_20261101.md；来源复核：docs/DIFF_SOURCE_REVIEW_20261101.md。
+- 只读检查：`PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope config/intake-scope-differentiation.json`，候选计数为累计；仅本章用`query --dataset candidate --search m1qd-ch03-`。
+- 新资料仍放data/inbox并在本聊天指定模块；不自动开始其他章。7待核实题需要可信勘误或明确修订依据，沿原ID重新复核；不覆盖既有候选、不套用旧review。当前无需工程启动决定；本轮到此停止，不正式发布。
+
+---
+
+## 以下为历史阶段记录（保留，不代表当前累计状态）
+
 # Project State — 当前状态 2026-10-31（原PDF接入完成）
 
 本项目根目录与Git根均为 `/Users/miaohuanjoy/Desktop/joy-m1-ai-database`，独立main，无远端；本轮未打开或修改M2。目标年度2027及以后，年度依据限制仍见docs/CURRICULUM.md。
