@@ -10,11 +10,11 @@
 
 data/staging 中 batch JSON 包含 subject=M1、source、part、records、provenance、transcriber。source 保存 v1.1 全部 logical registration 字段：source_id、subject、source_title、source_type、edition、publisher、publication_year、language、notes；未知 metadata 如实为 null。part 保存 file_name、notes，并明确原书 source_part_id、part_order、source_chapter、file_sha256、page_count。records 完全沿用旧 question schema，answer/solution 置 null，由 sidecar 区分来源答案和独立解析。
 
-provenance 按 question_id 键控，包含 answers、assets、independent_solution、adaptations、joy_topics、marks。answers 每项包括 kind（source_final_answer / source_partial_solution / source_full_solution）、text、sha256、pdf_page。assets 以 record 的 reference 为键，保存 sha256 与 source_sha256；图片原件或裁图放 data/raw，页码取 record 中 asset.pdf_page。独立解析与改编题不冒称来源答案。不缺原题即可明确保存空答案、空难度和空分值。
+provenance 按 question_id 键控，包含 answers、assets、independent_solution、adaptations、joy_topics、marks。answers 每项包括 kind（source_final_answer / source_partial_solution / source_full_solution）、text、sha256、pdf_page，可含经验证的 pdf_page_end；答案专属图片放该 answer.assets，逐项保存 reference、sha256、source_sha256、pdf_page，验证文件身份和答案页范围。assets 以 record 的 reference 为键，保存 sha256 与 source_sha256；图片原件或裁图放 data/raw，页码取 record 中 asset.pdf_page。独立解析与改编题不冒称来源答案。不缺原题即可明确保存空答案、空难度和空分值。
 
-config/intake-scope.json 只记录本轮委托执行，绝非逐批用户精确批准。当前 status=blocked_missing_sources、hashes/IDs 空，候选写入被关闭。取得三份原件并核验原书章号、全章题目边界、reading order、映射后，才将实际 SHA 与完整题 ID 列表写入 scope。不得以文件名或旧报告估计题数启用。先验证少量结构，再连续处理可用全章；完整边界未确认时不得分配最终 ID。
+config/intake-scope.json 只记录本轮委托执行，绝非逐批用户精确批准。初始化时 status=blocked_missing_sources、hashes/IDs 空；2026-10-31 三份原件到齐并核验原书章号、全章题目边界、reading order、映射后，已将实际 SHA 与完整34题 ID 列表写入 scope。scope ready 只证明委托范围已固化，不代替独立批次复核。不得以文件名或旧报告估计题数启用。先验证少量结构，再连续处理可用全章；完整边界未确认时不得分配最终 ID。
 
-当前 accept 接口按已确认的全章范围写入不可变候选批次；不完整、来源冲突或缺独立复核时保留 staging，不能靠减少 scope 掩盖缺题。候选修改须先重新复核，现有同 ID 不自动覆盖。future revisions 的发布合并不是本轮功能。
+accept 按已确认全章范围建立稳定 ID；question_ids 保留完整连续章序，不得减少 scope 掩盖缺题。允许 candidate_question_ids 显式列出本批核验通过的完整题，held_question_ids 列出其余题且 held_reasons 逐题说明。两组必须互斥、穷尽全章、保持原顺序；候选批次必须严格匹配 candidate_question_ids，不能跳过待审后重编号。没有分区字段时仍要求全章全部通过。不完整、来源冲突或缺独立复核的单元保留 staging。候选修改须先重新复核，现有同 ID 不自动覆盖。future revisions 的发布合并不是本轮功能。
 
 独立复核 JSON 必须记录 kind=independent_review、reviewer（与 transcriber 不同）、精确 batch 原字节 SHA、scope 原字节 SHA、findings=[]，并对 mapping/boundaries/subquestions/math/assets/answers/printed_pages/reading_order 逐项 checks=true。复核者必须实际对照资料；这些 JSON 字段是审计证据，不是数字签名、权限系统，也不会证明填写者真实独立。工程测试仅验证门槛执行，不代替内容复核。结构/页码/来源/资产问题机械拒绝；语义、完整题边界、小问层级与图片归属由真实独立复核确认。
 

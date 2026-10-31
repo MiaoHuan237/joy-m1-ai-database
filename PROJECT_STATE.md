@@ -1,3 +1,30 @@
+# Project State — 当前状态 2026-10-31（原PDF接入完成）
+
+本项目根目录与Git根均为 `/Users/miaohuanjoy/Desktop/joy-m1-ai-database`，独立main，无远端；本轮未打开或修改M2。目标年度2027及以后，年度依据限制仍见docs/CURRICULUM.md。
+
+- 原始PDF全部取得：题目44页、答案1为16页、答案2为14页。3/3原字节SHA与inbox一致，原位置不变，缺原PDF为0。
+- 原书第5章“Applications of Integration / 積分法的應用”，附乙部II；34道完整练习（训练12、甲部11、乙部11），另6例题不计练习。稳定ID m1qd-ch05-000001..000034；历史点估计ch08未复用。
+- **23道真实候选已写入，11道待审；正式题库不存在，未promotion。** 全章125小问标签，候选75标签（含父级）；对应全章103个末级标签+1道无小问练习，候选65个末级小问。标签数不冒称完整题数。
+- 34/34题已建立来源答案页范围；23候选的来源解答经过独立复核及必要漏转补录。11待审源错误保留原文，不静默修正。难度和独立详解均空，34题分值均从原题页回查。教材评分不称官方评分。
+- 1张题干图绑定题目PDF第10页；1张答案示意图通过答案2第2页原页PNG绑定。5张笔记图留在辅助包，不计练习图。
+- MMD仅辅助转录；原3包、3MMD、6图片和34旧分段均保留，未整卷重做OCR。复用旧项目8份材料、合同v1.1、schema v0.3.0、m1qd及稳定分类ID；旧项目无可复用真实数据库/批准链。
+- 21项工程测试通过；真实批次23题独立复核与绑定验证通过；重复accept不重复、源/题图/答案图回查及导出回读通过。
+- 本地备份 `backups/m1-ch05-candidate-20261031`，恢复演练 `backups/restored/m1-ch05-verify-20261031`，170文件逐SHA一致，恢复后的23题/75标签及provenance与活动候选完全相同。备份同盘，无外部上传。
+
+## 本轮审计与后续
+
+- 完整边界：data/staging/pdf-intake-20261031/question-index.json。
+- 全34题转录：同目录all-records.json；本批candidate-batch.json；逐项修改transcription-changes.json；独立复核final-independent-review.json；实际接收回读audit/accept-readback.json。
+- 可读清单及11题待审原因：exports/first-chapter-review-20261031.md。候选JSON：exports/m1-ch05-candidates-20261031.json。
+- 独立复核报告：docs/PDF_SOURCE_REVIEW_20261031.md。复核者与转录者不同，实际核对PDF、数学及最终字节；不是用户逐批批准，也不是发布批准。
+- 候选批次SHA：0827a83aa816cd191ced72aee15996fbabd5dd216ffdfeb5303464dcb764b6c6（候选身份，非release digest）。
+- 本轮已完成可用首章；不需新启动许可。以后资料放data/inbox，继续此聊天。待审11题须有可信勘误或明确修订依据，沿用既有ID重新复核；不能覆盖候选或用旧review批准新字节。不自动开始其他章节。
+- 只读检查：`PYTHONPATH=src .venv/bin/python -m joy_m1 check`；默认query仍返回no_formal_release，显式`query --dataset candidate`才读取候选。
+
+---
+
+## 以下为历史阶段记录（保留，不代表当前缺文件或候选状态）
+
 # Project State — 更新 2026-10-31（下文保留初始化记录）
 
 ## 当前结论

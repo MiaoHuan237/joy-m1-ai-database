@@ -64,6 +64,32 @@ class StoreTests(unittest.TestCase):
         review_path = self.root/'data/staging/review.json'; review_path.write_text(json.dumps(review))
         return batch_path, review_path, batch
 
+    def test_partition_preserves_ids_and_rejects_hidden_or_held_records(self):
+        b,r,batch=self.fixture()
+        first=batch['records'][0]['question_id']; second='m1qd-ch99-000002'
+        batch['records'][0]['question_id']=second
+        batch['provenance'][second]=batch['provenance'].pop(first)
+        b.write_text(json.dumps(batch))
+        scope_path=self.root/'config/intake-scope.json'
+        scope=json.loads(scope_path.read_text())
+        scope.update(question_ids=[first,second], candidate_question_ids=[second],
+                     held_question_ids=[first], held_reasons={first:'SYNTHETIC unresolved source condition'})
+        def check(value):
+            scope_path.write_text(json.dumps(value))
+            review=json.loads(r.read_text())
+            review.update(batch_sha256=digest(b.read_bytes()),scope_sha256=digest(scope_path.read_bytes()))
+            r.write_text(json.dumps(review))
+            return self.store.validate(b,r)['can_accept']
+        self.assertTrue(check(scope))
+        for field,value in [('held_question_ids',[]),('held_reasons',{}),
+                            ('candidate_question_ids',[first,second]),
+                            ('question_ids',[second,first]),('question_ids',[second])]:
+            bad=copy.deepcopy(scope); bad[field]=value
+            self.assertFalse(check(bad),field)
+        self.assertTrue(check(scope))
+        self.store.accept(b,r); self.store.accept(b,r)
+        self.assertEqual(self.store.query('candidate')['records'][0]['question_id'],second)
+
     def test_boundary_rejects_external_m2_and_parent(self):
         for p in ('/Users/miaohuanjoy/Desktop/joy-m2-ai-database-current/out.json', '/tmp/m1-out.json', '../escape.json'):
             with self.subTest(p=p), self.assertRaises(SafetyError): self.store.export(p, 'candidate')
@@ -144,6 +170,23 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(result['records'][0]['assets'][0]['pdf_page'],1)
         self.assertEqual(result['provenance'][q['question_id']]['assets']['data/raw/synthetic-image.bin']['source_sha256'],batch['part']['file_sha256'])
         image.write_bytes(b'changed')
+        with self.assertRaises(SafetyError): self.store.query('candidate')
+
+    def test_answer_range_and_image_binding(self):
+        b,r,batch=self.fixture(); answer=batch['provenance']['m1qd-ch99-000001']['answers'][0]
+        asset=self.root/'data/raw/answer-image.bin'; asset.write_bytes(b'SYNTHETIC ANSWER IMAGE')
+        answer.update(pdf_page_end=1,assets=[{'reference':'data/raw/answer-image.bin',
+            'sha256':digest(asset.read_bytes()),'source_sha256':answer['sha256'],'pdf_page':1}])
+        def check():
+            b.write_text(json.dumps(batch)); review=json.loads(r.read_text())
+            review['batch_sha256']=digest(b.read_bytes()); r.write_text(json.dumps(review))
+            return self.store.validate(b,r)['can_accept']
+        self.assertTrue(check())
+        answer['pdf_page_end']=2; self.assertFalse(check()); answer['pdf_page_end']=1
+        answer['assets'][0]['source_sha256']='wrong'; self.assertFalse(check())
+        answer['assets'][0]['source_sha256']=answer['sha256']; self.assertTrue(check())
+        self.store.accept(b,r)
+        asset.write_bytes(b'changed')
         with self.assertRaises(SafetyError): self.store.query('candidate')
 
     def test_same_reviewer_cannot_accept(self):

@@ -193,13 +193,29 @@ class Store:
                 issue('E006','Part page count differs from actual PDF')
             if type(part['part_order']) is not int or part['part_order'] < 1 or part['source_part_id'] != f"m1qd-ch{part['part_order']:02d}" or part['source_id'] != 'm1qd':
                 issue('E014','Part identity/order mismatch')
+            full_ids=scope.get('question_ids',[])
+            candidate_ids=scope.get('candidate_question_ids',full_ids)
+            if not isinstance(full_ids,list) or not full_ids or full_ids != [f"{part['source_part_id']}-{n:06d}" for n in range(1,len(full_ids)+1)]:
+                issue('R_SCOPE','Full chapter identity sequence is incomplete',severity='REVIEW')
+            if 'candidate_question_ids' in scope:
+                held=scope.get('held_question_ids',[])
+                reasons=scope.get('held_reasons',{})
+                if (not isinstance(candidate_ids,list) or not isinstance(held,list)
+                    or not all(isinstance(x,str) for x in candidate_ids+held)
+                    or len(set(candidate_ids+held)) != len(candidate_ids+held)
+                    or set(candidate_ids+held) != set(full_ids)
+                    or candidate_ids != [x for x in full_ids if x not in held]
+                    or held != [x for x in full_ids if x not in candidate_ids]
+                    or not isinstance(reasons,dict) or set(reasons) != set(held)
+                    or any(not isinstance(v,str) or not v.strip() for v in reasons.values())):
+                    issue('R_SCOPE','Candidate and held partitions must exhaust full scope with reasons',severity='REVIEW')
             ids=[]; texts=set(); positions=[]
             for index,q in enumerate(records,1):
                 qid=q.get('question_id'); ids.append(qid)
                 structural=list(validator.iter_errors(q))
                 for error in structural: issue('E012',error.message,qid)
                 if structural: continue
-                if qid != f"{part['source_part_id']}-{index:06d}": issue('E011','IDs must follow complete chapter reading order',qid)
+                if index > len(candidate_ids) or qid != candidate_ids[index-1]: issue('E011','IDs must preserve scoped chapter reading order',qid)
                 if q['source_id'] != 'm1qd' or q['source_part_id'] != part['source_part_id']: issue('E015','Source foreign key mismatch',qid)
                 if q['source_chapter'] != part['source_chapter'] or not q['source_chapter']: issue('R002','Source chapter unresolved',qid,'REVIEW')
                 if q['canonical_chapter_id'] not in taxonomy: issue('R001','Canonical mapping unresolved',qid,'REVIEW')
@@ -230,6 +246,17 @@ class Store:
                         issue('E_ANSWER','Invalid source answer kind/text',qid)
                     if not entry or entry['role'] != 'source_answers' or type(answer.get('pdf_page')) is not int or not 1 <= answer['pdf_page'] <= entry['page_count']:
                         issue('E_ANSWER','Answer source/page missing',qid)
+                    else:
+                        end=answer.get('pdf_page_end',answer['pdf_page'])
+                        if type(end) is not int or not answer['pdf_page'] <= end <= entry['page_count']:
+                            issue('E_ANSWER','Invalid answer page range',qid)
+                        else:
+                            for asset in answer.get('assets',[]):
+                                ref=asset['reference']
+                                if (asset['source_sha256'] != answer['sha256'] or type(asset.get('pdf_page')) is not int
+                                    or not answer['pdf_page'] <= asset['pdf_page'] <= end
+                                    or not ref.startswith('data/raw/') or digest(self.read(ref)) != asset['sha256']):
+                                    issue('E009','Answer asset binding invalid',qid)
                 if q['difficulty'] is None or not prov['answers'] or prov['marks'] is None:
                     issue('W004','Difficulty, marks or source answer absent',qid,'WARNING')
             if positions != sorted(positions): issue('E011','Reading order page reversal')
@@ -238,7 +265,7 @@ class Store:
             actual_hashes={e['file_name']:e['sha256'] for e in sources.values()}
             if scope.get('subject') != 'M1' or scope.get('status') != 'ready' or scope.get('authorization_type') != 'delegated_candidate_execution' or scope.get('release_authorized') is not False:
                 issue('R_SCOPE','Delegated candidate scope not ready',severity='REVIEW')
-            if set(actual_hashes) != set(EXPECTED) or scope.get('source_hashes') != actual_hashes or scope.get('question_ids') != ids or scope.get('source_part_id') != part['source_part_id']:
+            if set(actual_hashes) != set(EXPECTED) or scope.get('source_hashes') != actual_hashes or candidate_ids != ids or scope.get('source_part_id') != part['source_part_id']:
                 issue('R_SCOPE','File identities and complete question range not bound to scope',severity='REVIEW')
             if review_bytes is None:
                 issue('R_REVIEW','Independent review is required',severity='REVIEW')
