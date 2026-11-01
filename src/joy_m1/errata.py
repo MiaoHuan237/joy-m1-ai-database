@@ -4,8 +4,8 @@ from .core import SafetyError, digest, encode
 
 def originals(store, scope, batch):
     binding=scope['supplement_of']
-    if batch['source']['source_id'] != 'm1mk':
-        raise SafetyError('Errata intake is limited to authorized Math King records')
+    if batch['source']['source_id'] not in ('m1mk','m1qd'):
+        raise SafetyError('Errata intake is limited to authorized M1 Math King or Quick Drill records')
     paths=[binding['package_path'],binding['all_records_path']]
     if not paths[0].startswith('data/candidates/') or not paths[1].startswith('data/staging/'):
         raise SafetyError('Invalid errata evidence location')

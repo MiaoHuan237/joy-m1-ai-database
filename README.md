@@ -121,3 +121,15 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope data/staging/mathking-er
 ```
 
 本轮未正式发布。新资料仍放data/inbox并指定章节；其他待审题须另行明确范围后修订。
+
+## 私有工程远端
+
+[GitHub](https://github.com/MiaoHuan237/joy-m1-ai-database)仅保存工程、配置与文档；教材、真实题库、发布包、导出和备份留本地。克隆不包含题库数据。详见docs/GITHUB.md。
+
+## Quick Drill 勘误候选（2026-11-01）
+
+18题已勘误入候选，累计135题、内容待审0；正式仍46。分类待整理1项为m1qd-ch05-000034的历史“梯形法则”标签。详见docs/QUICKDRILL_ERRATA_VERIFICATION_20261101.md。勘误题及解答读取question_text_normalized与provenance.independent_solution；原题答案原样保留。
+
+```sh
+PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1qd-ch03-000020
+```

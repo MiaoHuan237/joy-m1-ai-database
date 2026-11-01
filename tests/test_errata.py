@@ -9,21 +9,26 @@ class ErrataTests(unittest.TestCase):
     tearDown=test_core.StoreTests.tearDown
     fixture=test_core.StoreTests.fixture
 
-    def prepared(self):
+    def prepared(self, quick_drill=False):
         _,_,batch=self.fixture();entries=[]
-        for name in MATHKING_INTEGRATION_FILES:
-            p=self.inbox/name;w=PdfWriter();w.add_blank_page(width=100,height=100)
+        names=[p.name for p in self.files] if quick_drill else MATHKING_INTEGRATION_FILES
+        for name in names:
+            p=self.inbox/name
+            if quick_drill:
+                entries.append(self.store.register(p));continue
+            w=PdfWriter();w.add_blank_page(width=100,height=100)
             w.add_metadata({'/Title':'SYNTHETIC '+name})
             with p.open('wb') as f:w.write(f)
             entries.append(self.store.register(p))
-        part='m1mk-ch05';one=part+'-000001';two=part+'-000002'
-        batch['source'].update(source_id='m1mk',source_title='數學王 M1')
-        batch['part'].update(source_id='m1mk',source_part_id=part,part_order=5,file_name=entries[0]['file_name'],file_sha256=entries[0]['sha256'])
-        old=batch['records'][0]['question_id'];batch['records'][0].update(question_id=one,source_id='m1mk',source_part_id=part)
+        source='m1qd' if quick_drill else 'm1mk'
+        part=source+'-ch05';one=part+'-000001';two=part+'-000002'
+        batch['source'].update(source_id=source,source_title='M1 Quick Drill' if quick_drill else '數學王 M1')
+        batch['part'].update(source_id=source,source_part_id=part,part_order=5,file_name=entries[0]['file_name'],file_sha256=entries[0]['sha256'])
+        old=batch['records'][0]['question_id'];batch['records'][0].update(question_id=one,source_id=source,source_part_id=part)
         batch['provenance'][one]=batch['provenance'].pop(old);batch['provenance'][one]['answers'][0]['sha256']=entries[1]['sha256']
         full=copy.deepcopy(batch);q=copy.deepcopy(full['records'][0]);q.update(question_id=two,question_text_raw='SYNTHETIC held original',status='review_needed')
         full['records'].append(q);full['provenance'][two]=copy.deepcopy(full['provenance'][one])
-        scope=self.store.json('config/intake-scope.json');scope.update(expected_files=list(MATHKING_INTEGRATION_FILES),source_hashes={e['file_name']:e['sha256'] for e in entries},source_part_id=part,question_ids=[one,two],candidate_question_ids=[one],held_question_ids=[two],held_reasons={two:'SYNTHETIC source error'})
+        scope=self.store.json('config/intake-scope.json');scope.update(expected_files=list(names),source_hashes={e['file_name']:e['sha256'] for e in entries},source_part_id=part,question_ids=[one,two],candidate_question_ids=[one],held_question_ids=[two],held_reasons={two:'SYNTHETIC source error'})
         review=self.review(batch,scope)
         for name,obj in [('base',batch),('base-scope',scope),('base-review',review),('originals',full)]:self.store.write('data/staging/'+name+'.json',encode(obj))
         package=self.store.accept('data/staging/base.json','data/staging/base-review.json','data/staging/base-scope.json')
@@ -48,6 +53,18 @@ class ErrataTests(unittest.TestCase):
         self.assertEqual(self.store.query('candidate',qid)['records'][0]['question_text_raw'],'SYNTHETIC held original')
         backup=self.store.backup('errata');restored=self.store.restore(backup,'errata')
         self.assertEqual(Store(restored).query('candidate'),self.store.query('candidate'))
+
+    def test_quick_drill_bound_supplement_and_source_isolation(self):
+        b,s,qid=self.prepared(quick_drill=True)
+        result=self.check(b,s);self.assertTrue(result['can_accept'],result)
+        for name,obj in [('qd',b),('qd-scope',s),('qd-review',self.review(b,s))]:
+            self.store.write('data/staging/'+name+'.json',encode(obj))
+        args=('data/staging/qd.json','data/staging/qd-review.json','data/staging/qd-scope.json')
+        self.assertEqual(self.store.accept(*args),self.store.accept(*args))
+        self.assertEqual(self.store.query('candidate')['complete_questions'],2)
+        for source in ('m2qd','unknown','m1mk'):
+            changed=copy.deepcopy(b);changed['source']['source_id']=source
+            self.assertFalse(self.check(changed,s)['can_accept'])
 
     def test_forged_or_unbound_correction_rejected(self):
         b,s,qid=self.prepared()
