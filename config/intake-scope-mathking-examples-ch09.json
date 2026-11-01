@@ -1,0 +1,122 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ex-ch09-000001",
+    "m1mk-ex-ch09-000003",
+    "m1mk-ex-ch09-000004",
+    "m1mk-ex-ch09-000005",
+    "m1mk-ex-ch09-000007",
+    "m1mk-ex-ch09-000008",
+    "m1mk-ex-ch09-000009",
+    "m1mk-ex-ch09-000011",
+    "m1mk-ex-ch09-000013",
+    "m1mk-ex-ch09-000014"
+  ],
+  "delegation_record": "User delegated all Math King examples and exercises in probability, discrete and normal chapters; local candidates only; independent review required.",
+  "example_page_ranges": {
+    "m1mk-ex-ch09-000001": [
+      3,
+      3
+    ],
+    "m1mk-ex-ch09-000002": [
+      3,
+      6
+    ],
+    "m1mk-ex-ch09-000003": [
+      6,
+      7
+    ],
+    "m1mk-ex-ch09-000004": [
+      7,
+      9
+    ],
+    "m1mk-ex-ch09-000005": [
+      10,
+      12
+    ],
+    "m1mk-ex-ch09-000006": [
+      12,
+      14
+    ],
+    "m1mk-ex-ch09-000007": [
+      15,
+      15
+    ],
+    "m1mk-ex-ch09-000008": [
+      15,
+      16
+    ],
+    "m1mk-ex-ch09-000009": [
+      16,
+      18
+    ],
+    "m1mk-ex-ch09-000010": [
+      18,
+      18
+    ],
+    "m1mk-ex-ch09-000011": [
+      19,
+      20
+    ],
+    "m1mk-ex-ch09-000012": [
+      20,
+      22
+    ],
+    "m1mk-ex-ch09-000013": [
+      23,
+      24
+    ],
+    "m1mk-ex-ch09-000014": [
+      24,
+      25
+    ],
+    "m1mk-ex-ch09-000015": [
+      25,
+      26
+    ]
+  },
+  "expected_files": [
+    "数学M1王 正态分布章节.pdf",
+    "数学王M1-正态分布答案ch9_solution.pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ex-ch09-000002",
+    "m1mk-ex-ch09-000006",
+    "m1mk-ex-ch09-000010",
+    "m1mk-ex-ch09-000012",
+    "m1mk-ex-ch09-000015"
+  ],
+  "held_reasons": {
+    "m1mk-ex-ch09-000002": "例2(b)(ii)原解漏掉選取兩個小西瓜位置的組合係數C(5,2)，故答案少了十倍。",
+    "m1mk-ex-ch09-000006": "例6(c)原文未明示獨立性，來源解答卻以乘法處理；Joy補充兩人間及跨日獨立，以及同乘僅計B1/B2，均為新增模型條件。",
+    "m1mk-ex-ch09-000010": "英文兩處domestic cats與同題首句tigers及完整中文老虎矛盾；依中英上下文改為tigers。",
+    "m1mk-ex-ch09-000012": "例12(a)來源標準化分母誤印8.8，應8.5；同頁示意圖橫軸0.6應1.6。",
+    "m1mk-ex-ch09-000015": "例15來源答案標準正態密度分母誤印sqrt(2n)，應sqrt(2π)。"
+  },
+  "question_ids": [
+    "m1mk-ex-ch09-000001",
+    "m1mk-ex-ch09-000002",
+    "m1mk-ex-ch09-000003",
+    "m1mk-ex-ch09-000004",
+    "m1mk-ex-ch09-000005",
+    "m1mk-ex-ch09-000006",
+    "m1mk-ex-ch09-000007",
+    "m1mk-ex-ch09-000008",
+    "m1mk-ex-ch09-000009",
+    "m1mk-ex-ch09-000010",
+    "m1mk-ex-ch09-000011",
+    "m1mk-ex-ch09-000012",
+    "m1mk-ex-ch09-000013",
+    "m1mk-ex-ch09-000014",
+    "m1mk-ex-ch09-000015"
+  ],
+  "record_kind": "worked_example",
+  "release_authorized": false,
+  "source_hashes": {
+    "数学M1王 正态分布章节.pdf": "98f8156b2f2663441aa5459010ab707a0d70c43b81d6ded34c827b9e1e7a12b1",
+    "数学王M1-正态分布答案ch9_solution.pdf": "4193c712b6162376ad288a567c59d6d09f770f28820550a3f1ab602d67949f54"
+  },
+  "source_part_id": "m1mk-ex-ch09",
+  "status": "ready",
+  "subject": "M1"
+}

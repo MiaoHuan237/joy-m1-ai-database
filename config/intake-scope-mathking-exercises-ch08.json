@@ -1,0 +1,46 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ch08-000001",
+    "m1mk-ch08-000002",
+    "m1mk-ch08-000004",
+    "m1mk-ch08-000007",
+    "m1mk-ch08-000009"
+  ],
+  "delegation_record": "User delegated all Math King examples and exercises in probability, discrete and normal chapters; local candidates only; independent review required.",
+  "expected_files": [
+    "数学M1王 离散随机变量章节.pdf",
+    "数学王m1-离散分布答案ch8_solution.pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ch08-000003",
+    "m1mk-ch08-000005",
+    "m1mk-ch08-000006",
+    "m1mk-ch08-000008"
+  ],
+  "held_reasons": {
+    "m1mk-ch08-000003": "源解(c)(i)使用(1-p)^6，但前六天恰有一天順利應只有五天不順利；(c)(ii)以首次起段事件相加時重複計入SSSFSSS。",
+    "m1mk-ch08-000005": "Joy明確模型假設：原題只列邊際概率或分佈，未明說所需獨立條件；補充各盒卡數相互獨立，每盒一張卡的模型概率為0.75。此不表示原書計算一定錯誤。",
+    "m1mk-ch08-000006": "英文題幹缺失平均值所對應時間單位，中文及全部小問明確為每分鐘；修訂僅在英文補上per minute。\nJoy明確模型假設：原題只列邊際概率或分佈，未明說所需獨立條件；補充給定顧客人數，各人的書券值相互獨立，0、50、100、150、200元的概率分別為0.15、0.25、0.35、0.20、0.05，且分佈不隨人數改變。此不表示原書計算一定錯誤。",
+    "m1mk-ch08-000008": "Joy明確模型假設：原題只列邊際概率或分佈，未明說所需獨立條件；補充男訪客及女訪客的到達分別服從題述速率的兩個相互獨立齊次泊松過程。此不表示原書計算一定錯誤。"
+  },
+  "question_ids": [
+    "m1mk-ch08-000001",
+    "m1mk-ch08-000002",
+    "m1mk-ch08-000003",
+    "m1mk-ch08-000004",
+    "m1mk-ch08-000005",
+    "m1mk-ch08-000006",
+    "m1mk-ch08-000007",
+    "m1mk-ch08-000008",
+    "m1mk-ch08-000009"
+  ],
+  "release_authorized": false,
+  "source_hashes": {
+    "数学M1王 离散随机变量章节.pdf": "fe6a113f0d60293c790b2f5046b3d92ecfa66137ef151b4592deb1cfc98acb57",
+    "数学王m1-离散分布答案ch8_solution.pdf": "05e665a24029221ae9013296c180faff808cd458e1adbbbb44029879a1dc2af1"
+  },
+  "source_part_id": "m1mk-ch08",
+  "status": "ready",
+  "subject": "M1"
+}

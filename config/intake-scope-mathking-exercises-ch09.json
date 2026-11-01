@@ -1,0 +1,42 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ch09-000002",
+    "m1mk-ch09-000004",
+    "m1mk-ch09-000005",
+    "m1mk-ch09-000006",
+    "m1mk-ch09-000007",
+    "m1mk-ch09-000008"
+  ],
+  "delegation_record": "User delegated all Math King examples and exercises in probability, discrete and normal chapters; local candidates only; independent review required.",
+  "expected_files": [
+    "数学M1王 正态分布章节.pdf",
+    "数学王M1-正态分布答案ch9_solution.pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ch09-000001",
+    "m1mk-ch09-000003"
+  ],
+  "held_reasons": {
+    "m1mk-ch09-000001": "Q1(b)英文原文waits for than漏more，中文原文末尾漏的概率；依(a)及來源答案明確補回。",
+    "m1mk-ch09-000003": "Q3(a)來源答案標準化上界誤印210，應120；保留題目原分類區間，不填補129至130間隙。"
+  },
+  "question_ids": [
+    "m1mk-ch09-000001",
+    "m1mk-ch09-000002",
+    "m1mk-ch09-000003",
+    "m1mk-ch09-000004",
+    "m1mk-ch09-000005",
+    "m1mk-ch09-000006",
+    "m1mk-ch09-000007",
+    "m1mk-ch09-000008"
+  ],
+  "release_authorized": false,
+  "source_hashes": {
+    "数学M1王 正态分布章节.pdf": "98f8156b2f2663441aa5459010ab707a0d70c43b81d6ded34c827b9e1e7a12b1",
+    "数学王M1-正态分布答案ch9_solution.pdf": "4193c712b6162376ad288a567c59d6d09f770f28820550a3f1ab602d67949f54"
+  },
+  "source_part_id": "m1mk-ch09",
+  "status": "ready",
+  "subject": "M1"
+}

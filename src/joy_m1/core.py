@@ -19,7 +19,11 @@ DIFFERENTIATION_FILES = ('M1 Quick Drill-求导法的应用.pdf', 'quick Drill-�
 MATHKING_INTEGRATION_FILES = ('数学M1王-不定积分及其应用.pdf', 'M1 数学王-不定积分及其应用 ch5_solution.pdf')
 MATHKING_DIFFERENTIATION_FILES = ('数学M1王-求导法应用.pdf', 'M1 数学王-求导法的应用 ch4_solution (1).pdf')
 PROBABILITY_FILES = ('M1 Quick Drill-进阶概率.pdf', '进阶概率MS-M1_CH06_SOL.pdf')
-SOURCE_SETS = (EXPECTED, DIFFERENTIATION_FILES, MATHKING_INTEGRATION_FILES, MATHKING_DIFFERENTIATION_FILES, PROBABILITY_FILES)
+MATHKING_PROBABILITY_FILES = ('数学M1王 进阶概率章节.pdf', '数学王m1-进阶概率答案 ch7_solution.pdf')
+MATHKING_DISCRETE_FILES = ('数学M1王 离散随机变量章节.pdf', '数学王m1-离散分布答案ch8_solution.pdf')
+MATHKING_NORMAL_FILES = ('数学M1王 正态分布章节.pdf', '数学王M1-正态分布答案ch9_solution.pdf')
+SOURCE_SETS = (EXPECTED, DIFFERENTIATION_FILES, MATHKING_INTEGRATION_FILES, MATHKING_DIFFERENTIATION_FILES, PROBABILITY_FILES,
+               MATHKING_PROBABILITY_FILES, MATHKING_DISCRETE_FILES, MATHKING_NORMAL_FILES)
 SOURCE_IDENTITIES = {files: ('m1qd', 'M1 Quick Drill') if files in (EXPECTED, DIFFERENTIATION_FILES, PROBABILITY_FILES)
                      else ('m1mk', '數學王 M1') for files in SOURCE_SETS}
 FILE_ROLES = {name: ('questions' if i == 0 else 'source_answers') for files in SOURCE_SETS for i, name in enumerate(files)}
@@ -206,7 +210,8 @@ class Store:
                 issue('E006','Part page count differs from actual PDF')
             worked_example = scope.get('record_kind') == 'worked_example'
             if worked_example and (expected, part['part_order']) not in (
-                (MATHKING_INTEGRATION_FILES, 5), (MATHKING_DIFFERENTIATION_FILES, 4)):
+                (MATHKING_INTEGRATION_FILES, 5), (MATHKING_DIFFERENTIATION_FILES, 4),
+                (MATHKING_PROBABILITY_FILES, 7), (MATHKING_DISCRETE_FILES, 8), (MATHKING_NORMAL_FILES, 9)):
                 issue('E014','Worked examples require the exact authorized Math King chapter')
             prefix = source_id + ('-ex' if worked_example else '')
             if type(part['part_order']) is not int or part['part_order'] < 1 or part['source_part_id'] != f"{prefix}-ch{part['part_order']:02d}" or part['source_id'] != source_id:

@@ -1,0 +1,48 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ch07-000004",
+    "m1mk-ch07-000006",
+    "m1mk-ch07-000007",
+    "m1mk-ch07-000008",
+    "m1mk-ch07-000009",
+    "m1mk-ch07-000010"
+  ],
+  "delegation_record": "User delegated all Math King examples and exercises in probability, discrete and normal chapters; local candidates only; independent review required.",
+  "expected_files": [
+    "数学M1王 进阶概率章节.pdf",
+    "数学王m1-进阶概率答案 ch7_solution.pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ch07-000001",
+    "m1mk-ch07-000002",
+    "m1mk-ch07-000003",
+    "m1mk-ch07-000005"
+  ],
+  "held_reasons": {
+    "m1mk-ch07-000001": "原題未明示給定被選球員後兩次射門結果獨立，來源解答使用失敗概率的平方。Joy教學版補明此模型條件。",
+    "m1mk-ch07-000002": "原題中文(a)第二個概率符號P漏印，英文完整。",
+    "m1mk-ch07-000003": "來源解答(c)把0.0111/0.73誤算為111/730；正確為111/7300。",
+    "m1mk-ch07-000005": "原題(b)(ii)英文問會法語，中文問不會；來源解答採不會但把21/40÷3/5誤算1971/2224。"
+  },
+  "question_ids": [
+    "m1mk-ch07-000001",
+    "m1mk-ch07-000002",
+    "m1mk-ch07-000003",
+    "m1mk-ch07-000004",
+    "m1mk-ch07-000005",
+    "m1mk-ch07-000006",
+    "m1mk-ch07-000007",
+    "m1mk-ch07-000008",
+    "m1mk-ch07-000009",
+    "m1mk-ch07-000010"
+  ],
+  "release_authorized": false,
+  "source_hashes": {
+    "数学M1王 进阶概率章节.pdf": "f857928b72b76fe22841644fa563ec98d48891c29803867f3b584964643e506b",
+    "数学王m1-进阶概率答案 ch7_solution.pdf": "c714d535a1a17de27b2277d30278f9422f915bfb9b8e55a77acee4a956c34be8"
+  },
+  "source_part_id": "m1mk-ch07",
+  "status": "ready",
+  "subject": "M1"
+}

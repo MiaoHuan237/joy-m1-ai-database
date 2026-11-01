@@ -1,0 +1,113 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ex-ch07-000001",
+    "m1mk-ex-ch07-000003",
+    "m1mk-ex-ch07-000004",
+    "m1mk-ex-ch07-000005",
+    "m1mk-ex-ch07-000006",
+    "m1mk-ex-ch07-000008",
+    "m1mk-ex-ch07-000009",
+    "m1mk-ex-ch07-000010",
+    "m1mk-ex-ch07-000011",
+    "m1mk-ex-ch07-000012",
+    "m1mk-ex-ch07-000013",
+    "m1mk-ex-ch07-000014"
+  ],
+  "delegation_record": "User delegated all Math King examples and exercises in probability, discrete and normal chapters; local candidates only; independent review required.",
+  "example_page_ranges": {
+    "m1mk-ex-ch07-000001": [
+      2,
+      3
+    ],
+    "m1mk-ex-ch07-000002": [
+      3,
+      5
+    ],
+    "m1mk-ex-ch07-000003": [
+      6,
+      7
+    ],
+    "m1mk-ex-ch07-000004": [
+      7,
+      9
+    ],
+    "m1mk-ex-ch07-000005": [
+      9,
+      10
+    ],
+    "m1mk-ex-ch07-000006": [
+      10,
+      12
+    ],
+    "m1mk-ex-ch07-000007": [
+      12,
+      14
+    ],
+    "m1mk-ex-ch07-000008": [
+      15,
+      16
+    ],
+    "m1mk-ex-ch07-000009": [
+      17,
+      18
+    ],
+    "m1mk-ex-ch07-000010": [
+      18,
+      19
+    ],
+    "m1mk-ex-ch07-000011": [
+      19,
+      20
+    ],
+    "m1mk-ex-ch07-000012": [
+      20,
+      21
+    ],
+    "m1mk-ex-ch07-000013": [
+      22,
+      23
+    ],
+    "m1mk-ex-ch07-000014": [
+      23,
+      25
+    ]
+  },
+  "expected_files": [
+    "数学M1王 进阶概率章节.pdf",
+    "数学王m1-进阶概率答案 ch7_solution.pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ex-ch07-000002",
+    "m1mk-ex-ch07-000007"
+  ],
+  "held_reasons": {
+    "m1mk-ex-ch07-000002": "原書中文第四小問誤標(c)，英文及解答均為(d)。",
+    "m1mk-ex-ch07-000007": "原書解答(a)中英文文字將P(B)=P(A)−31/100誤印為加號；下一式及最終答案使用減號。"
+  },
+  "question_ids": [
+    "m1mk-ex-ch07-000001",
+    "m1mk-ex-ch07-000002",
+    "m1mk-ex-ch07-000003",
+    "m1mk-ex-ch07-000004",
+    "m1mk-ex-ch07-000005",
+    "m1mk-ex-ch07-000006",
+    "m1mk-ex-ch07-000007",
+    "m1mk-ex-ch07-000008",
+    "m1mk-ex-ch07-000009",
+    "m1mk-ex-ch07-000010",
+    "m1mk-ex-ch07-000011",
+    "m1mk-ex-ch07-000012",
+    "m1mk-ex-ch07-000013",
+    "m1mk-ex-ch07-000014"
+  ],
+  "record_kind": "worked_example",
+  "release_authorized": false,
+  "source_hashes": {
+    "数学M1王 进阶概率章节.pdf": "f857928b72b76fe22841644fa563ec98d48891c29803867f3b584964643e506b",
+    "数学王m1-进阶概率答案 ch7_solution.pdf": "c714d535a1a17de27b2277d30278f9422f915bfb9b8e55a77acee4a956c34be8"
+  },
+  "source_part_id": "m1mk-ex-ch07",
+  "status": "ready",
+  "subject": "M1"
+}
