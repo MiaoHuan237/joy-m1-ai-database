@@ -1,6 +1,6 @@
 # Joy M1 AI Database
 
-独立 M1 本地工程，面向 HKDSE 2027 及以后。当前 **没有正式题库**；积分法应用与求导法应用两个模块的原始 PDF 已取得，候选接入与待审计数见只读 `check` 及 PROJECT_STATE.md。不是 M2 的分支，无远端，无 M2 运行依赖。
+独立 M1 本地工程，面向 HKDSE 2027 及以后。当前 **正式可用46道完整题，两章各23，18道待核实继续排除**；积分法应用与求导法应用两个模块的原始 PDF 已取得，候选接入与待审计数见只读 `check` 及 PROJECT_STATE.md。不是 M2 的分支，无远端，无 M2 运行依赖。
 
 ## 使用
 
@@ -13,7 +13,7 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate
 PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
 ```
 
-check 返回实际缺文件和候选计数；query 默认仅正式库，当前返回 no_formal_release。项目固定根目录，不读取 M2 或环境中的数据库连接。
+check 返回实际缺文件和候选计数；query 默认仅正式库，发布后返回已核验的不可变正式快照；尚无发布才返回 no_formal_release。项目固定根目录，不读取 M2 或环境中的数据库连接。
 
 ## 放入首章资料与续跑
 
@@ -44,11 +44,11 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 backup chapter-snapshot
 PYTHONPATH=src .venv/bin/python -m joy_m1 restore backups/chapter-snapshot chapter-check
 ```
 
-本轮 scope 已按真实三份 PDF 及34题范围固化；validate/accept 仍要求精确匹配的独立复核，不能仅靠 scope ready 入库。恢复写入全新 backups/restored/chapter-check，不替换活动数据。没有 promotion 命令。
+本轮 scope 已按真实三份 PDF 及34题范围固化；validate/accept 仍要求精确匹配的独立复核，不能仅靠 scope ready 入库。恢复写入全新 backups/restored/chapter-check，不替换活动数据。首个正式发布合同及命令见 docs/RELEASE_CONTRACT.md。
 
 ## 结构与维护
 
-src/joy_m1 为 CLI 与验证；config 为 schema、taxonomy 和委托范围；docs/history 是 8 份历史文件原字节归档；data/inbox 接收资料，data/raw 原始身份文件，data/staging 待审转录，data/candidates 不可变候选；data/state 存登记、锁、日志；releases 预留正式发布；exports 导出；backups 本地恢复包。
+src/joy_m1 为 CLI 与验证；config 为 schema、taxonomy 和委托范围；docs/history 是 8 份历史文件原字节归档；data/inbox 接收资料，data/raw 原始身份文件，data/staging 待审转录，data/candidates 不可变候选；data/state 存登记、锁、日志；releases 保存不可变正式发布；exports 导出；backups 本地恢复包。
 
 data/test-runs 仅为合成测试临时目录，测试结束清理。运行日志位于 data/state。敏感数据、恢复包、虚拟环境均被 Git 忽略，代码文档只显式提交。本地备份与源数据同盘，无法防范整盘损坏。
 
@@ -66,7 +66,7 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 check
 PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1qd-ch05-000004
 ```
 
-资料继续放 `data/inbox/`。本轮只登记指定三份PDF；其他章节须单独确定范围，不自动扫描或接入。修订PDF不要覆盖已登记同名原件，应保留原件并在聊天说明更正来源。解决待审问题后，沿用现有ID重新生成变更批次并独立复核；已接收候选不覆盖。本轮没有promotion。
+资料继续放 `data/inbox/`。本轮只登记指定三份PDF；其他章节须单独确定范围，不自动扫描或接入。修订PDF不要覆盖已登记同名原件，应保留原件并在聊天说明更正来源。解决待审问题后，沿用现有ID重新生成变更批次并独立复核；已接收候选不覆盖。此段为候选接入历史；正式发布状态以 PROJECT_STATE.md 顶部为准。
 
 ## 求导法应用模块（2026-11-01）
 

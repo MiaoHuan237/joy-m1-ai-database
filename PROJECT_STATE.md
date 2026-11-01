@@ -1,3 +1,27 @@
+# 当前正式状态 — 2026-11-01
+
+**正式可用46道完整题（两章各23），待核实18道（首章11、求导法应用7）。例题不纳入。** 用户确认提案digest后完成最小首发流程；原两候选包及题目内容未变。
+
+正式release digest：`3a56262431c9bd53e9e69e4152a093e7f6624a461344ef9d48004cca02e8fd90`。默认query读取正式快照，不回退候选。28项测试通过；独立代码复核无阻断；两章各3题正式抽题验收通过，18待审全部排除。4图和6原始PDF可回查。正式恢复297文件SHA及查询等值。
+
+完整验证见docs/RELEASE_VERIFICATION_20261101.md，发布合同见docs/RELEASE_CONTRACT.md。备份backups/m1-first-formal-20261101；正式导出exports/m1-first-formal-20261101.json。
+
+下一章数学王不定积分题目PDF、答案PDF及辅助ZIP已在data/inbox，文件层面齐全；内容覆盖尚未核验，未开始接入。新资料仍放data/inbox并明确模块后续跑。本轮完成，无待批准工程操作；待核实题仍需可靠勘误依据。
+
+---
+
+## 以下为历史准备及接入记录（不代表当前正式状态）
+
+# 发布准备状态 — 基于 a62a541
+
+46候选预检通过，原两章内容与已验证备份字节一致；18待核实继续挂起。当前正式可用0题：现有CLI没有promotion/release，正式reader合同尚未建立；尚未批准或执行正式发布。两章各3题候选只读演练通过，不冒称正式验收。
+
+具体46题ID、来源/答案/图片/标签校验及待批准操作见exports/release-preflight-a62a541.md，机器材料位于data/staging/release-preflight-a62a541/。提案digest为5afbb1919acddac48c6073b0d4f3104858c6bb0ddd59daad9a8f0b53c979d8a2（提案身份，非已发布release）。
+
+本轮检查期间inbox新增数学王两模块资料：不定积分题目24页/答案10页，求导法应用题目53页/答案17页，各有题目和答案MMD ZIP。原始文件均在inbox，未登记或入库；仅确认文件齐全与PDF可读，内容覆盖尚未核对。与已有Quick Drill来源严格区分。
+
+---
+
 # Project State — 当前状态 2026-11-01（求导法应用接入完成）
 
 实际项目根、realpath与Git根均为 `/Users/miaohuanjoy/Desktop/joy-m1-ai-database`；独立main，无远端，无M2读写或运行依赖。目标2027及以后；沿用已核对课程分类，年度适用限制见docs/CURRICULUM.md。

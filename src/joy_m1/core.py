@@ -1,4 +1,4 @@
-"""Guarded local storage. No publication, remote database, or M2 fallback."""
+"""Guarded local storage. Immutable approved publication; no remote database or M2 fallback."""
 import fcntl
 import hashlib
 import io
@@ -316,12 +316,20 @@ class Store:
             release=self.path('releases/current.json')
             if not release.exists():
                 return {'subject':'M1','dataset':'formal','status':'no_formal_release','complete_questions':0,'subquestions':0,'records':[],'provenance':{}}
-            raise SafetyError('Formal release reader requires a separately approved release contract; no fallback')
+            from .release import read
+            return read(self,search)
+        directory=self.path('data/candidates')
+        return self._candidate_query([self.json(p) for p in sorted(directory.glob('*.json'))],search)
+
+    def promote(self, proposal, approval):
+        from .release import promote
+        return promote(self,proposal,approval)
+
+    def _candidate_query(self, packages, search=None):
         self._sources()
         records=[]; provenance={}; source_parts={}; seen=set()
-        directory=self.path('data/candidates')
-        for p in sorted(directory.glob('*.json')):
-            package=self.json(p); batch=package['batch']
+        for package in packages:
+            batch=package['batch']
             if package['subject'] != 'M1' or batch['subject'] != 'M1' or digest(package['batch_bytes'].encode()) != package['batch_sha256'] or json.loads(package['batch_bytes']) != batch:
                 raise SafetyError('Invalid candidate identity')
             if package['review']['batch_sha256'] != package['batch_sha256'] or package['review']['scope_sha256'] != digest(package['scope_bytes'].encode()) or json.loads(package['scope_bytes']) != package['scope']:
@@ -371,7 +379,7 @@ class Store:
             target=self.path('backups/'+tag,write=True)
             if target.exists(): raise SafetyError('Backup already exists')
             files=[]
-            for folder in ('config','data/raw','data/staging','data/candidates'):
+            for folder in ('config','data/raw','data/staging','data/candidates','releases'):
                 for p in sorted(self.path(folder).rglob('*')):
                     self.path(p)
                     if p.is_file(): files.append(p)
@@ -381,7 +389,7 @@ class Store:
             contents={str(p.relative_to(self.root)):self.read(p) for p in files}
             target.mkdir(parents=True,mode=0o700)
             for rel,data in contents.items(): self.write(target/rel,data)
-            self.write(target/'manifest.json',encode({'subject':'M1','kind':'candidate-recovery-not-release',
+            self.write(target/'manifest.json',encode({'subject':'M1','kind':'m1-local-recovery-v1',
                 'files':[{'path':rel,'sha256':digest(data)} for rel,data in contents.items()]}))
             return target
 
@@ -391,11 +399,11 @@ class Store:
             source=self.path(backup)
             if not source.is_relative_to(self.root/'backups'): raise SafetyError('Restore source must be a local backup')
             manifest=self.json(source/'manifest.json')
-            if manifest.get('subject') != 'M1' or manifest.get('kind') != 'candidate-recovery-not-release': raise SafetyError('Not M1 candidate recovery')
+            if manifest.get('subject') != 'M1' or manifest.get('kind') not in ('candidate-recovery-not-release','m1-local-recovery-v1'): raise SafetyError('Not M1 candidate recovery')
             contents={}
             for item in manifest['files']:
                 rel=Path(item['path'])
-                if rel.is_absolute() or '..' in rel.parts or str(rel) in contents or not (str(rel).startswith(('config/','data/raw/','data/staging/','data/candidates/')) or str(rel)=='data/state/registry.json'):
+                if rel.is_absolute() or '..' in rel.parts or str(rel) in contents or not (str(rel).startswith(('config/','data/raw/','data/staging/','data/candidates/')) or str(rel)=='data/state/registry.json' or (manifest['kind']=='m1-local-recovery-v1' and str(rel).startswith('releases/'))):
                     raise SafetyError('Unsafe recovery entry')
                 data=self.read(source/rel)
                 if digest(data) != item['sha256']: raise SafetyError('Backup hash mismatch')
