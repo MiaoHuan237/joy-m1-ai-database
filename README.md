@@ -133,3 +133,7 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope data/staging/mathking-er
 ```sh
 PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1qd-ch03-000020
 ```
+
+## 当前正式库：135题（2026-11-01）
+
+新增89题已按精确提案批准发布；默认query返回正式135题，内容待审0。旧46版本保留，继承分类警告1项保留。真实release digest：497e6b0fb200883464037f54ef13b940286d9836a891320320650a87afcef31b。验收与恢复结果见docs/RELEASE_135_VERIFICATION.md；此前章节中的数量是历史状态。

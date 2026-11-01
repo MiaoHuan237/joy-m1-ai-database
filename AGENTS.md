@@ -17,3 +17,5 @@
 - 数学王勘误版须保留原ID/原题/来源答案；教学使用读取joy_erratum记录的question_text_normalized及provenance.independent_solution。原来源答案可能含已知错误，不将其当作勘误答案。补充scope绑定的历史all-records不可改写；本地勘误不是出版社/官方勘误，也不等于正式发布批准。
 
 - Quick Drill历史18待审已获Joy勘误及候选入库委托，遵守同样原文保留、绑定历史证据及独立复核规则；不构成正式发布批准。
+
+- 后续135题发布已获用户精确提案SHA c7d7fd5ddf01542a9548621b4e4dd36dcedc0a8b3b6e76729874e353ea09962b 批准并完成；当前release 497e6b0fb200883464037f54ef13b940286d9836a891320320650a87afcef31b，旧46版保留。历史候选委托不等于其他未来发布批准。
