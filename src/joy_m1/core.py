@@ -16,7 +16,11 @@ from pypdf import PdfReader
 ROOT = Path('/Users/miaohuanjoy/Desktop/joy-m1-ai-database')
 EXPECTED = ('M1 Quick Drill-定积分题目.pdf', '定积分答案1.pdf', '定积分答案2.pdf')
 DIFFERENTIATION_FILES = ('M1 Quick Drill-求导法的应用.pdf', 'quick Drill-求导法的应用MSM1_CH03_SOL.pdf', 'quickdrill-求导法的应用乙部MS-M1_CH_B1_SOL.pdf')
-SOURCE_SETS = (EXPECTED, DIFFERENTIATION_FILES)
+MATHKING_INTEGRATION_FILES = ('数学M1王-不定积分及其应用.pdf', 'M1 数学王-不定积分及其应用 ch5_solution.pdf')
+MATHKING_DIFFERENTIATION_FILES = ('数学M1王-求导法应用.pdf', 'M1 数学王-求导法的应用 ch4_solution (1).pdf')
+SOURCE_SETS = (EXPECTED, DIFFERENTIATION_FILES, MATHKING_INTEGRATION_FILES, MATHKING_DIFFERENTIATION_FILES)
+SOURCE_IDENTITIES = {files: ('m1qd', 'M1 Quick Drill') if files in (EXPECTED, DIFFERENTIATION_FILES)
+                     else ('m1mk', '數學王 M1') for files in SOURCE_SETS}
 FILE_ROLES = {name: ('questions' if i == 0 else 'source_answers') for files in SOURCE_SETS for i, name in enumerate(files)}
 CHECKS = ('mapping', 'boundaries', 'subquestions', 'math', 'assets', 'answers', 'printed_pages', 'reading_order')
 
@@ -167,6 +171,7 @@ class Store:
             expected=tuple(scope.get('expected_files',()))
             if expected not in SOURCE_SETS:
                 raise SafetyError('Unknown authorized module source set')
+            source_id, source_title = SOURCE_IDENTITIES[expected]
             sources={sha:e for sha,e in all_sources.items() if e['file_name'] in expected}
             schema=self.json('config/question.schema.json')
             validator=Draft202012Validator(schema)
@@ -176,8 +181,8 @@ class Store:
                 'type':'object',
                 'required':['source_id','subject','source_title','source_type','edition','publisher','publication_year','language','notes'],
                 'properties': {
-                    'source_id':{'const':'m1qd'}, 'subject':{'const':'M1'},
-                    'source_title':{'const':'M1 Quick Drill'}, 'source_type':{'const':'textbook'},
+                    'source_id':{'const':source_id}, 'subject':{'const':'M1'},
+                    'source_title':{'const':source_title}, 'source_type':{'const':'textbook'},
                     'edition':{'type':['string','null']}, 'publisher':{'type':['string','null']},
                     'publication_year':{'type':['integer','null'],'minimum':1000,'maximum':9999},
                     'language':{'type':'string','minLength':1}, 'notes':{'type':['string','null']}}}
@@ -198,7 +203,7 @@ class Store:
                 issue('E013','Part file name does not match registered source')
             if type(part['page_count']) is not int or part['page_count'] != registered['page_count']:
                 issue('E006','Part page count differs from actual PDF')
-            if type(part['part_order']) is not int or part['part_order'] < 1 or part['source_part_id'] != f"m1qd-ch{part['part_order']:02d}" or part['source_id'] != 'm1qd':
+            if type(part['part_order']) is not int or part['part_order'] < 1 or part['source_part_id'] != f"{source_id}-ch{part['part_order']:02d}" or part['source_id'] != source_id:
                 issue('E014','Part identity/order mismatch')
             full_ids=scope.get('question_ids',[])
             candidate_ids=scope.get('candidate_question_ids',full_ids)
@@ -223,7 +228,7 @@ class Store:
                 for error in structural: issue('E012',error.message,qid)
                 if structural: continue
                 if index > len(candidate_ids) or qid != candidate_ids[index-1]: issue('E011','IDs must preserve scoped chapter reading order',qid)
-                if q['source_id'] != 'm1qd' or q['source_part_id'] != part['source_part_id']: issue('E015','Source foreign key mismatch',qid)
+                if q['source_id'] != source_id or q['source_part_id'] != part['source_part_id']: issue('E015','Source foreign key mismatch',qid)
                 if q['source_chapter'] != part['source_chapter'] or not q['source_chapter']: issue('R002','Source chapter unresolved',qid,'REVIEW')
                 if q['canonical_chapter_id'] not in taxonomy: issue('R001','Canonical mapping unresolved',qid,'REVIEW')
                 if not 1 <= q['pdf_page_start'] <= q['pdf_page_end'] <= part['page_count']: issue('E006','Invalid PDF range',qid)

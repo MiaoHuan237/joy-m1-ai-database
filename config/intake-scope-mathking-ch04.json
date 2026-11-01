@@ -1,0 +1,63 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ch04-000001",
+    "m1mk-ch04-000002",
+    "m1mk-ch04-000003",
+    "m1mk-ch04-000004",
+    "m1mk-ch04-000005",
+    "m1mk-ch04-000006",
+    "m1mk-ch04-000007",
+    "m1mk-ch04-000008",
+    "m1mk-ch04-000011",
+    "m1mk-ch04-000012",
+    "m1mk-ch04-000013",
+    "m1mk-ch04-000014",
+    "m1mk-ch04-000015",
+    "m1mk-ch04-000016",
+    "m1mk-ch04-000018"
+  ],
+  "delegation_record": "User requested importing Math King indefinite integration and differentiation applications chapters. This is delegated candidate execution, not per-question approval or publication approval.",
+  "expected_files": [
+    "数学M1王-求导法应用.pdf",
+    "M1 数学王-求导法的应用 ch4_solution (1).pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ch04-000009",
+    "m1mk-ch04-000010",
+    "m1mk-ch04-000017"
+  ],
+  "held_reasons": {
+    "m1mk-ch04-000009": "題目PDF49英文positive constant而中文僅常數。k=-35/36也滿足導數條件；來源答案PDF7依正值條件捨去負解，中英條件影響解，待可信勘誤。",
+    "m1mk-ch04-000010": "題目PDF49及答案PDF8聲稱在x≠-1整個定義域遞增；導數正只保證兩個區間各自遞增，反例g(-2)=4>g(0)=-2。保留原文待範圍澄清。",
+    "m1mk-ch04-000017": "來源答案PDF17最小值729與同頁g(0)=0矛盾；全實數定義域下k=1時最小值為0。保留來源原答案待勘誤，不靜默替換。"
+  },
+  "question_ids": [
+    "m1mk-ch04-000001",
+    "m1mk-ch04-000002",
+    "m1mk-ch04-000003",
+    "m1mk-ch04-000004",
+    "m1mk-ch04-000005",
+    "m1mk-ch04-000006",
+    "m1mk-ch04-000007",
+    "m1mk-ch04-000008",
+    "m1mk-ch04-000009",
+    "m1mk-ch04-000010",
+    "m1mk-ch04-000011",
+    "m1mk-ch04-000012",
+    "m1mk-ch04-000013",
+    "m1mk-ch04-000014",
+    "m1mk-ch04-000015",
+    "m1mk-ch04-000016",
+    "m1mk-ch04-000017",
+    "m1mk-ch04-000018"
+  ],
+  "release_authorized": false,
+  "source_hashes": {
+    "M1 数学王-求导法的应用 ch4_solution (1).pdf": "c4f000477b628cc849a9f771ec2d376f8ee7d11d4b2f1a1d160f5a5ea8af7530",
+    "数学M1王-求导法应用.pdf": "68a456905e91b34856d64c5db02ada52b0222c84f2e7b368bb7a2e985ae4678e"
+  },
+  "source_part_id": "m1mk-ch04",
+  "status": "ready",
+  "subject": "M1"
+}

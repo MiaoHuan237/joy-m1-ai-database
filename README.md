@@ -1,6 +1,6 @@
 # Joy M1 AI Database
 
-独立 M1 本地工程，面向 HKDSE 2027 及以后。当前 **正式可用46道完整题，两章各23，18道待核实继续排除**；积分法应用与求导法应用两个模块的原始 PDF 已取得，候选接入与待审计数见只读 `check` 及 PROJECT_STATE.md。不是 M2 的分支，无远端，无 M2 运行依赖。
+独立 M1 本地工程，面向 HKDSE 2027 及以后。当前 **正式可用46道完整题，两章各23，累计21道待核实继续排除**；积分法应用与求导法应用两个模块的原始 PDF 已取得，候选接入与待审计数见只读 `check` 及 PROJECT_STATE.md。不是 M2 的分支，无远端，无 M2 运行依赖。
 
 ## 使用
 
@@ -84,3 +84,14 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1q
 `check` 的候选数是两章累计数；上述query仅返回求导法应用。新scope与首章scope分开；每个候选保存自己的来源和复核快照，不用新scope重写首章。
 
 本次审计材料位于 `data/staging/diff-intake-20261101/`。恢复包、导出和当前结果见 PROJECT_STATE.md。以后新资料仍放 `data/inbox/` 并在本聊天指定模块；未知来源不会自动登记。待核实题须提供勘误或明确修订依据后重新核验，不覆盖原候选。
+
+## 数学王两章候选（2026-11-01）
+
+数学王独立来源m1mk：不定积分ch05新增13候选，求导应用ch04新增15候选、3待审。原46正式题不变；候选存储累计74题，其中新增28尚未正式发布。完整记录见docs/MATHKING_VERIFICATION_20261101.md。
+
+```sh
+PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1mk-
+PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope config/intake-scope-mathking-ch04.json
+```
+
+两组来源文件只使用各自原PDF答案，MMD仅辅助。新增候选的后续发布需明确批次批准。新资料仍放data/inbox并指定模块；不自动扩展来源。

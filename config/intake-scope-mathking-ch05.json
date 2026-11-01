@@ -1,0 +1,48 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ch05-000001",
+    "m1mk-ch05-000002",
+    "m1mk-ch05-000003",
+    "m1mk-ch05-000004",
+    "m1mk-ch05-000005",
+    "m1mk-ch05-000006",
+    "m1mk-ch05-000007",
+    "m1mk-ch05-000008",
+    "m1mk-ch05-000009",
+    "m1mk-ch05-000010",
+    "m1mk-ch05-000011",
+    "m1mk-ch05-000012",
+    "m1mk-ch05-000013"
+  ],
+  "delegation_record": "User requested importing Math King indefinite integration and differentiation applications chapters. This is delegated candidate execution, not per-question approval or publication approval.",
+  "expected_files": [
+    "数学M1王-不定积分及其应用.pdf",
+    "M1 数学王-不定积分及其应用 ch5_solution.pdf"
+  ],
+  "held_question_ids": [],
+  "held_reasons": {},
+  "question_ids": [
+    "m1mk-ch05-000001",
+    "m1mk-ch05-000002",
+    "m1mk-ch05-000003",
+    "m1mk-ch05-000004",
+    "m1mk-ch05-000005",
+    "m1mk-ch05-000006",
+    "m1mk-ch05-000007",
+    "m1mk-ch05-000008",
+    "m1mk-ch05-000009",
+    "m1mk-ch05-000010",
+    "m1mk-ch05-000011",
+    "m1mk-ch05-000012",
+    "m1mk-ch05-000013"
+  ],
+  "release_authorized": false,
+  "source_hashes": {
+    "M1 数学王-不定积分及其应用 ch5_solution.pdf": "3bab42c0e329c5f0706af2646e5e6d7779dbf0f46915f1a51bb63b4d0ba8cdd9",
+    "数学M1王-不定积分及其应用.pdf": "1d66fa604809fe5c53a128a4f56a8427094eafe0baed85b652bf420bdcaa3081"
+  },
+  "source_part_id": "m1mk-ch05",
+  "status": "ready",
+  "subject": "M1"
+}

@@ -35,3 +35,16 @@ backup 备份 config、raw、staging、candidates 及独立登记状态，逐文
 `check`、`validate`、`accept`可传`--scope config/intake-scope-differentiation.json`；默认仍为首章`config/intake-scope.json`。每个scope只准使用它的三个来源。题干和答案不能跨模块混用；每次查询仍核验所有已登记原PDF及候选内的scope/review快照。新增资料不能改变首章候选字节、ID或授权。
 
 第3章范围固化为30完整练习，6例题排除，ID为m1qd-ch03-000001至000030；候选与待审分区穷尽此范围。原题PDF、两份答案PDF及三辅助ZIP原字节均按SHA保存；MMD行范围仅用于辅助追溯，PDF页码来自原件逐页核对。错误来源也可以类型为source_full_solution：这表示完整覆盖所问部分，不表示内容正确；有冲突的完整题仍留staging，不进候选。
+
+## 數學王兩章擴展（2026-11-01）
+
+用户本轮明确指定数学王不定积分及其应用、求导法应用。新增logical source `m1mk`，source_title `數學王 M1`，不重用m1qd身份。仅新增四个确切PDF名（两组，不允许跨章借答案）：
+
+- ch05：数学M1王-不定积分及其应用.pdf；M1 数学王-不定积分及其应用 ch5_solution.pdf。
+- ch04：数学M1王-求导法应用.pdf；M1 数学王-求导法的应用 ch4_solution (1).pdf。
+
+scope分别为config/intake-scope-mathking-ch05.json与config/intake-scope-mathking-ch04.json。原PDF确认应试练习Q1–Q13与Q1–Q18，分别采用m1mk-ch05-000001..000013及m1mk-ch04-000001..000018。讲解例题独立登记排除；题目完整保留英文及中文，若两种语言条件影响数学结果则待审，不擅自优先一种语言。
+
+PDF页码与印刷页码由原页目视核对，MMD行范围单独存question-index。原MMD字节保留，转录补漏记录与教材本身的冲突分开。完整来源解答保存于provenance.answers；答案正负表以文字及绑定原PDF的整页影像保留，影像caption明确同页可能有别题，仅按本题号回查。分值来自题目，评分为教材评分，不称官方评分。
+
+schema和taxonomy以及原两章scope均不改动，新来源映射由精确文件组限定；默认正式查询仍核验原46题不可变release。本轮仅候选接入，不建立新release或更换current指针。正式合同已建立，见RELEASE_CONTRACT.md；上文关于尚无promotion的描述为早期接入阶段记录。
