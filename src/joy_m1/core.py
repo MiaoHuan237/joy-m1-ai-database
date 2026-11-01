@@ -214,15 +214,22 @@ class Store:
             candidate_ids=scope.get('candidate_question_ids',full_ids)
             if not isinstance(full_ids,list) or not full_ids or full_ids != [f"{part['source_part_id']}-{n:06d}" for n in range(1,len(full_ids)+1)]:
                 issue('R_SCOPE','Full chapter identity sequence is incomplete',severity='REVIEW')
+            original_records = original_provenance = None
+            previous = scope.get('previously_accepted_question_ids', [])
+            if 'supplement_of' in scope:
+                from .errata import originals
+                original_records, original_provenance = originals(self, scope, batch)
+            elif previous:
+                raise SafetyError('Previously accepted partition requires bound supplement evidence')
             if 'candidate_question_ids' in scope:
                 held=scope.get('held_question_ids',[])
                 reasons=scope.get('held_reasons',{})
-                if (not isinstance(candidate_ids,list) or not isinstance(held,list)
-                    or not all(isinstance(x,str) for x in candidate_ids+held)
-                    or len(set(candidate_ids+held)) != len(candidate_ids+held)
-                    or set(candidate_ids+held) != set(full_ids)
-                    or candidate_ids != [x for x in full_ids if x not in held]
-                    or held != [x for x in full_ids if x not in candidate_ids]
+                if (not isinstance(candidate_ids,list) or not isinstance(held,list) or not isinstance(previous,list)
+                    or not all(isinstance(x,str) for x in candidate_ids+held+previous)
+                    or len(set(candidate_ids+held+previous)) != len(candidate_ids+held+previous)
+                    or set(candidate_ids+held+previous) != set(full_ids)
+                    or candidate_ids != [x for x in full_ids if x not in held+previous]
+                    or held != [x for x in full_ids if x not in candidate_ids+previous]
                     or not isinstance(reasons,dict) or set(reasons) != set(held)
                     or any(not isinstance(v,str) or not v.strip() for v in reasons.values())):
                     issue('R_SCOPE','Candidate and held partitions must exhaust full scope with reasons',severity='REVIEW')
@@ -255,6 +262,11 @@ class Store:
                 if q['status'] != 'reviewed': issue('R005','Record has not completed review',qid,'REVIEW')
                 if q['answer'] is not None or q['solution'] is not None: issue('E_ANSWER','Keep typed answers/independent solutions in provenance sidecar',qid)
                 prov=batch['provenance'][qid]
+                if original_records is not None:
+                    from .errata import validate_record
+                    validate_record(q, prov, original_records[qid], original_provenance[qid])
+                elif 'erratum' in prov or 'joy_erratum' in q['tags']:
+                    raise SafetyError('Erratum requires a bound supplement scope')
                 if not all(k in prov for k in ('answers','assets','independent_solution','adaptations','joy_topics','marks')):
                     issue('E_PROVENANCE','Incomplete content separation',qid)
                 # Content stays data; paths are resolved by the guarded store, never executed.

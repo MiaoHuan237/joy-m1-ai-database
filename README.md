@@ -97,7 +97,7 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope config/intake-scope-math
 两组来源文件只使用各自原PDF答案，MMD仅辅助。新增候选的后续发布需明确批次批准。新资料仍放data/inbox并指定模块；不自动扩展来源。
 
 
-## 数学王例题已完整接入（当前状态）
+## 数学王例题接入记录（勘误前）
 
 两章40例题全部登记保留，29通过独立复核进入候选，11因教材原错待审。连同31课后练习，数学王合计71题=57候选+14待审；M1候选存储103题，正式可用仍46。完整报告见docs/MATHKING_EXAMPLES_VERIFICATION_20261101.md。待审清单及原因见exports/mathking-examples-review-20261101.md。
 
@@ -107,3 +107,17 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope config/intake-scope-math
 ```
 
 例题用m1mk-ex-ch05/ch04独立分区，答案绑定同一原题PDF；原课后练习身份和内容不变。资料/完整待审记录位于data/staging/mathking-examples-20261101，候选导出exports/m1-mathking-examples-20261101.json；新资料仍放data/inbox并指定章节续跑。本轮无正式发布。
+
+
+## 数学王勘误后当前状态
+
+两章71题全部进入候选：31练习+40例题；数学王待审0。新增14道Joy勘误题保留原ID/原题/来源答案，以question_text_normalized提供勘误题文，provenance.independent_solution提供完整勘误解答；不要把仍保留的错误来源答案用于教学。不是出版社或官方勘误。
+
+M1候选共117题，其他来源仍18待审；正式可用仍46题。详见docs/MATHKING_ERRATA_VERIFICATION_20261101.md及exports/mathking-errata-preview-20261101.md。三个勘误scope位于data/staging/mathking-errata-20261101，每个通过supplement_of绑定旧证据；这些已绑定文件不可改写。
+
+```sh
+PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1mk-ch04-000017
+PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope data/staging/mathking-errata-20261101/exercises-ch04-scope.json
+```
+
+本轮未正式发布。新资料仍放data/inbox并指定章节；其他待审题须另行明确范围后修订。
