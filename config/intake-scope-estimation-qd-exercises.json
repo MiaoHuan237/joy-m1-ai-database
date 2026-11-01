@@ -1,0 +1,69 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1qd-ch08-000001",
+    "m1qd-ch08-000002",
+    "m1qd-ch08-000004",
+    "m1qd-ch08-000005",
+    "m1qd-ch08-000006",
+    "m1qd-ch08-000007",
+    "m1qd-ch08-000008",
+    "m1qd-ch08-000010",
+    "m1qd-ch08-000011",
+    "m1qd-ch08-000012",
+    "m1qd-ch08-000013",
+    "m1qd-ch08-000014",
+    "m1qd-ch08-000015",
+    "m1qd-ch08-000016",
+    "m1qd-ch08-000018",
+    "m1qd-ch08-000019",
+    "m1qd-ch08-000020"
+  ],
+  "delegation_record": "User requested estimation intake; Math King all examples and exercises, Quick Drill complete exercises; delegated candidates only, independent review required.",
+  "expected_files": [
+    "M1 Quick Drill-点估计与置信区间.pdf",
+    "点估计与置信区间甲部-M1_CH08_SOL.pdf",
+    "点估计和置信区间乙部MS-M1_CH_B4_SOL.pdf"
+  ],
+  "held_question_ids": [
+    "m1qd-ch08-000003",
+    "m1qd-ch08-000009",
+    "m1qd-ch08-000017"
+  ],
+  "held_reasons": {
+    "m1qd-ch08-000003": "原題只給每5 cm³計數的泊松邊際分佈，未明示不同水樣獨立；來源解直接把1 L計數方差乘200。加入獨立水樣假設後，泊松可加性及後續CLT解成立。",
+    "m1qd-ch08-000009": "固定20次投射及每次相同成功概率不足以確定二項方差；原題只明示不同X觀察獨立，未明示每日投射互相獨立，Joy補充後二項模型成立。",
+    "m1qd-ch08-000017": "乙5(c)原PDF第250頁英文61.79%，第251頁中文61.97%；來源解B(IV)-6使用0.6179及z=−0.3得μ=96。用戶已明確選擇Joy版本採用61.79%。"
+  },
+  "question_ids": [
+    "m1qd-ch08-000001",
+    "m1qd-ch08-000002",
+    "m1qd-ch08-000003",
+    "m1qd-ch08-000004",
+    "m1qd-ch08-000005",
+    "m1qd-ch08-000006",
+    "m1qd-ch08-000007",
+    "m1qd-ch08-000008",
+    "m1qd-ch08-000009",
+    "m1qd-ch08-000010",
+    "m1qd-ch08-000011",
+    "m1qd-ch08-000012",
+    "m1qd-ch08-000013",
+    "m1qd-ch08-000014",
+    "m1qd-ch08-000015",
+    "m1qd-ch08-000016",
+    "m1qd-ch08-000017",
+    "m1qd-ch08-000018",
+    "m1qd-ch08-000019",
+    "m1qd-ch08-000020"
+  ],
+  "release_authorized": false,
+  "source_hashes": {
+    "M1 Quick Drill-点估计与置信区间.pdf": "e9dfe53edce1b2cf0db446e54bcfaf5d3af18342720e9f770e0a81c37d785ff4",
+    "点估计与置信区间甲部-M1_CH08_SOL.pdf": "7d8951374cd8bd34d39059d36fb5a8a91425aeaa5a0e1172ad37e5c85c8e7294",
+    "点估计和置信区间乙部MS-M1_CH_B4_SOL.pdf": "ad0b71d3671a4b868acb6a90bdcb1a6e9380c3ae14f0e9846da1060819e017a4"
+  },
+  "source_part_id": "m1qd-ch08",
+  "status": "ready",
+  "subject": "M1"
+}

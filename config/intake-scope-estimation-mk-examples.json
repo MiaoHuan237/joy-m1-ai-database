@@ -1,0 +1,113 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ex-ch10-000001",
+    "m1mk-ex-ch10-000002",
+    "m1mk-ex-ch10-000005",
+    "m1mk-ex-ch10-000009",
+    "m1mk-ex-ch10-000013"
+  ],
+  "delegation_record": "User requested estimation intake; Math King all examples and exercises, Quick Drill complete exercises; delegated candidates only, independent review required.",
+  "example_page_ranges": {
+    "m1mk-ex-ch10-000001": [
+      3,
+      5
+    ],
+    "m1mk-ex-ch10-000002": [
+      5,
+      6
+    ],
+    "m1mk-ex-ch10-000003": [
+      6,
+      7
+    ],
+    "m1mk-ex-ch10-000004": [
+      8,
+      10
+    ],
+    "m1mk-ex-ch10-000005": [
+      10,
+      11
+    ],
+    "m1mk-ex-ch10-000006": [
+      12,
+      13
+    ],
+    "m1mk-ex-ch10-000007": [
+      13,
+      14
+    ],
+    "m1mk-ex-ch10-000008": [
+      15,
+      15
+    ],
+    "m1mk-ex-ch10-000009": [
+      16,
+      17
+    ],
+    "m1mk-ex-ch10-000010": [
+      18,
+      19
+    ],
+    "m1mk-ex-ch10-000011": [
+      19,
+      21
+    ],
+    "m1mk-ex-ch10-000012": [
+      21,
+      21
+    ],
+    "m1mk-ex-ch10-000013": [
+      22,
+      23
+    ]
+  },
+  "expected_files": [
+    "数学M1王 点估计和区间估计章节.pdf",
+    "数学王m1点估计和区间估计课后题答案ch10_solution.pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ex-ch10-000003",
+    "m1mk-ex-ch10-000004",
+    "m1mk-ex-ch10-000006",
+    "m1mk-ex-ch10-000007",
+    "m1mk-ex-ch10-000008",
+    "m1mk-ex-ch10-000010",
+    "m1mk-ex-ch10-000011",
+    "m1mk-ex-ch10-000012"
+  ],
+  "held_reasons": {
+    "m1mk-ex-ch10-000003": "原題只給每分鐘泊松邊際分佈，沒有明示不同分鐘計數獨立。每小時方差150及泊松合併需要此模型前提；屬Joy模型補充，非單純判原書算錯。",
+    "m1mk-ex-ch10-000004": "(b)原解由8.46−0.2z=8.01錯算z=2.1並答96%；正確z=2.25，最近整數98。",
+    "m1mk-ex-ch10-000006": "原題只有方差4及n=25，沒有正態分佈或充分正態近似前提，不能由這些條件保證90%正態置信區間。Joy明示正態模型作教學補充，不聲稱原書算術有錯。",
+    "m1mk-ex-ch10-000007": "原解(b)不等式錯印寬度<8，後續n>106.09及107則與原題<5一致。",
+    "m1mk-ex-ch10-000008": "原解(b)錯用123和126而非原題139和143，因此0.5328不是本題答案。",
+    "m1mk-ex-ch10-000010": "(b)英文原題125、中文原題144互相衝突，原解按144。用戶已明確確認統一144。",
+    "m1mk-ex-ch10-000011": "(b)原解置信區間上限算式誤印3.333，應為3.33；最終區間正確。題目未明言已知σ公式，Joy補明所給90%區間是以總體σ構作的對稱z區間。",
+    "m1mk-ex-ch10-000012": "來源英文解答把身高寫作weight，概率首行錯印X̄>152；後續標準化與答案按原題156正確。"
+  },
+  "question_ids": [
+    "m1mk-ex-ch10-000001",
+    "m1mk-ex-ch10-000002",
+    "m1mk-ex-ch10-000003",
+    "m1mk-ex-ch10-000004",
+    "m1mk-ex-ch10-000005",
+    "m1mk-ex-ch10-000006",
+    "m1mk-ex-ch10-000007",
+    "m1mk-ex-ch10-000008",
+    "m1mk-ex-ch10-000009",
+    "m1mk-ex-ch10-000010",
+    "m1mk-ex-ch10-000011",
+    "m1mk-ex-ch10-000012",
+    "m1mk-ex-ch10-000013"
+  ],
+  "record_kind": "worked_example",
+  "release_authorized": false,
+  "source_hashes": {
+    "数学M1王 点估计和区间估计章节.pdf": "0d1adad2477f38d2089f8f0fdcd3604d248971ee14c60b9b7a41f629fd8e9f4e",
+    "数学王m1点估计和区间估计课后题答案ch10_solution.pdf": "6e929c6146f1f282a84fb0c05f50e3aa9dc0602c0a408b7ab47812fc7df5024c"
+  },
+  "source_part_id": "m1mk-ex-ch10",
+  "status": "ready",
+  "subject": "M1"
+}

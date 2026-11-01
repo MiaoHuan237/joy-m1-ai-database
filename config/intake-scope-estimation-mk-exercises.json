@@ -1,0 +1,31 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ch10-000001",
+    "m1mk-ch10-000003"
+  ],
+  "delegation_record": "User requested estimation intake; Math King all examples and exercises, Quick Drill complete exercises; delegated candidates only, independent review required.",
+  "expected_files": [
+    "数学M1王 点估计和区间估计章节.pdf",
+    "数学王m1点估计和区间估计课后题答案ch10_solution.pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ch10-000002"
+  ],
+  "held_reasons": {
+    "m1mk-ch10-000002": "原解(b)由2×2.575×5/√n<4錯算n>73.67361111及最小74；正確n>41.44140625及最小42。"
+  },
+  "question_ids": [
+    "m1mk-ch10-000001",
+    "m1mk-ch10-000002",
+    "m1mk-ch10-000003"
+  ],
+  "release_authorized": false,
+  "source_hashes": {
+    "数学M1王 点估计和区间估计章节.pdf": "0d1adad2477f38d2089f8f0fdcd3604d248971ee14c60b9b7a41f629fd8e9f4e",
+    "数学王m1点估计和区间估计课后题答案ch10_solution.pdf": "6e929c6146f1f282a84fb0c05f50e3aa9dc0602c0a408b7ab47812fc7df5024c"
+  },
+  "source_part_id": "m1mk-ch10",
+  "status": "ready",
+  "subject": "M1"
+}

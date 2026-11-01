@@ -144,3 +144,10 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1q
 进阶概率14例+10练习、离散分布28例+9练习、正态分布15例+8练习已全部接入候选。另完成Quick Drill进阶概率2条修订。候选累计234完整题（含正式135），本批待审0；正式仍135，未执行本批promotion。来源、修订、独立复核及恢复验证见docs/MATHKING_STATISTICS_VERIFICATION_20261101.md。
 
 以后数学王新上传章节例题与课后题同样纳入，按原PDF核验并分开编号。题库/教材/导出/备份留本地；独立私有GitHub仅同步工程、配置和文档。
+
+
+## 点估计与区间估计（2026-11-02）
+
+Quick Drill ch08练习20、数学王ch10例题13＋课后3已进入候选。候选累计270完整题（含正式135），本轮没有promotion。数学王答案Q4尚缺对应题干，另存待补，不计入候选；Quick Drill4道讲解例题未纳入。详情docs/ESTIMATION_VERIFICATION_20261102.md。
+
+新资料继续放data/inbox，不覆盖已登记原PDF；数学王新章节例题与课后题同样接入。查询新章节需显式指定候选数据集，默认query仍只返回正式库。
