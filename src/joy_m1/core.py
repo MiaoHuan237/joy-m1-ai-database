@@ -203,7 +203,12 @@ class Store:
                 issue('E013','Part file name does not match registered source')
             if type(part['page_count']) is not int or part['page_count'] != registered['page_count']:
                 issue('E006','Part page count differs from actual PDF')
-            if type(part['part_order']) is not int or part['part_order'] < 1 or part['source_part_id'] != f"{source_id}-ch{part['part_order']:02d}" or part['source_id'] != source_id:
+            worked_example = scope.get('record_kind') == 'worked_example'
+            if worked_example and (expected, part['part_order']) not in (
+                (MATHKING_INTEGRATION_FILES, 5), (MATHKING_DIFFERENTIATION_FILES, 4)):
+                issue('E014','Worked examples require the exact authorized Math King chapter')
+            prefix = source_id + ('-ex' if worked_example else '')
+            if type(part['part_order']) is not int or part['part_order'] < 1 or part['source_part_id'] != f"{prefix}-ch{part['part_order']:02d}" or part['source_id'] != source_id:
                 issue('E014','Part identity/order mismatch')
             full_ids=scope.get('question_ids',[])
             candidate_ids=scope.get('candidate_question_ids',full_ids)
@@ -221,6 +226,11 @@ class Store:
                     or not isinstance(reasons,dict) or set(reasons) != set(held)
                     or any(not isinstance(v,str) or not v.strip() for v in reasons.values())):
                     issue('R_SCOPE','Candidate and held partitions must exhaust full scope with reasons',severity='REVIEW')
+            example_ranges = scope.get('example_page_ranges', {})
+            if worked_example and (not isinstance(example_ranges, dict) or set(example_ranges) != set(full_ids)
+                or any(not isinstance(r, list) or len(r) != 2 or any(type(p) is not int for p in r)
+                       or not 1 <= r[0] <= r[1] <= part['page_count'] for r in example_ranges.values())):
+                raise SafetyError('Complete verified example page ranges are required')
             ids=[]; texts=set(); positions=[]
             for index,q in enumerate(records,1):
                 qid=q.get('question_id'); ids.append(qid)
@@ -233,6 +243,11 @@ class Store:
                 if q['canonical_chapter_id'] not in taxonomy: issue('R001','Canonical mapping unresolved',qid,'REVIEW')
                 if not 1 <= q['pdf_page_start'] <= q['pdf_page_end'] <= part['page_count']: issue('E006','Invalid PDF range',qid)
                 positions.append(q['pdf_page_start'])
+                if worked_example:
+                    start, end = example_ranges[qid]
+                    if ('worked_example' not in q['tags'] or q['pdf_page_start'] != start
+                        or q['pdf_page_end'] > end):
+                        issue('E_EXAMPLE','Example kind or stem boundaries mismatch',qid)
                 if (q['printed_page_start'] is None) != (q['printed_page_end'] is None): issue('R006','Inconsistent printed pages',qid,'REVIEW')
                 if not q['question_text_raw'].strip() or '[UNREADABLE]' in q['question_text_raw']: issue('R004','Unresolved question text',qid,'REVIEW')
                 if q['question_text_raw'] in texts: issue('E008','Duplicate question text',qid)
@@ -256,13 +271,16 @@ class Store:
                     entry=sources.get(answer.get('sha256'))
                     if answer.get('kind') not in ('source_final_answer','source_partial_solution','source_full_solution') or not isinstance(answer.get('text'),str) or not answer['text'].strip():
                         issue('E_ANSWER','Invalid source answer kind/text',qid)
-                    if not entry or entry['role'] != 'source_answers' or type(answer.get('pdf_page')) is not int or not 1 <= answer['pdf_page'] <= entry['page_count']:
+                    valid_role = entry and (answer.get('sha256') == source_hash if worked_example else entry['role'] == 'source_answers')
+                    if not valid_role or type(answer.get('pdf_page')) is not int or not 1 <= answer['pdf_page'] <= entry['page_count']:
                         issue('E_ANSWER','Answer source/page missing',qid)
                     else:
                         end=answer.get('pdf_page_end',answer['pdf_page'])
                         if type(end) is not int or not answer['pdf_page'] <= end <= entry['page_count']:
                             issue('E_ANSWER','Invalid answer page range',qid)
                         else:
+                            if worked_example and not example_ranges[qid][0] <= answer['pdf_page'] <= end <= example_ranges[qid][1]:
+                                issue('E_EXAMPLE','Source solution outside its verified example range',qid)
                             for asset in answer.get('assets',[]):
                                 ref=asset['reference']
                                 if (asset['source_sha256'] != answer['sha256'] or type(asset.get('pdf_page')) is not int

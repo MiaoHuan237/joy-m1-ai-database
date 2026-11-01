@@ -1,0 +1,129 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ex-ch05-000001",
+    "m1mk-ex-ch05-000002",
+    "m1mk-ex-ch05-000003",
+    "m1mk-ex-ch05-000005",
+    "m1mk-ex-ch05-000006",
+    "m1mk-ex-ch05-000010",
+    "m1mk-ex-ch05-000011",
+    "m1mk-ex-ch05-000012",
+    "m1mk-ex-ch05-000015",
+    "m1mk-ex-ch05-000016"
+  ],
+  "delegation_record": "User explicitly requested all Math King worked examples as well as exercises. Delegated candidate execution only; not publication approval.",
+  "example_page_ranges": {
+    "m1mk-ex-ch05-000001": [
+      2,
+      2
+    ],
+    "m1mk-ex-ch05-000002": [
+      3,
+      4
+    ],
+    "m1mk-ex-ch05-000003": [
+      4,
+      6
+    ],
+    "m1mk-ex-ch05-000004": [
+      6,
+      7
+    ],
+    "m1mk-ex-ch05-000005": [
+      7,
+      8
+    ],
+    "m1mk-ex-ch05-000006": [
+      8,
+      9
+    ],
+    "m1mk-ex-ch05-000007": [
+      9,
+      10
+    ],
+    "m1mk-ex-ch05-000008": [
+      10,
+      11
+    ],
+    "m1mk-ex-ch05-000009": [
+      11,
+      12
+    ],
+    "m1mk-ex-ch05-000010": [
+      13,
+      13
+    ],
+    "m1mk-ex-ch05-000011": [
+      13,
+      14
+    ],
+    "m1mk-ex-ch05-000012": [
+      14,
+      15
+    ],
+    "m1mk-ex-ch05-000013": [
+      15,
+      16
+    ],
+    "m1mk-ex-ch05-000014": [
+      17,
+      18
+    ],
+    "m1mk-ex-ch05-000015": [
+      18,
+      18
+    ],
+    "m1mk-ex-ch05-000016": [
+      19,
+      19
+    ]
+  },
+  "expected_files": [
+    "数学M1王-不定积分及其应用.pdf",
+    "M1 数学王-不定积分及其应用 ch5_solution.pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ex-ch05-000004",
+    "m1mk-ex-ch05-000007",
+    "m1mk-ex-ch05-000008",
+    "m1mk-ex-ch05-000009",
+    "m1mk-ex-ch05-000013",
+    "m1mk-ex-ch05-000014"
+  ],
+  "held_reasons": {
+    "m1mk-ex-ch05-000004": "原PDF6–7題干ln x，來源解答改成ln(x²)，且末行漏積分常數；不得套用不同被積函數答案。",
+    "m1mk-ex-ch05-000007": "原PDF9來源解答符號表將g′誤標f′；原文及影像保留待勘誤。",
+    "m1mk-ex-ch05-000008": "原PDF10(b)未限x>0，PDF11答案(ln x)²+C只覆蓋正半軸，未覆蓋原被積函數的負半軸定義域。",
+    "m1mk-ex-ch05-000009": "原PDF12評分說明將實際∫u du誤寫為∫(1/u)du，來源數學內容衝突。",
+    "m1mk-ex-ch05-000013": "原PDF16評分說明寫展開(3x−1/x²)^4，與題干及解答的(x−1/x²)^4不同。",
+    "m1mk-ex-ch05-000014": "原PDF17英文範圍0≤t≤10使根號100−2t−t²部分為負，中文又漏此範圍；模型條件待澄清。"
+  },
+  "question_ids": [
+    "m1mk-ex-ch05-000001",
+    "m1mk-ex-ch05-000002",
+    "m1mk-ex-ch05-000003",
+    "m1mk-ex-ch05-000004",
+    "m1mk-ex-ch05-000005",
+    "m1mk-ex-ch05-000006",
+    "m1mk-ex-ch05-000007",
+    "m1mk-ex-ch05-000008",
+    "m1mk-ex-ch05-000009",
+    "m1mk-ex-ch05-000010",
+    "m1mk-ex-ch05-000011",
+    "m1mk-ex-ch05-000012",
+    "m1mk-ex-ch05-000013",
+    "m1mk-ex-ch05-000014",
+    "m1mk-ex-ch05-000015",
+    "m1mk-ex-ch05-000016"
+  ],
+  "record_kind": "worked_example",
+  "release_authorized": false,
+  "source_hashes": {
+    "M1 数学王-不定积分及其应用 ch5_solution.pdf": "3bab42c0e329c5f0706af2646e5e6d7779dbf0f46915f1a51bb63b4d0ba8cdd9",
+    "数学M1王-不定积分及其应用.pdf": "1d66fa604809fe5c53a128a4f56a8427094eafe0baed85b652bf420bdcaa3081"
+  },
+  "source_part_id": "m1mk-ex-ch05",
+  "status": "ready",
+  "subject": "M1"
+}

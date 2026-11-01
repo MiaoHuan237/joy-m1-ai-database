@@ -48,3 +48,11 @@ scope分别为config/intake-scope-mathking-ch05.json与config/intake-scope-mathk
 PDF页码与印刷页码由原页目视核对，MMD行范围单独存question-index。原MMD字节保留，转录补漏记录与教材本身的冲突分开。完整来源解答保存于provenance.answers；答案正负表以文字及绑定原PDF的整页影像保留，影像caption明确同页可能有别题，仅按本题号回查。分值来自题目，评分为教材评分，不称官方评分。
 
 schema和taxonomy以及原两章scope均不改动，新来源映射由精确文件组限定；默认正式查询仍核验原46题不可变release。本轮仅候选接入，不建立新release或更换current指针。正式合同已建立，见RELEASE_CONTRACT.md；上文关于尚无promotion的描述为早期接入阶段记录。
+
+## 数学王例题分区（2026-11-01）
+
+用户已明确将数学王两章例题全部纳入接入范围。logical source仍为m1mk；例题source-part为m1mk-ex-ch05及m1mk-ex-ch04，分别按原例题1–16及1–24编号。原练习m1mk-ch05/ch04身份、内容与批准链不变。schema v0.3.0不变；record.tags包含worked_example，scope.record_kind为worked_example。
+
+仅这两个精确数学王章节允许题目原PDF内的随题解答作为来源答案，必须同一SHA且页码位于scope.example_page_ranges逐题完整范围中；题干起页与范围起页相同。普通练习仍须专用答案PDF，不允许跨章混绑。每次读写仍重验原PDF/资产SHA、完整候选与待审分区及真实独立review绑定。
+
+全例题保存在staging的all-records，只有无阻断冲突者进入候选；待审不伪装候选。答案整页影像保留表格及教材评分位置，caption说明可能同页含其他例题；源解答、源勘误注记与独立解析分开。标签误植可保留原文字并明确索引对应，不静默改题。教材评分不冒称官方评分；源数学内容冲突仍待可信勘误。

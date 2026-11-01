@@ -85,7 +85,7 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1q
 
 本次审计材料位于 `data/staging/diff-intake-20261101/`。恢复包、导出和当前结果见 PROJECT_STATE.md。以后新资料仍放 `data/inbox/` 并在本聊天指定模块；未知来源不会自动登记。待核实题须提供勘误或明确修订依据后重新核验，不覆盖原候选。
 
-## 数学王两章候选（2026-11-01）
+## 数学王课后练习接入记录（2026-11-01，例题接入前）
 
 数学王独立来源m1mk：不定积分ch05新增13候选，求导应用ch04新增15候选、3待审。原46正式题不变；候选存储累计74题，其中新增28尚未正式发布。完整记录见docs/MATHKING_VERIFICATION_20261101.md。
 
@@ -95,3 +95,15 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope config/intake-scope-math
 ```
 
 两组来源文件只使用各自原PDF答案，MMD仅辅助。新增候选的后续发布需明确批次批准。新资料仍放data/inbox并指定模块；不自动扩展来源。
+
+
+## 数学王例题已完整接入（当前状态）
+
+两章40例题全部登记保留，29通过独立复核进入候选，11因教材原错待审。连同31课后练习，数学王合计71题=57候选+14待审；M1候选存储103题，正式可用仍46。完整报告见docs/MATHKING_EXAMPLES_VERIFICATION_20261101.md。待审清单及原因见exports/mathking-examples-review-20261101.md。
+
+```sh
+PYTHONPATH=src .venv/bin/python -m joy_m1 query --dataset candidate --search m1mk-ex-
+PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope config/intake-scope-mathking-examples-ch04.json
+```
+
+例题用m1mk-ex-ch05/ch04独立分区，答案绑定同一原题PDF；原课后练习身份和内容不变。资料/完整待审记录位于data/staging/mathking-examples-20261101，候选导出exports/m1-mathking-examples-20261101.json；新资料仍放data/inbox并指定章节续跑。本轮无正式发布。
