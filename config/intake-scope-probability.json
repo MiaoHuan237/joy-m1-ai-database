@@ -1,0 +1,58 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "authorized_by": "User in this chat: 继续上传进阶概率章节",
+  "boundary_evidence": "data/staging/probability-intake-20261101/question-index.json",
+  "boundary_sha256": "e310bbdf81d9ffe688b7ba723499311ead4a6e2a0496a6f64fa463196e51c0c0",
+  "candidate_question_ids": [
+    "m1qd-ch06-000002",
+    "m1qd-ch06-000003",
+    "m1qd-ch06-000004",
+    "m1qd-ch06-000005",
+    "m1qd-ch06-000006",
+    "m1qd-ch06-000007",
+    "m1qd-ch06-000008",
+    "m1qd-ch06-000009",
+    "m1qd-ch06-000010",
+    "m1qd-ch06-000012",
+    "m1qd-ch06-000013",
+    "m1qd-ch06-000014",
+    "m1qd-ch06-000015"
+  ],
+  "expected_files": [
+    "M1 Quick Drill-进阶概率.pdf",
+    "进阶概率MS-M1_CH06_SOL.pdf"
+  ],
+  "held_question_ids": [
+    "m1qd-ch06-000001",
+    "m1qd-ch06-000011"
+  ],
+  "held_reasons": {
+    "m1qd-ch06-000001": "Original answer PDF page1 Method2 writes P(A)[1-P(B′)] instead of P(A)[1-P(B)]. Final answer .33 is correct, but preserve source mathematical conflict pending explicitly scoped Joy erratum.",
+    "m1qd-ch06-000011": "Original answer PDF page8 Tips writes P(A)+P(C)=1.05 whereas main reasoning correctly establishes ≥1.05. Preserve inconsistent source explanation pending explicitly scoped Joy erratum."
+  },
+  "question_ids": [
+    "m1qd-ch06-000001",
+    "m1qd-ch06-000002",
+    "m1qd-ch06-000003",
+    "m1qd-ch06-000004",
+    "m1qd-ch06-000005",
+    "m1qd-ch06-000006",
+    "m1qd-ch06-000007",
+    "m1qd-ch06-000008",
+    "m1qd-ch06-000009",
+    "m1qd-ch06-000010",
+    "m1qd-ch06-000011",
+    "m1qd-ch06-000012",
+    "m1qd-ch06-000013",
+    "m1qd-ch06-000014",
+    "m1qd-ch06-000015"
+  ],
+  "release_authorized": false,
+  "source_hashes": {
+    "M1 Quick Drill-进阶概率.pdf": "81baecd0169d9eb97d4ef3c66d21f39f3f08a6f240ac15f0bb2f7851c5bd65fd",
+    "进阶概率MS-M1_CH06_SOL.pdf": "0d4c5552fce773b5141bc5ed2fffef792d871243aa2666c416de3ab073b005e2"
+  },
+  "source_part_id": "m1qd-ch06",
+  "status": "ready",
+  "subject": "M1"
+}

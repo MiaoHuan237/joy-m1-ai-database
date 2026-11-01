@@ -18,8 +18,9 @@ EXPECTED = ('M1 Quick Drill-定积分题目.pdf', '定积分答案1.pdf', '定�
 DIFFERENTIATION_FILES = ('M1 Quick Drill-求导法的应用.pdf', 'quick Drill-求导法的应用MSM1_CH03_SOL.pdf', 'quickdrill-求导法的应用乙部MS-M1_CH_B1_SOL.pdf')
 MATHKING_INTEGRATION_FILES = ('数学M1王-不定积分及其应用.pdf', 'M1 数学王-不定积分及其应用 ch5_solution.pdf')
 MATHKING_DIFFERENTIATION_FILES = ('数学M1王-求导法应用.pdf', 'M1 数学王-求导法的应用 ch4_solution (1).pdf')
-SOURCE_SETS = (EXPECTED, DIFFERENTIATION_FILES, MATHKING_INTEGRATION_FILES, MATHKING_DIFFERENTIATION_FILES)
-SOURCE_IDENTITIES = {files: ('m1qd', 'M1 Quick Drill') if files in (EXPECTED, DIFFERENTIATION_FILES)
+PROBABILITY_FILES = ('M1 Quick Drill-进阶概率.pdf', '进阶概率MS-M1_CH06_SOL.pdf')
+SOURCE_SETS = (EXPECTED, DIFFERENTIATION_FILES, MATHKING_INTEGRATION_FILES, MATHKING_DIFFERENTIATION_FILES, PROBABILITY_FILES)
+SOURCE_IDENTITIES = {files: ('m1qd', 'M1 Quick Drill') if files in (EXPECTED, DIFFERENTIATION_FILES, PROBABILITY_FILES)
                      else ('m1mk', '數學王 M1') for files in SOURCE_SETS}
 FILE_ROLES = {name: ('questions' if i == 0 else 'source_answers') for files in SOURCE_SETS for i, name in enumerate(files)}
 CHECKS = ('mapping', 'boundaries', 'subquestions', 'math', 'assets', 'answers', 'printed_pages', 'reading_order')
