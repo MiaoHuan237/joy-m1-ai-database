@@ -37,3 +37,5 @@
 - 2026-11-02用户新增委托：批量接入2012–2025年M1 PP及MS，仅限inbox中逐年28份原件。独立source为m1pp，source_type=exam_paper；兼容既有schema的m1pp-chYYYY是年度来源分卷，YYYY为考试年，不是课程章节。课程分类另存canonical_chapter_id。每题保留原试题、原评卷参考、图表及原文件SHA，不把教材同源/改编题合并覆盖。扫描或OCR疑点先回查原页，不猜题、不把来源MS摘录称完整独立详解。跨页参考表可单列supplementary_assets，必须绑定同份PP的SHA、实际PDF页及图片SHA。沿用独立复核后接收候选及不可变正式发布；本次委托不是新promotion批准。
 
 - 2026-11-02用户实际回复564题提案SHA `1767b920cf717389faad4014ab92943dbcc90e3e9f59925fb8369888749feb48`，授权本次继任正式发布及既有M1私有GitHub同步。已生成release `c0536e46aee818a5da8c71157304bd640415d08670d9a2a735f4c03819434825`，旧393保持不变，新增2012–2025 M1 PP/MS 171题，正式共564。后续不同提案仍须独立准备与精确批准。
+
+- 2026-11-02用户新增模拟卷配对接入委托：仅处理本项目inbox内十组已核实的学校/年份题卷与MS，完整清单及SHA见data/staging/mock-papers-20261102/manifest.json。学校独立source m1mock-<school>、年份source-part chYYYY，原题号不改；相似题不得借用另一卷答案。HLMSS2023仅甲部，不称整卷齐全；olr文件以原封面识别为Carmel。沿用原PDF/答案/图片绑定、真实独立复核及候选/待审分区；新增候选不构成正式发布批准，本次不改既有564题正式版本。

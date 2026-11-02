@@ -33,6 +33,21 @@ SOURCE_IDENTITIES = {files: ('m1qd', 'M1 Quick Drill') if files in (EXPECTED, DI
 PAST_PAPER_YEARS = {(f'{year}_M1.pdf', f'M1_{year}ms.pdf'): year for year in range(2012, 2026)}
 SOURCE_SETS += tuple(PAST_PAPER_YEARS)
 SOURCE_IDENTITIES.update({files: ('m1pp', 'HKDSE Mathematics M1 Past Papers') for files in PAST_PAPER_YEARS})
+# Exact user-supplied school mock pairs; school/year identities never share PP IDs.
+MOCK_PAPERS = {
+    ('M1模拟卷wyk_2122_M1 - Nicole Lam.pdf', 'M1模拟卷MS-wyk_2122_M1_marking - Nicole Lam.pdf'): ('m1mock-wyk', 'M1 School Mock Papers (WYK)', 2022),
+    ('BHJS_2122_paper1 - [6E08] HUI KA HIN SERGIO 許嘉軒.pdf', 'BHJS_2122_paper1_marking - [6E08] HUI KA HIN SERGIO 許嘉軒.pdf'): ('m1mock-bhjs', 'M1 School Mock Papers (BHJS)', 2022),
+    ('DBS 2021 G12 M1 Mock Que - Tommy Cha.pdf', 'DBS 2021 G12 M1 Mock ANS - Tommy Cha.pdf'): ('m1mock-dbs', 'M1 School Mock Papers (DBS)', 2021),
+    ('DBS 2022 G12 M1 Mock Exam - QUESTION - Tommy Cha.pdf', 'DBS 2022 G12 M1 Mock Exam - ANS - Tommy Cha.pdf'): ('m1mock-dbs', 'M1 School Mock Papers (DBS)', 2022),
+    ('SJC_2021_Maths M1 Question.pdf', 'SJC_2021_Maths M1 Answer.pdf'): ('m1mock-sjc', 'M1 School Mock Papers (SJC)', 2021),
+    ('SJC_2122_Maths M1 Question.pdf', 'SJC_2122_Maths M1 Answer.pdf'): ('m1mock-sjc', 'M1 School Mock Papers (SJC)', 2022),
+    ('SMCC_2122_paper.pdf', 'SMCC_2122_marking.pdf'): ('m1mock-smcc', 'M1 School Mock Papers (SMCC)', 2022),
+    ('hlmss_2223_maths m1 section A  - Jeff Yau.pdf', 'hlmss_2223_maths m1 section A answer - Jeff Yau.pdf'): ('m1mock-hlmss', 'M1 School Mock Papers (HLMSS)', 2023),
+    ('olr_2122_M1_Paper1_Q - ng kenneth.pdf', 'olr_2122_M1_Paper1_A - ng kenneth.pdf'): ('m1mock-carmel', 'M1 School Mock Papers (CARMEL)', 2022),
+    ('spc_1819_M1 - Nicole Lam.pdf', 'spc_1819_M1_marking - Nicole Lam.pdf'): ('m1mock-spc', 'M1 School Mock Papers (SPC)', 2019),
+}
+SOURCE_SETS += tuple(MOCK_PAPERS)
+SOURCE_IDENTITIES.update({files: metadata[:2] for files, metadata in MOCK_PAPERS.items()})
 FILE_ROLES = {name: ('questions' if i == 0 else 'source_answers') for files in SOURCE_SETS for i, name in enumerate(files)}
 CHECKS = ('mapping', 'boundaries', 'subquestions', 'math', 'assets', 'answers', 'printed_pages', 'reading_order')
 
@@ -185,6 +200,8 @@ class Store:
                 raise SafetyError('Unknown authorized module source set')
             source_id, source_title = SOURCE_IDENTITIES[expected]
             exam_year = PAST_PAPER_YEARS.get(expected)
+            if expected in MOCK_PAPERS:
+                exam_year = MOCK_PAPERS[expected][2]
             sources={sha:e for sha,e in all_sources.items() if e['file_name'] in expected}
             schema=self.json('config/question.schema.json')
             validator=Draft202012Validator(schema)
@@ -202,7 +219,7 @@ class Store:
             if batch.get('subject') != 'M1' or not Draft202012Validator(source_schema).is_valid(source):
                 issue('E002','Incomplete or invalid M1 logical source registration')
             if exam_year and (source.get('publication_year') != exam_year or part.get('part_order') != exam_year):
-                issue('E014','Exam year must match the exact annual PP/MS source pair')
+                issue('E014','Exam year must match the exact authorized question/MS source pair')
             if any(source.get(k) is None for k in ('edition','publisher','publication_year','notes')):
                 issue('W001','Source metadata is incomplete',severity='WARNING')
             if not isinstance(part.get('source_chapter'),str) or not part['source_chapter'].strip():
