@@ -1,6 +1,6 @@
 # Joy M1 AI Database
 
-独立 M1 本地工程，面向 HKDSE 2027 及以后。当前正式可用 **135道完整题**；候选与待审的最新数量见 PROJECT_STATE.md 顶部及只读查询。项目连接独立 M1 私有 GitHub，仅同步工程、配置和文档；教材、题库、导出与备份留本地。无 M2 运行依赖。
+独立 M1 本地工程，面向 HKDSE 2027 及以后。当前正式可用 **564道完整题**（含2012–2025历年试题171道），未发布候选0。独立M1私有GitHub同步工程、文档及 `web-data/` 中经核验的题目、答案与图片快照；原教材PDF、运行数据、批准链与备份留本地。无M2运行依赖。
 
 ## 使用
 
@@ -124,7 +124,7 @@ PYTHONPATH=src .venv/bin/python -m joy_m1 check --scope data/staging/mathking-er
 
 ## 私有工程远端
 
-[GitHub](https://github.com/MiaoHuan237/joy-m1-ai-database)仅保存工程、配置与文档；教材、真实题库、发布包、导出和备份留本地。克隆不包含题库数据。详见docs/GITHUB.md。
+[GitHub](https://github.com/MiaoHuan237/joy-m1-ai-database)保存工程、配置、文档及已获授权的 `web-data/` 题库快照；原PDF、运行库、批准链与备份留本地。详见docs/WEB_DATA.md。
 
 ## Quick Drill 勘误候选（2026-11-01）
 
