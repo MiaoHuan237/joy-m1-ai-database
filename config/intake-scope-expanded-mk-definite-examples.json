@@ -1,0 +1,188 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ex-ch06-000001",
+    "m1mk-ex-ch06-000002",
+    "m1mk-ex-ch06-000003",
+    "m1mk-ex-ch06-000004",
+    "m1mk-ex-ch06-000005",
+    "m1mk-ex-ch06-000006",
+    "m1mk-ex-ch06-000007",
+    "m1mk-ex-ch06-000008",
+    "m1mk-ex-ch06-000010",
+    "m1mk-ex-ch06-000011",
+    "m1mk-ex-ch06-000012",
+    "m1mk-ex-ch06-000013",
+    "m1mk-ex-ch06-000014",
+    "m1mk-ex-ch06-000016",
+    "m1mk-ex-ch06-000018",
+    "m1mk-ex-ch06-000019",
+    "m1mk-ex-ch06-000020",
+    "m1mk-ex-ch06-000021",
+    "m1mk-ex-ch06-000022",
+    "m1mk-ex-ch06-000025",
+    "m1mk-ex-ch06-000026"
+  ],
+  "delegation_record": "User requested Quick Drill random variables and Math King definite integration, all examples/exercises, and all available Quick Drill examples across supplied chapters. Candidates only; independent review required.",
+  "example_page_ranges": {
+    "m1mk-ex-ch06-000001": [
+      3,
+      4
+    ],
+    "m1mk-ex-ch06-000002": [
+      5,
+      5
+    ],
+    "m1mk-ex-ch06-000003": [
+      6,
+      7
+    ],
+    "m1mk-ex-ch06-000004": [
+      8,
+      9
+    ],
+    "m1mk-ex-ch06-000005": [
+      9,
+      11
+    ],
+    "m1mk-ex-ch06-000006": [
+      11,
+      13
+    ],
+    "m1mk-ex-ch06-000007": [
+      14,
+      16
+    ],
+    "m1mk-ex-ch06-000008": [
+      16,
+      17
+    ],
+    "m1mk-ex-ch06-000009": [
+      18,
+      20
+    ],
+    "m1mk-ex-ch06-000010": [
+      21,
+      22
+    ],
+    "m1mk-ex-ch06-000011": [
+      22,
+      25
+    ],
+    "m1mk-ex-ch06-000012": [
+      26,
+      26
+    ],
+    "m1mk-ex-ch06-000013": [
+      27,
+      28
+    ],
+    "m1mk-ex-ch06-000014": [
+      28,
+      29
+    ],
+    "m1mk-ex-ch06-000015": [
+      30,
+      32
+    ],
+    "m1mk-ex-ch06-000016": [
+      33,
+      34
+    ],
+    "m1mk-ex-ch06-000017": [
+      34,
+      36
+    ],
+    "m1mk-ex-ch06-000018": [
+      37,
+      38
+    ],
+    "m1mk-ex-ch06-000019": [
+      38,
+      39
+    ],
+    "m1mk-ex-ch06-000020": [
+      40,
+      40
+    ],
+    "m1mk-ex-ch06-000021": [
+      41,
+      43
+    ],
+    "m1mk-ex-ch06-000022": [
+      44,
+      45
+    ],
+    "m1mk-ex-ch06-000023": [
+      45,
+      46
+    ],
+    "m1mk-ex-ch06-000024": [
+      46,
+      47
+    ],
+    "m1mk-ex-ch06-000025": [
+      48,
+      49
+    ],
+    "m1mk-ex-ch06-000026": [
+      49,
+      51
+    ]
+  },
+  "expected_files": [
+    "数学M1王-定积分及其应用.pdf",
+    "数学王m1-定积分及其应用答案ch6_solution.pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ex-ch06-000009",
+    "m1mk-ex-ch06-000015",
+    "m1mk-ex-ch06-000017",
+    "m1mk-ex-ch06-000023",
+    "m1mk-ex-ch06-000024"
+  ],
+  "held_reasons": {
+    "m1mk-ex-ch06-000009": "原解(b)(iii)由g″>0卻錯推P大於梯形值、Q小於相應差值；正確方向相反。原結論不同意仍可由凸函數中點下界嚴格證明。",
+    "m1mk-ex-ch06-000015": "英文(a)(ii)把已定義的真實速度改變v誤寫為估計值；中文及來源解均問梯形估計v₁是否高估。Joy只將該英文符號改為v₁，原題保留。",
+    "m1mk-ex-ch06-000017": "原解(b)的g′把0.2x²錯印為0.2x³，g″亦錯誤展開成含x⁴、x²的式子。正確g′=e^(0.2x)(2x+0.2x²)/12，g″=e^(0.2x)(0.04x²+0.8x+2)/12；後續高估/低估及(c)結論不變。",
+    "m1mk-ex-ch06-000023": "原解為一般k導出不定積分時除以k，但原題只排除k=−1，仍容許k=0；Joy解只在(b)所需的k=2使用除法，(a)對全部原題允許k有效。",
+    "m1mk-ex-ch06-000024": "題幹t單位為月，2012年至2024年共144月；原解只積至t=12及1166⅔%，與原題期間不符。保留題幹，Joy按144月更正答案。"
+  },
+  "question_ids": [
+    "m1mk-ex-ch06-000001",
+    "m1mk-ex-ch06-000002",
+    "m1mk-ex-ch06-000003",
+    "m1mk-ex-ch06-000004",
+    "m1mk-ex-ch06-000005",
+    "m1mk-ex-ch06-000006",
+    "m1mk-ex-ch06-000007",
+    "m1mk-ex-ch06-000008",
+    "m1mk-ex-ch06-000009",
+    "m1mk-ex-ch06-000010",
+    "m1mk-ex-ch06-000011",
+    "m1mk-ex-ch06-000012",
+    "m1mk-ex-ch06-000013",
+    "m1mk-ex-ch06-000014",
+    "m1mk-ex-ch06-000015",
+    "m1mk-ex-ch06-000016",
+    "m1mk-ex-ch06-000017",
+    "m1mk-ex-ch06-000018",
+    "m1mk-ex-ch06-000019",
+    "m1mk-ex-ch06-000020",
+    "m1mk-ex-ch06-000021",
+    "m1mk-ex-ch06-000022",
+    "m1mk-ex-ch06-000023",
+    "m1mk-ex-ch06-000024",
+    "m1mk-ex-ch06-000025",
+    "m1mk-ex-ch06-000026"
+  ],
+  "record_kind": "worked_example",
+  "release_authorized": false,
+  "source_hashes": {
+    "数学M1王-定积分及其应用.pdf": "b6907b502ebabf4cedd1cbb352f53b5554e501952e2ec18d8eae042985a73a06",
+    "数学王m1-定积分及其应用答案ch6_solution.pdf": "f4c32e91e643e03a067e233de74484939055a77b08995e754c7d5cb68a2e8f04"
+  },
+  "source_part_id": "m1mk-ex-ch06",
+  "status": "ready",
+  "subject": "M1"
+}

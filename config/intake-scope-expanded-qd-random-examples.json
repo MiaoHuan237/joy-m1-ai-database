@@ -1,0 +1,88 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1qd-ex-ch07-000001",
+    "m1qd-ex-ch07-000002",
+    "m1qd-ex-ch07-000004",
+    "m1qd-ex-ch07-000006"
+  ],
+  "delegation_record": "User requested Quick Drill random variables and Math King definite integration, all examples/exercises, and all available Quick Drill examples across supplied chapters. Candidates only; independent review required.",
+  "example_page_ranges": {
+    "m1qd-ex-ch07-000001": [
+      4,
+      5
+    ],
+    "m1qd-ex-ch07-000002": [
+      9,
+      10
+    ],
+    "m1qd-ex-ch07-000003": [
+      14,
+      15
+    ],
+    "m1qd-ex-ch07-000004": [
+      19,
+      20
+    ],
+    "m1qd-ex-ch07-000005": [
+      23,
+      24
+    ],
+    "m1qd-ex-ch07-000006": [
+      27,
+      28
+    ],
+    "m1qd-ex-ch07-000007": [
+      42,
+      44
+    ],
+    "m1qd-ex-ch07-000008": [
+      45,
+      47
+    ],
+    "m1qd-ex-ch07-000009": [
+      48,
+      50
+    ]
+  },
+  "expected_files": [
+    "M1 Quick Drill-随机变量.pdf",
+    "随机变量-甲部-M1_CH07_SOL.pdf",
+    "随机变量乙部MS-M1_CH_B3_SOL.pdf"
+  ],
+  "held_question_ids": [
+    "m1qd-ex-ch07-000003",
+    "m1qd-ex-ch07-000005",
+    "m1qd-ex-ch07-000007",
+    "m1qd-ex-ch07-000008",
+    "m1qd-ex-ch07-000009"
+  ],
+  "held_reasons": {
+    "m1qd-ex-ch07-000003": "原題未完整明示來源解二項／乘法計算所需的跨個體或跨日獨立性；Joy補充相應模型。",
+    "m1qd-ex-ch07-000005": "原題未完整明示來源解二項／乘法計算所需的跨個體或跨日獨立性；Joy補充相應模型。",
+    "m1qd-ex-ch07-000007": "原題未完整明示來源解二項／乘法計算所需的跨個體或跨日獨立性；Joy補充相應模型。",
+    "m1qd-ex-ch07-000008": "原題未完整明示來源解二項／乘法計算所需的跨個體或跨日獨立性；Joy補充相應模型。",
+    "m1qd-ex-ch07-000009": "原題未完整明示來源解二項／乘法計算所需的跨個體或跨日獨立性；Joy補充相應模型。"
+  },
+  "question_ids": [
+    "m1qd-ex-ch07-000001",
+    "m1qd-ex-ch07-000002",
+    "m1qd-ex-ch07-000003",
+    "m1qd-ex-ch07-000004",
+    "m1qd-ex-ch07-000005",
+    "m1qd-ex-ch07-000006",
+    "m1qd-ex-ch07-000007",
+    "m1qd-ex-ch07-000008",
+    "m1qd-ex-ch07-000009"
+  ],
+  "record_kind": "worked_example",
+  "release_authorized": false,
+  "source_hashes": {
+    "M1 Quick Drill-随机变量.pdf": "04f2294cada7ae40fc87c76a4fc542de72e16b93f1f06f3fa08b3c551d8f066c",
+    "随机变量-甲部-M1_CH07_SOL.pdf": "33cd22b773e8dd17b06e65a3a30bd7edfc345cafbe3787001bbb38851ed9ff57",
+    "随机变量乙部MS-M1_CH_B3_SOL.pdf": "9a1abb4be1e4be282dee9026a9bce863681707d68a261930b55ba42f7985be6e"
+  },
+  "source_part_id": "m1qd-ex-ch07",
+  "status": "ready",
+  "subject": "M1"
+}

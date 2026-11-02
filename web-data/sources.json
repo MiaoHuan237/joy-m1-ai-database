@@ -1,0 +1,170 @@
+[
+  {
+    "file_name": "M1 Quick Drill-定积分题目.pdf",
+    "page_count": 44,
+    "role": "questions",
+    "sha256": "700c56257f9e2cd65ee65ecdfa250e6f05d5a92f5d2c59f39f8f4c5445645305"
+  },
+  {
+    "file_name": "定积分答案1.pdf",
+    "page_count": 16,
+    "role": "source_answers",
+    "sha256": "46b4fdb11294ace0d4d298229fe12282126c0ed33ecac7dac078eaaa16d000fc"
+  },
+  {
+    "file_name": "定积分答案2.pdf",
+    "page_count": 14,
+    "role": "source_answers",
+    "sha256": "5f3c05859e49cca16e00c5ddcdf9fe0844995ac9635ad1b9bdf309b814225ab0"
+  },
+  {
+    "file_name": "M1 Quick Drill-求导法的应用.pdf",
+    "page_count": 45,
+    "role": "questions",
+    "sha256": "48a27c8023bc36675caeebf9fcd15475cf9ae77d8d794ff6baee83f111fb17d8"
+  },
+  {
+    "file_name": "quick Drill-求导法的应用MSM1_CH03_SOL.pdf",
+    "page_count": 15,
+    "role": "source_answers",
+    "sha256": "6b002833c5f241ef1b82750a25dd8b9b49dc0274ab77107a9e3197a31971a0d7"
+  },
+  {
+    "file_name": "quickdrill-求导法的应用乙部MS-M1_CH_B1_SOL.pdf",
+    "page_count": 8,
+    "role": "source_answers",
+    "sha256": "6f8fd84cca30d292554ee07b50e2e49f3ef4b18c71a21c58259f041a5ba484ea"
+  },
+  {
+    "file_name": "数学M1王-不定积分及其应用.pdf",
+    "page_count": 24,
+    "role": "questions",
+    "sha256": "1d66fa604809fe5c53a128a4f56a8427094eafe0baed85b652bf420bdcaa3081"
+  },
+  {
+    "file_name": "M1 数学王-不定积分及其应用 ch5_solution.pdf",
+    "page_count": 10,
+    "role": "source_answers",
+    "sha256": "3bab42c0e329c5f0706af2646e5e6d7779dbf0f46915f1a51bb63b4d0ba8cdd9"
+  },
+  {
+    "file_name": "数学M1王-求导法应用.pdf",
+    "page_count": 53,
+    "role": "questions",
+    "sha256": "68a456905e91b34856d64c5db02ada52b0222c84f2e7b368bb7a2e985ae4678e"
+  },
+  {
+    "file_name": "M1 数学王-求导法的应用 ch4_solution (1).pdf",
+    "page_count": 17,
+    "role": "source_answers",
+    "sha256": "c4f000477b628cc849a9f771ec2d376f8ee7d11d4b2f1a1d160f5a5ea8af7530"
+  },
+  {
+    "file_name": "M1 Quick Drill-进阶概率.pdf",
+    "page_count": 22,
+    "role": "questions",
+    "sha256": "81baecd0169d9eb97d4ef3c66d21f39f3f08a6f240ac15f0bb2f7851c5bd65fd"
+  },
+  {
+    "file_name": "进阶概率MS-M1_CH06_SOL.pdf",
+    "page_count": 12,
+    "role": "source_answers",
+    "sha256": "0d4c5552fce773b5141bc5ed2fffef792d871243aa2666c416de3ab073b005e2"
+  },
+  {
+    "file_name": "数学M1王 进阶概率章节.pdf",
+    "page_count": 31,
+    "role": "questions",
+    "sha256": "f857928b72b76fe22841644fa563ec98d48891c29803867f3b584964643e506b"
+  },
+  {
+    "file_name": "数学王m1-进阶概率答案 ch7_solution.pdf",
+    "page_count": 9,
+    "role": "source_answers",
+    "sha256": "c714d535a1a17de27b2277d30278f9422f915bfb9b8e55a77acee4a956c34be8"
+  },
+  {
+    "file_name": "数学M1王 离散随机变量章节.pdf",
+    "page_count": 55,
+    "role": "questions",
+    "sha256": "fe6a113f0d60293c790b2f5046b3d92ecfa66137ef151b4592deb1cfc98acb57"
+  },
+  {
+    "file_name": "数学王m1-离散分布答案ch8_solution.pdf",
+    "page_count": 8,
+    "role": "source_answers",
+    "sha256": "05e665a24029221ae9013296c180faff808cd458e1adbbbb44029879a1dc2af1"
+  },
+  {
+    "file_name": "数学M1王 正态分布章节.pdf",
+    "page_count": 31,
+    "role": "questions",
+    "sha256": "98f8156b2f2663441aa5459010ab707a0d70c43b81d6ded34c827b9e1e7a12b1"
+  },
+  {
+    "file_name": "数学王M1-正态分布答案ch9_solution.pdf",
+    "page_count": 5,
+    "role": "source_answers",
+    "sha256": "4193c712b6162376ad288a567c59d6d09f770f28820550a3f1ab602d67949f54"
+  },
+  {
+    "file_name": "数学M1王 点估计和区间估计章节.pdf",
+    "page_count": 26,
+    "role": "questions",
+    "sha256": "0d1adad2477f38d2089f8f0fdcd3604d248971ee14c60b9b7a41f629fd8e9f4e"
+  },
+  {
+    "file_name": "数学王m1点估计和区间估计课后题答案ch10_solution.pdf",
+    "page_count": 3,
+    "role": "source_answers",
+    "sha256": "6e929c6146f1f282a84fb0c05f50e3aa9dc0602c0a408b7ab47812fc7df5024c"
+  },
+  {
+    "file_name": "M1 Quick Drill-点估计与置信区间.pdf",
+    "page_count": 32,
+    "role": "questions",
+    "sha256": "e9dfe53edce1b2cf0db446e54bcfaf5d3af18342720e9f770e0a81c37d785ff4"
+  },
+  {
+    "file_name": "点估计与置信区间甲部-M1_CH08_SOL.pdf",
+    "page_count": 7,
+    "role": "source_answers",
+    "sha256": "7d8951374cd8bd34d39059d36fb5a8a91425aeaa5a0e1172ad37e5c85c8e7294"
+  },
+  {
+    "file_name": "点估计和置信区间乙部MS-M1_CH_B4_SOL.pdf",
+    "page_count": 10,
+    "role": "source_answers",
+    "sha256": "ad0b71d3671a4b868acb6a90bdcb1a6e9380c3ae14f0e9846da1060819e017a4"
+  },
+  {
+    "file_name": "M1 Quick Drill-随机变量.pdf",
+    "page_count": 62,
+    "role": "questions",
+    "sha256": "04f2294cada7ae40fc87c76a4fc542de72e16b93f1f06f3fa08b3c551d8f066c"
+  },
+  {
+    "file_name": "随机变量-甲部-M1_CH07_SOL.pdf",
+    "page_count": 21,
+    "role": "source_answers",
+    "sha256": "33cd22b773e8dd17b06e65a3a30bd7edfc345cafbe3787001bbb38851ed9ff57"
+  },
+  {
+    "file_name": "随机变量乙部MS-M1_CH_B3_SOL.pdf",
+    "page_count": 10,
+    "role": "source_answers",
+    "sha256": "9a1abb4be1e4be282dee9026a9bce863681707d68a261930b55ba42f7985be6e"
+  },
+  {
+    "file_name": "数学M1王-定积分及其应用.pdf",
+    "page_count": 58,
+    "role": "questions",
+    "sha256": "b6907b502ebabf4cedd1cbb352f53b5554e501952e2ec18d8eae042985a73a06"
+  },
+  {
+    "file_name": "数学王m1-定积分及其应用答案ch6_solution.pdf",
+    "page_count": 13,
+    "role": "source_answers",
+    "sha256": "f4c32e91e643e03a067e233de74484939055a77b08995e754c7d5cb68a2e8f04"
+  }
+]

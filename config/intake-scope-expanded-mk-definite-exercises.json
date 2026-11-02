@@ -1,0 +1,54 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1mk-ch06-000001",
+    "m1mk-ch06-000002",
+    "m1mk-ch06-000003",
+    "m1mk-ch06-000004",
+    "m1mk-ch06-000005",
+    "m1mk-ch06-000006",
+    "m1mk-ch06-000007",
+    "m1mk-ch06-000008",
+    "m1mk-ch06-000009",
+    "m1mk-ch06-000011",
+    "m1mk-ch06-000012",
+    "m1mk-ch06-000013"
+  ],
+  "delegation_record": "User requested Quick Drill random variables and Math King definite integration, all examples/exercises, and all available Quick Drill examples across supplied chapters. Candidates only; independent review required.",
+  "expected_files": [
+    "数学M1王-定积分及其应用.pdf",
+    "数学王m1-定积分及其应用答案ch6_solution.pdf"
+  ],
+  "held_question_ids": [
+    "m1mk-ch06-000010",
+    "m1mk-ch06-000014"
+  ],
+  "held_reasons": {
+    "m1mk-ch06-000010": "原解(b)(ii)代入下限後的中間式首項錯印為−(ln3)²/2；應為+(ln3)²/2。最後結果2+(ln3)²−2ln3正確。",
+    "m1mk-ch06-000014": "來源答案PDF第13頁代換u=lnx後，中間的定積分微分符號錯印dx，應為du。最後面積公式正確。"
+  },
+  "question_ids": [
+    "m1mk-ch06-000001",
+    "m1mk-ch06-000002",
+    "m1mk-ch06-000003",
+    "m1mk-ch06-000004",
+    "m1mk-ch06-000005",
+    "m1mk-ch06-000006",
+    "m1mk-ch06-000007",
+    "m1mk-ch06-000008",
+    "m1mk-ch06-000009",
+    "m1mk-ch06-000010",
+    "m1mk-ch06-000011",
+    "m1mk-ch06-000012",
+    "m1mk-ch06-000013",
+    "m1mk-ch06-000014"
+  ],
+  "release_authorized": false,
+  "source_hashes": {
+    "数学M1王-定积分及其应用.pdf": "b6907b502ebabf4cedd1cbb352f53b5554e501952e2ec18d8eae042985a73a06",
+    "数学王m1-定积分及其应用答案ch6_solution.pdf": "f4c32e91e643e03a067e233de74484939055a77b08995e754c7d5cb68a2e8f04"
+  },
+  "source_part_id": "m1mk-ch06",
+  "status": "ready",
+  "subject": "M1"
+}

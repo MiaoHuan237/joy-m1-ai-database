@@ -1,0 +1,58 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1qd-ex-ch06-000001",
+    "m1qd-ex-ch06-000002",
+    "m1qd-ex-ch06-000003",
+    "m1qd-ex-ch06-000004"
+  ],
+  "delegation_record": "User requested Quick Drill random variables and Math King definite integration, all examples/exercises, and all available Quick Drill examples across supplied chapters. Candidates only; independent review required.",
+  "example_page_ranges": {
+    "m1qd-ex-ch06-000001": [
+      4,
+      4
+    ],
+    "m1qd-ex-ch06-000002": [
+      4,
+      4
+    ],
+    "m1qd-ex-ch06-000003": [
+      5,
+      6
+    ],
+    "m1qd-ex-ch06-000004": [
+      9,
+      10
+    ],
+    "m1qd-ex-ch06-000005": [
+      14,
+      15
+    ]
+  },
+  "expected_files": [
+    "M1 Quick Drill-进阶概率.pdf",
+    "进阶概率MS-M1_CH06_SOL.pdf"
+  ],
+  "held_question_ids": [
+    "m1qd-ex-ch06-000005"
+  ],
+  "held_reasons": {
+    "m1qd-ex-ch06-000005": "明示來源解所使用的獨立抽樣／分佈及置信區間模型；保留原題和來源答案，並非數值答案勘誤。"
+  },
+  "question_ids": [
+    "m1qd-ex-ch06-000001",
+    "m1qd-ex-ch06-000002",
+    "m1qd-ex-ch06-000003",
+    "m1qd-ex-ch06-000004",
+    "m1qd-ex-ch06-000005"
+  ],
+  "record_kind": "worked_example",
+  "release_authorized": false,
+  "source_hashes": {
+    "M1 Quick Drill-进阶概率.pdf": "81baecd0169d9eb97d4ef3c66d21f39f3f08a6f240ac15f0bb2f7851c5bd65fd",
+    "进阶概率MS-M1_CH06_SOL.pdf": "0d4c5552fce773b5141bc5ed2fffef792d871243aa2666c416de3ab073b005e2"
+  },
+  "source_part_id": "m1qd-ex-ch06",
+  "status": "ready",
+  "subject": "M1"
+}

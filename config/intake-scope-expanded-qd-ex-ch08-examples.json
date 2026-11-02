@@ -1,0 +1,62 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1qd-ex-ch08-000001",
+    "m1qd-ex-ch08-000002"
+  ],
+  "delegation_record": "User requested Quick Drill random variables and Math King definite integration, all examples/exercises, and all available Quick Drill examples across supplied chapters. Candidates only; independent review required.",
+  "example_page_ranges": {
+    "m1qd-ex-ch08-000001": [
+      3,
+      3
+    ],
+    "m1qd-ex-ch08-000002": [
+      4,
+      5
+    ],
+    "m1qd-ex-ch08-000003": [
+      9,
+      10
+    ],
+    "m1qd-ex-ch08-000004": [
+      18,
+      20
+    ],
+    "m1qd-ex-ch08-000005": [
+      21,
+      23
+    ]
+  },
+  "expected_files": [
+    "M1 Quick Drill-点估计与置信区间.pdf",
+    "点估计与置信区间甲部-M1_CH08_SOL.pdf",
+    "点估计和置信区间乙部MS-M1_CH_B4_SOL.pdf"
+  ],
+  "held_question_ids": [
+    "m1qd-ex-ch08-000003",
+    "m1qd-ex-ch08-000004",
+    "m1qd-ex-ch08-000005"
+  ],
+  "held_reasons": {
+    "m1qd-ex-ch08-000003": "明示來源解所使用的獨立抽樣／分佈及置信區間模型；保留原題和來源答案，並非數值答案勘誤。",
+    "m1qd-ex-ch08-000004": "明示來源解所使用的獨立抽樣／分佈及置信區間模型；保留原題和來源答案，並非數值答案勘誤。",
+    "m1qd-ex-ch08-000005": "明示來源解所使用的獨立抽樣／分佈及置信區間模型；保留原題和來源答案，並非數值答案勘誤。"
+  },
+  "question_ids": [
+    "m1qd-ex-ch08-000001",
+    "m1qd-ex-ch08-000002",
+    "m1qd-ex-ch08-000003",
+    "m1qd-ex-ch08-000004",
+    "m1qd-ex-ch08-000005"
+  ],
+  "record_kind": "worked_example",
+  "release_authorized": false,
+  "source_hashes": {
+    "M1 Quick Drill-点估计与置信区间.pdf": "e9dfe53edce1b2cf0db446e54bcfaf5d3af18342720e9f770e0a81c37d785ff4",
+    "点估计与置信区间甲部-M1_CH08_SOL.pdf": "7d8951374cd8bd34d39059d36fb5a8a91425aeaa5a0e1172ad37e5c85c8e7294",
+    "点估计和置信区间乙部MS-M1_CH_B4_SOL.pdf": "ad0b71d3671a4b868acb6a90bdcb1a6e9380c3ae14f0e9846da1060819e017a4"
+  },
+  "source_part_id": "m1qd-ex-ch08",
+  "status": "ready",
+  "subject": "M1"
+}

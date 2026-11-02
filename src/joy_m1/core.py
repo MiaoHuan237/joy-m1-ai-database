@@ -24,9 +24,11 @@ MATHKING_DISCRETE_FILES = ('数学M1王 离散随机变量章节.pdf', '数学�
 MATHKING_NORMAL_FILES = ('数学M1王 正态分布章节.pdf', '数学王M1-正态分布答案ch9_solution.pdf')
 ESTIMATION_FILES = ('M1 Quick Drill-点估计与置信区间.pdf', '点估计与置信区间甲部-M1_CH08_SOL.pdf', '点估计和置信区间乙部MS-M1_CH_B4_SOL.pdf')
 MATHKING_ESTIMATION_FILES = ('数学M1王 点估计和区间估计章节.pdf', '数学王m1点估计和区间估计课后题答案ch10_solution.pdf')
+RANDOM_VARIABLE_FILES = ('M1 Quick Drill-随机变量.pdf', '随机变量-甲部-M1_CH07_SOL.pdf', '随机变量乙部MS-M1_CH_B3_SOL.pdf')
+MATHKING_DEFINITE_FILES = ('数学M1王-定积分及其应用.pdf', '数学王m1-定积分及其应用答案ch6_solution.pdf')
 SOURCE_SETS = (EXPECTED, DIFFERENTIATION_FILES, MATHKING_INTEGRATION_FILES, MATHKING_DIFFERENTIATION_FILES, PROBABILITY_FILES,
-               MATHKING_PROBABILITY_FILES, MATHKING_DISCRETE_FILES, MATHKING_NORMAL_FILES, ESTIMATION_FILES, MATHKING_ESTIMATION_FILES)
-SOURCE_IDENTITIES = {files: ('m1qd', 'M1 Quick Drill') if files in (EXPECTED, DIFFERENTIATION_FILES, PROBABILITY_FILES, ESTIMATION_FILES)
+               MATHKING_PROBABILITY_FILES, MATHKING_DISCRETE_FILES, MATHKING_NORMAL_FILES, ESTIMATION_FILES, MATHKING_ESTIMATION_FILES, RANDOM_VARIABLE_FILES, MATHKING_DEFINITE_FILES)
+SOURCE_IDENTITIES = {files: ('m1qd', 'M1 Quick Drill') if files in (EXPECTED, DIFFERENTIATION_FILES, PROBABILITY_FILES, ESTIMATION_FILES, RANDOM_VARIABLE_FILES)
                      else ('m1mk', '數學王 M1') for files in SOURCE_SETS}
 FILE_ROLES = {name: ('questions' if i == 0 else 'source_answers') for files in SOURCE_SETS for i, name in enumerate(files)}
 CHECKS = ('mapping', 'boundaries', 'subquestions', 'math', 'assets', 'answers', 'printed_pages', 'reading_order')
@@ -213,8 +215,10 @@ class Store:
             worked_example = scope.get('record_kind') == 'worked_example'
             if worked_example and (expected, part['part_order']) not in (
                 (MATHKING_INTEGRATION_FILES, 5), (MATHKING_DIFFERENTIATION_FILES, 4),
-                (MATHKING_PROBABILITY_FILES, 7), (MATHKING_DISCRETE_FILES, 8), (MATHKING_NORMAL_FILES, 9), (MATHKING_ESTIMATION_FILES, 10)):
-                issue('E014','Worked examples require the exact authorized Math King chapter')
+                (MATHKING_PROBABILITY_FILES, 7), (MATHKING_DISCRETE_FILES, 8), (MATHKING_NORMAL_FILES, 9), (MATHKING_ESTIMATION_FILES, 10),
+                (MATHKING_DEFINITE_FILES, 6), (EXPECTED, 5), (DIFFERENTIATION_FILES, 3),
+                (PROBABILITY_FILES, 6), (RANDOM_VARIABLE_FILES, 7), (ESTIMATION_FILES, 8)):
+                issue('E014','Worked examples require the exact authorized source and chapter')
             prefix = source_id + ('-ex' if worked_example else '')
             if type(part['part_order']) is not int or part['part_order'] < 1 or part['source_part_id'] != f"{prefix}-ch{part['part_order']:02d}" or part['source_id'] != source_id:
                 issue('E014','Part identity/order mismatch')
@@ -273,7 +277,7 @@ class Store:
                 if original_records is not None:
                     from .errata import validate_record
                     validate_record(q, prov, original_records[qid], original_provenance[qid])
-                elif 'erratum' in prov or 'joy_erratum' in q['tags']:
+                elif 'erratum' in prov or 'review_resolution' in prov or 'joy_erratum' in q['tags']:
                     raise SafetyError('Erratum requires a bound supplement scope')
                 if not all(k in prov for k in ('answers','assets','independent_solution','adaptations','joy_topics','marks')):
                     issue('E_PROVENANCE','Incomplete content separation',qid)
@@ -410,6 +414,10 @@ class Store:
         p=self.path(output,write=True)
         if not p.is_relative_to(self.root/'exports'): raise SafetyError('Export must be under exports/')
         return self.write(p,encode(self.query(dataset)))
+
+    def web_export(self, output):
+        from .web_export import export
+        return export(self, output)
 
     @staticmethod
     def _tag(tag):

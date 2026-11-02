@@ -79,3 +79,31 @@ class ErrataTests(unittest.TestCase):
         for mutate in mutations:
             bb,ss=copy.deepcopy(b),copy.deepcopy(s);mutate(bb,ss)
             self.assertFalse(self.check(bb,ss)['can_accept'])
+
+    def test_false_alarm_resolution_preserves_every_original_content_field(self):
+        from joy_m1.core import SafetyError
+        b,s,qid=self.prepared()
+        original=self.store.json('data/staging/originals.json')
+        q=copy.deepcopy(original['records'][1]);q['status']='reviewed'
+        p=copy.deepcopy(original['provenance'][qid])
+        p['review_resolution']={'kind':'source_verified_without_revision',
+            'original_record_sha256':digest(encode(original['records'][1])),
+            'original_provenance_sha256':digest(encode(original['provenance'][qid])),
+            'reason':'SYNTHETIC suspected sign error disproved',
+            'evidence':'SYNTHETIC full-size source page confirms original positive sign'}
+        b['records']=[q];b['provenance']={qid:p}
+        self.assertTrue(self.check(b,s)['can_accept'],self.check(b,s))
+        for mutate in (lambda bb:bb['records'][0].update(question_text_raw='tampered'),
+                       lambda bb:bb['records'][0].update(question_text_normalized='new content'),
+                       lambda bb:bb['provenance'][qid]['answers'][0].update(text='changed answer'),
+                       lambda bb:bb['provenance'][qid]['review_resolution'].update(original_record_sha256='0'*64),
+                       lambda bb:bb['provenance'][qid]['review_resolution'].update(evidence='')):
+            bad=copy.deepcopy(b);mutate(bad)
+            self.assertFalse(self.check(bad,s)['can_accept'])
+        for name,obj in [('resolved',b),('resolved-scope',s),('resolved-review',self.review(b,s))]:
+            self.store.write('data/staging/'+name+'.json',encode(obj))
+        args=('data/staging/resolved.json','data/staging/resolved-review.json','data/staging/resolved-scope.json')
+        self.assertEqual(self.store.accept(*args),self.store.accept(*args))
+        result=self.store.query('candidate',qid)
+        self.assertNotIn('joy_erratum',result['records'][0]['tags'])
+        self.assertEqual(result['provenance'][qid]['answers'],original['provenance'][qid]['answers'])

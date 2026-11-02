@@ -41,6 +41,17 @@ def originals(store, scope, batch):
 def validate_record(q, prov, old, old_prov):
     if old['status'] != 'review_needed':
         raise SafetyError('Erratum original must be held for review')
+    if 'review_resolution' in prov:
+        expected=dict(old); expected['status']='reviewed'
+        resolution=prov['review_resolution']
+        if (q != expected or {k:v for k,v in prov.items() if k != 'review_resolution'} != old_prov
+            or not isinstance(resolution,dict)
+            or resolution.get('kind') != 'source_verified_without_revision'
+            or resolution.get('original_record_sha256') != digest(encode(old))
+            or resolution.get('original_provenance_sha256') != digest(encode(old_prov))
+            or any(not isinstance(resolution.get(k),str) or not resolution[k].strip() for k in ('reason','evidence'))):
+            raise SafetyError('Review resolution must preserve all original content and bind verification evidence')
+        return
     expected=dict(old)
     expected.update(status='reviewed',tags=old['tags']+['joy_erratum'],
                     question_text_normalized=q['question_text_normalized'])

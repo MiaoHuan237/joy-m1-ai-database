@@ -1,0 +1,93 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1qd-ex-ch03-000001",
+    "m1qd-ex-ch03-000002",
+    "m1qd-ex-ch03-000003",
+    "m1qd-ex-ch03-000004",
+    "m1qd-ex-ch03-000005",
+    "m1qd-ex-ch03-000006",
+    "m1qd-ex-ch03-000007",
+    "m1qd-ex-ch03-000008",
+    "m1qd-ex-ch03-000009",
+    "m1qd-ex-ch03-000010",
+    "m1qd-ex-ch03-000011"
+  ],
+  "delegation_record": "User requested Quick Drill random variables and Math King definite integration, all examples/exercises, and all available Quick Drill examples across supplied chapters. Candidates only; independent review required.",
+  "example_page_ranges": {
+    "m1qd-ex-ch03-000001": [
+      2,
+      2
+    ],
+    "m1qd-ex-ch03-000002": [
+      4,
+      4
+    ],
+    "m1qd-ex-ch03-000003": [
+      5,
+      5
+    ],
+    "m1qd-ex-ch03-000004": [
+      5,
+      5
+    ],
+    "m1qd-ex-ch03-000005": [
+      6,
+      6
+    ],
+    "m1qd-ex-ch03-000006": [
+      7,
+      8
+    ],
+    "m1qd-ex-ch03-000007": [
+      12,
+      13
+    ],
+    "m1qd-ex-ch03-000008": [
+      17,
+      18
+    ],
+    "m1qd-ex-ch03-000009": [
+      22,
+      23
+    ],
+    "m1qd-ex-ch03-000010": [
+      33,
+      35
+    ],
+    "m1qd-ex-ch03-000011": [
+      36,
+      38
+    ]
+  },
+  "expected_files": [
+    "M1 Quick Drill-求导法的应用.pdf",
+    "quick Drill-求导法的应用MSM1_CH03_SOL.pdf",
+    "quickdrill-求导法的应用乙部MS-M1_CH_B1_SOL.pdf"
+  ],
+  "held_question_ids": [],
+  "held_reasons": {},
+  "question_ids": [
+    "m1qd-ex-ch03-000001",
+    "m1qd-ex-ch03-000002",
+    "m1qd-ex-ch03-000003",
+    "m1qd-ex-ch03-000004",
+    "m1qd-ex-ch03-000005",
+    "m1qd-ex-ch03-000006",
+    "m1qd-ex-ch03-000007",
+    "m1qd-ex-ch03-000008",
+    "m1qd-ex-ch03-000009",
+    "m1qd-ex-ch03-000010",
+    "m1qd-ex-ch03-000011"
+  ],
+  "record_kind": "worked_example",
+  "release_authorized": false,
+  "source_hashes": {
+    "M1 Quick Drill-求导法的应用.pdf": "48a27c8023bc36675caeebf9fcd15475cf9ae77d8d794ff6baee83f111fb17d8",
+    "quick Drill-求导法的应用MSM1_CH03_SOL.pdf": "6b002833c5f241ef1b82750a25dd8b9b49dc0274ab77107a9e3197a31971a0d7",
+    "quickdrill-求导法的应用乙部MS-M1_CH_B1_SOL.pdf": "6f8fd84cca30d292554ee07b50e2e49f3ef4b18c71a21c58259f041a5ba484ea"
+  },
+  "source_part_id": "m1qd-ex-ch03",
+  "status": "ready",
+  "subject": "M1"
+}

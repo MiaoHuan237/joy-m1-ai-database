@@ -15,6 +15,7 @@ def main():
     promote=commands.add_parser('promote'); promote.add_argument('proposal'); promote.add_argument('--approval',required=True)
     query=commands.add_parser('query'); query.add_argument('--dataset',choices=('formal','candidate'),default='formal'); query.add_argument('--search')
     export=commands.add_parser('export'); export.add_argument('output'); export.add_argument('--dataset',choices=('formal','candidate'),default='formal')
+    web=commands.add_parser('web-export'); web.add_argument('output')
     backup=commands.add_parser('backup'); backup.add_argument('name')
     restore=commands.add_parser('restore'); restore.add_argument('backup'); restore.add_argument('name')
     args=parser.parse_args(); store=Store()
@@ -26,6 +27,7 @@ def main():
         elif args.command=='promote': result=store.promote(args.proposal,args.approval)
         elif args.command=='query': result=store.query(args.dataset,args.search)
         elif args.command=='export': result={'export_path':str(store.export(args.output,args.dataset))}
+        elif args.command=='web-export': result={'export_path':str(store.web_export(args.output))}
         elif args.command=='backup': result={'backup_path':str(store.backup(args.name))}
         else: result={'restored_path':str(store.restore(args.backup,args.name))}
         print(json.dumps(result,ensure_ascii=False,indent=2))

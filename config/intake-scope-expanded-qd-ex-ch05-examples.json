@@ -1,0 +1,78 @@
+{
+  "authorization_type": "delegated_candidate_execution",
+  "candidate_question_ids": [
+    "m1qd-ex-ch05-000001",
+    "m1qd-ex-ch05-000002",
+    "m1qd-ex-ch05-000003",
+    "m1qd-ex-ch05-000004",
+    "m1qd-ex-ch05-000006",
+    "m1qd-ex-ch05-000007",
+    "m1qd-ex-ch05-000008"
+  ],
+  "delegation_record": "User requested Quick Drill random variables and Math King definite integration, all examples/exercises, and all available Quick Drill examples across supplied chapters. Candidates only; independent review required.",
+  "example_page_ranges": {
+    "m1qd-ex-ch05-000001": [
+      1,
+      1
+    ],
+    "m1qd-ex-ch05-000002": [
+      1,
+      1
+    ],
+    "m1qd-ex-ch05-000003": [
+      3,
+      4
+    ],
+    "m1qd-ex-ch05-000004": [
+      8,
+      9
+    ],
+    "m1qd-ex-ch05-000005": [
+      13,
+      14
+    ],
+    "m1qd-ex-ch05-000006": [
+      18,
+      19
+    ],
+    "m1qd-ex-ch05-000007": [
+      29,
+      31
+    ],
+    "m1qd-ex-ch05-000008": [
+      32,
+      33
+    ]
+  },
+  "expected_files": [
+    "M1 Quick Drill-定积分题目.pdf",
+    "定积分答案1.pdf",
+    "定积分答案2.pdf"
+  ],
+  "held_question_ids": [
+    "m1qd-ex-ch05-000005"
+  ],
+  "held_reasons": {
+    "m1qd-ex-ch05-000005": "原PDF第14頁將增加量50 cm再次減去初高30 cm，錯得66⅔%；依積分改變量的定義，正確增加百分比為166⅔%。題幹無需修改。"
+  },
+  "question_ids": [
+    "m1qd-ex-ch05-000001",
+    "m1qd-ex-ch05-000002",
+    "m1qd-ex-ch05-000003",
+    "m1qd-ex-ch05-000004",
+    "m1qd-ex-ch05-000005",
+    "m1qd-ex-ch05-000006",
+    "m1qd-ex-ch05-000007",
+    "m1qd-ex-ch05-000008"
+  ],
+  "record_kind": "worked_example",
+  "release_authorized": false,
+  "source_hashes": {
+    "M1 Quick Drill-定积分题目.pdf": "700c56257f9e2cd65ee65ecdfa250e6f05d5a92f5d2c59f39f8f4c5445645305",
+    "定积分答案1.pdf": "46b4fdb11294ace0d4d298229fe12282126c0ed33ecac7dac078eaaa16d000fc",
+    "定积分答案2.pdf": "5f3c05859e49cca16e00c5ddcdf9fe0844995ac9635ad1b9bdf309b814225ab0"
+  },
+  "source_part_id": "m1qd-ex-ch05",
+  "status": "ready",
+  "subject": "M1"
+}
