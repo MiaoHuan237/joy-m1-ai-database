@@ -2443,9 +2443,9 @@
       "sha256": "fe59d24af7281c743c52d4fb0ba84b513e42570fe23ec7dd5d572a2d39913470"
     },
     {
-      "bytes": 3208851,
+      "bytes": 3208077,
       "path": "questions.json",
-      "sha256": "692ed03c4f6ab072b30959b148156b20a3d61243d72f28da1eba29c7562e5bad"
+      "sha256": "a5dcf2484ef729dffd95dbcb2c187538b201b76abf110ff78b3c6ef6cc85bbbb"
     },
     {
       "bytes": 5644,
@@ -2453,12 +2453,12 @@
       "sha256": "0f24947472a3433c67224ce787209e02aab617d7e789fcb67411ac1e4d021c16"
     }
   ],
-  "formal_questions": 135,
-  "formal_release_digest": "497e6b0fb200883464037f54ef13b940286d9836a891320320650a87afcef31b",
+  "formal_questions": 393,
+  "formal_release_digest": "6fbefaf00a0460d3a7167f38f5fe5bb909613c191ed6b6fc9b75f238ccbf33c4",
   "format": "joy-m1-web-content-v1",
   "raw_pdfs_included": false,
   "source_page_images_may_contain_answers": true,
   "subject": "M1",
   "subquestion_labels": 983,
-  "unpublished_candidate_questions": 258
+  "unpublished_candidate_questions": 0
 }
