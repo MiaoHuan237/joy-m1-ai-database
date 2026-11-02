@@ -334,5 +334,125 @@
     "page_count": 21,
     "role": "source_answers",
     "sha256": "0dda3f6e89208fdcded028bbc7a957cb3e219b10898a97c9d23ae27b3fc3afe7"
+  },
+  {
+    "file_name": "M1模拟卷wyk_2122_M1 - Nicole Lam.pdf",
+    "page_count": 20,
+    "role": "questions",
+    "sha256": "508f714ba28bd2c629327d01e6534cc42a5c1eaf59f4a8ed0cad250300313aee"
+  },
+  {
+    "file_name": "M1模拟卷MS-wyk_2122_M1_marking - Nicole Lam.pdf",
+    "page_count": 21,
+    "role": "source_answers",
+    "sha256": "61b7dd7a0a9b70c09515699130ff18ef3166d0b7c5ae9df85ef3eac8da901028"
+  },
+  {
+    "file_name": "BHJS_2122_paper1 - [6E08] HUI KA HIN SERGIO 許嘉軒.pdf",
+    "page_count": 24,
+    "role": "questions",
+    "sha256": "20f68659d6a4ad5557a9532d025a2499d91f33acde5f45fbb8296eb8000b3781"
+  },
+  {
+    "file_name": "BHJS_2122_paper1_marking - [6E08] HUI KA HIN SERGIO 許嘉軒.pdf",
+    "page_count": 19,
+    "role": "source_answers",
+    "sha256": "165140c309a154a1eedb517f99bd85f7136f3a71177a0f68b212fe8b5fed0c54"
+  },
+  {
+    "file_name": "DBS 2021 G12 M1 Mock Que - Tommy Cha.pdf",
+    "page_count": 28,
+    "role": "questions",
+    "sha256": "3af1a009f350376c6b3395385a70cf92602ee4c0764f91c06db533eeaf743715"
+  },
+  {
+    "file_name": "DBS 2021 G12 M1 Mock ANS - Tommy Cha.pdf",
+    "page_count": 22,
+    "role": "source_answers",
+    "sha256": "eeead16009f816199d06da0b81e1d4581690402e9cf67d1399786e75b0174662"
+  },
+  {
+    "file_name": "DBS 2022 G12 M1 Mock Exam - QUESTION - Tommy Cha.pdf",
+    "page_count": 24,
+    "role": "questions",
+    "sha256": "f0f95961501a14a93b2096df8ee1fa64fc1afa52e1e0ffc6f0281520f553a925"
+  },
+  {
+    "file_name": "DBS 2022 G12 M1 Mock Exam - ANS - Tommy Cha.pdf",
+    "page_count": 18,
+    "role": "source_answers",
+    "sha256": "0037d9a4c8a0c09f2be1156081b0f080f7560d84c9c8d144030a3b2f7a00be31"
+  },
+  {
+    "file_name": "SJC_2021_Maths M1 Question.pdf",
+    "page_count": 24,
+    "role": "questions",
+    "sha256": "ae6f8bab6a4130d14fe3e76648e8dffaad8d1fd0be2c31dc87b38fa22e9fdfec"
+  },
+  {
+    "file_name": "SJC_2021_Maths M1 Answer.pdf",
+    "page_count": 14,
+    "role": "source_answers",
+    "sha256": "8675632d956a0b98687028626bc0ca5f533815d03b3492f8b6a74f7ab4266e70"
+  },
+  {
+    "file_name": "SJC_2122_Maths M1 Question.pdf",
+    "page_count": 20,
+    "role": "questions",
+    "sha256": "f1377c6526a2e4a3e58890128429b5869cd31401980398140e48dd8b4801d0f3"
+  },
+  {
+    "file_name": "SJC_2122_Maths M1 Answer.pdf",
+    "page_count": 17,
+    "role": "source_answers",
+    "sha256": "5ceb7d2e8c9ed1133bdb1cdf9ed2e4b85f9d4eafac88cbbb078c95c12d04db7b"
+  },
+  {
+    "file_name": "SMCC_2122_paper.pdf",
+    "page_count": 6,
+    "role": "questions",
+    "sha256": "c21f6e3684b0b273e43078738bf260c052cc97e941c73381a6f9475788049175"
+  },
+  {
+    "file_name": "SMCC_2122_marking.pdf",
+    "page_count": 10,
+    "role": "source_answers",
+    "sha256": "aac1cf7b0a4769afb8870250ff6bbe8cc2a4535d936eb0485b68c688380f154e"
+  },
+  {
+    "file_name": "hlmss_2223_maths m1 section A  - Jeff Yau.pdf",
+    "page_count": 14,
+    "role": "questions",
+    "sha256": "d72dac4e7de835d58d3627cb49998a330aef649626b7b454c21c851ed8a4c61c"
+  },
+  {
+    "file_name": "hlmss_2223_maths m1 section A answer - Jeff Yau.pdf",
+    "page_count": 9,
+    "role": "source_answers",
+    "sha256": "5013d48aac0526e9fe6c24e4d43a0776ad83d4fe2256f8d907e33b0c99ae0c4d"
+  },
+  {
+    "file_name": "olr_2122_M1_Paper1_Q - ng kenneth.pdf",
+    "page_count": 28,
+    "role": "questions",
+    "sha256": "87f2d68d2722ba38b7a9faca16fd07f45c490d849cadd498fe99bff79c0798ec"
+  },
+  {
+    "file_name": "olr_2122_M1_Paper1_A - ng kenneth.pdf",
+    "page_count": 21,
+    "role": "source_answers",
+    "sha256": "a79746848a1bf01eea8066da6a1fcf0f6314839c550c8a2260badb83c68c0901"
+  },
+  {
+    "file_name": "spc_1819_M1 - Nicole Lam.pdf",
+    "page_count": 22,
+    "role": "questions",
+    "sha256": "cf365fd3f1a340d4d70fec35a2a39c7b3e43b113eeb61c6a30e64f9feda84571"
+  },
+  {
+    "file_name": "spc_1819_M1_marking - Nicole Lam.pdf",
+    "page_count": 19,
+    "role": "source_answers",
+    "sha256": "61bb89a30fbfab90159b8125e22f74b55d47e918022c209b9112a0dc1f129ef4"
   }
 ]
