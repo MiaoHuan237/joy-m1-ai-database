@@ -15987,6 +15987,71 @@
         "原PDF全頁影像保留；轉錄不含全部排版提示及評分標記。教材評分非官方評分。"
       ]
     },
+    "m1qd-ch07-000038": {
+      "adaptations": [],
+      "answers": [
+        {
+          "assets": [
+            {
+              "caption": "Original source answer page for exercises 38; neighboring items are not part of this answer.",
+              "derivation": "Rasterized original PDF page.",
+              "pdf_page": 2,
+              "reference": "assets/696261cf9650b9509266d4b9cb56bfecb8cbae5cce8afb74147012e917ed06f6.png",
+              "sha256": "696261cf9650b9509266d4b9cb56bfecb8cbae5cce8afb74147012e917ed06f6",
+              "source_sha256": "9a1abb4be1e4be282dee9026a9bce863681707d68a261930b55ba42f7985be6e"
+            },
+            {
+              "caption": "Original source answer page for exercises 38; neighboring items are not part of this answer.",
+              "derivation": "Rasterized original PDF page.",
+              "pdf_page": 3,
+              "reference": "assets/fe0238a392b4beb6b1ae81de9a25e78ebebaf0346edff786a36192204abd08c3.png",
+              "sha256": "fe0238a392b4beb6b1ae81de9a25e78ebebaf0346edff786a36192204abd08c3",
+              "source_sha256": "9a1abb4be1e4be282dee9026a9bce863681707d68a261930b55ba42f7985be6e"
+            }
+          ],
+          "kind": "source_partial_solution",
+          "pdf_page": 2,
+          "pdf_page_end": 3,
+          "sha256": "9a1abb4be1e4be282dee9026a9bce863681707d68a261930b55ba42f7985be6e",
+          "text": "Reference：HKDSE Math M1 2022 Q9\n（a）  The required probability\n$$\n\\begin{aligned}\n& =\\frac{2}{3} \\times 0.7365+\\frac{1}{3} \\times 0.3285 \\\\\n& =0.6005\n\\end{aligned}\n$$\n1A\n（1）\n（b）  The required probability\n$$\n\\begin{aligned}\n& =\\frac{\\frac{2}{3} \\times(1-0.7365)}{1-0.6005} \\\\\n& =\\frac{62}{\\underline{\\underline{141}}} \\quad(\\text { r.t. } 0.4397)\n\\end{aligned}\n$$\n1M\n1A\n（2）\n（c）  （i）The required probability\n$$\n\\begin{aligned}\n& =1-e^{-4.3}(1+4.3) \\\\\n& \\approx 0.928086637 \\\\\n& =\\underline{\\underline{0.9281}} \\text { (cor. to } 4 \\text { d. p.) }\n\\end{aligned}\n$$\n1M\n1A\n（ii）  The required probability\n$$\n\\begin{aligned}\n& =\\left(\\frac{4.3^{3} e^{-4.3}}{3!}\\right)(1-0.6005)^{3} \\\\\n& \\approx 0.011464053 \\\\\n& =\\underline{0.0115} \\quad \\text { (cor. to } 4 \\text { d. p.) }\n\\end{aligned}\n$$\n1M\n1A\n（iii）  The required probability\n$$\n\\begin{aligned}\n& =\\frac{\\left(\\frac{4.3^{1} e^{-4.3}}{1!}\\right)\\left(\\frac{2}{3} \\times 0.7365\\right)+\\left(\\frac{4.3^{2} e^{-4.3}}{2!}\\right)\\left(2 \\times \\frac{2}{3} \\times 0.7365 \\times \\frac{1}{3} \\times 0.3285\\right)}{\\frac{4.3^{0} e^{-4.3}}{0!}+\\left(\\frac{4.3^{1} e^{-4.3}}{1!}\\right)(0.6005)^{1}+\\left(\\frac{4.3^{2} e^{-4.3}}{2!}\\right)(0.6005)^{2}} \\\\\n& \\approx 0.44902412 \\\\\n& =\\underline{\\underline{0.4490}} \\text { (cor. to } 4 \\text { d. p.) }\n\\end{aligned}\n$$\n$1 \\mathrm{M}+1 \\mathrm{M}$\n1A\n（iv）  The probability that no customers spend at least＄1000 in a certain hour in the salon\n$$\n\\begin{aligned}\n& =\\left(\\frac{4.3^{0} e^{-4.3}}{0!}\\right)+\\left(\\frac{4.3^{1} e^{-4.3}}{1!}\\right)(1-0.6005)^{1}+\\left(\\frac{4.3^{2} e^{-4.3}}{2!}\\right)(1-0.6005)^{2}+\\cdots \\\\\n& =e^{-4.3}\\left[1+(4.3)(0.3995)+\\frac{(4.3)^{2}(0.3995)^{2}}{2!}+\\cdots\\right] \\\\\n& =e^{-4.3}\\left(1+1.71785+\\frac{1.71785^{2}}{2!}+\\cdots\\right) \\quad \\begin{array}{l}\n\\text { Tips } \\\\\ne^{x}=\\sum_{k=0}^{\\infty} \\frac{x^{k}}{k!}=1+x+\\frac{x^{2}}{2!}+\\cdots \\\\\n\\text { Taking } x=1.71785, \\text { the result }\n\\end{array} \\\\\n& =e^{-4.3} e^{1.71785} \\bullet-e^{-2.58215} \\\\\n& \\approx 0.075611264 \\quad>0.075\n\\end{aligned}\n$$\n1M\nTips\n$$\ne^{x}=\\sum_{k=0}^{\\infty} \\frac{x^{k}}{k!}=1+x+\\frac{x^{2}}{2!}+\\cdots\n$$\n1M\nTaking $x=1.71785$ ，the result is followed．\n1A\n（10）\n\n原答案頁影像（保留原圖、評分及可能的原書錯誤）：\n![原答案PDF第2頁](assets/696261cf9650b9509266d4b9cb56bfecb8cbae5cce8afb74147012e917ed06f6.png)\n![原答案PDF第3頁](assets/fe0238a392b4beb6b1ae81de9a25e78ebebaf0346edff786a36192204abd08c3.png)"
+        }
+      ],
+      "assets": {
+        "assets/4c9589c2fa1ea0e880cddd5fdabbbdac151c16dba004e9686e06e9341c5e2cee.png": {
+          "derivation": "Rasterized original PDF page.",
+          "sha256": "4c9589c2fa1ea0e880cddd5fdabbbdac151c16dba004e9686e06e9341c5e2cee",
+          "source_sha256": "04f2294cada7ae40fc87c76a4fc542de72e16b93f1f06f3fa08b3c551d8f066c",
+          "verified_against_pdf_page": 53
+        }
+      },
+      "draft_author": "estimation_qd",
+      "erratum": {
+        "basis": "原PDF題文、來源解答與作者數學復算；Joy本地模型補充或勘誤，非出版社或官方勘誤。 用戶本次已明確選擇，答覆記於data/staging/expanded-intake-20261102/user-confirmed-choices.json。",
+        "correction_summary": "用戶確認中英文(c)(iv)門檻統一0.075；另明示各顧客獨立及與每小時人數獨立的來源解模型。",
+        "kind": "joy_local_erratum_v1",
+        "not_publisher_erratum": true,
+        "original_provenance_sha256": "9a9ef72e482eaa8b5dfe7f6e99fe9754329e76a784a646ec5c2a4d21b6943a10",
+        "original_record_sha256": "04dd7b0e251dcd8cb5eb7ccfac57a601145ee0e748791b7583be053492be4f67",
+        "reason": "用戶確認中英文(c)(iv)門檻統一0.075；另明示各顧客獨立及與每小時人數獨立的來源解模型。",
+        "revision_type": "local_correction"
+      },
+      "held_reason": "原題未完整明示來源解所使用的獨立性／分佈或計數模型；Joy明示模型後使用二項、泊松可加性或乘法法則。 原PDF中文(c)(iv)門檻0.75，英文0.075，結論相反，待用戶選擇。",
+      "independent_solution": {
+        "author": "Joy-confirmed-content-assembly-20261102",
+        "kind": "joy_corrected_solution",
+        "not_official": true,
+        "text": "(a) 花費≥1000概率h=(2/3).7365+(1/3).3285=.6005。(b) (2/3)(1−.7365)/(1−h)=62/141。(c)(i) N~Po(4.3)，P(N≥2)=1−e^(−4.3)(1+4.3)=.9281。(ii) e^(−4.3)4.3³/3!×(1−h)³=.0115。(iii) 設f=(2/3).7365=.491、m=(1/3).3285=.1095；條件至多2人包含0人。恰1女性且皆高消費概率P(N=1)f+P(N=2)2fm；除以P(N=0)+P(N=1)h+P(N=2)h²得.4490。(iv) 高消費人數Po(4.3h)，無人高消費概率e^(−4.3h)=.075611264>.075，按已確認的統一門檻0.075，聲稱成立。原中文0.75屬保留的原文，不是本Joy版條件。"
+      },
+      "joy_topics": [],
+      "marks": 13,
+      "printed_answer_pages": [
+        "B(III)-2",
+        "B(III)-3"
+      ],
+      "source_notes": [
+        "原PDF全頁影像保留；轉錄不含全部排版提示及評分標記。教材評分非官方評分。"
+      ]
+    },
     "m1qd-ch07-000039": {
       "adaptations": [],
       "answers": [
@@ -16118,6 +16183,71 @@
       "printed_answer_pages": [
         "B(III)-4",
         "B(III)-5"
+      ],
+      "source_notes": [
+        "原PDF全頁影像保留；轉錄不含全部排版提示及評分標記。教材評分非官方評分。"
+      ]
+    },
+    "m1qd-ch07-000041": {
+      "adaptations": [],
+      "answers": [
+        {
+          "assets": [
+            {
+              "caption": "Original source answer page for exercises 41; neighboring items are not part of this answer.",
+              "derivation": "Rasterized original PDF page.",
+              "pdf_page": 5,
+              "reference": "assets/883e5e286b33ffe2625df893685dfdb2a25c9fa7aa8eddbf3823219a58faa06d.png",
+              "sha256": "883e5e286b33ffe2625df893685dfdb2a25c9fa7aa8eddbf3823219a58faa06d",
+              "source_sha256": "9a1abb4be1e4be282dee9026a9bce863681707d68a261930b55ba42f7985be6e"
+            },
+            {
+              "caption": "Original source answer page for exercises 41; neighboring items are not part of this answer.",
+              "derivation": "Rasterized original PDF page.",
+              "pdf_page": 6,
+              "reference": "assets/125240b40743ce5fab908028f94bb23e628a79af2b8a73cbda257b4025875e1a.png",
+              "sha256": "125240b40743ce5fab908028f94bb23e628a79af2b8a73cbda257b4025875e1a",
+              "source_sha256": "9a1abb4be1e4be282dee9026a9bce863681707d68a261930b55ba42f7985be6e"
+            }
+          ],
+          "kind": "source_partial_solution",
+          "pdf_page": 5,
+          "pdf_page_end": 6,
+          "sha256": "9a1abb4be1e4be282dee9026a9bce863681707d68a261930b55ba42f7985be6e",
+          "text": "Reference：HKDSE Math M1 2016 Q9\n（a）  （i）Let $Y$ be the scores of students in school $B$ ，then $Y \\sim \\mathrm{~N}\\left(42,5^{2}\\right)$\n$P$（students in school $B$ pass the test）\n$$\n\\begin{aligned}\n= & P(Y \\geq 45) \\\\\n= & P\\left(Z \\geq \\frac{45-42}{5}\\right) \\\\\n= & P(Z \\geq 0.6) \\\\\n= & 0.5-0.2257 \\\\\n= & 0.2743 \\\\\n& P(\\text { students in school } A \\text { pass the test }) \\\\\n= & P(X \\geq 45) \\\\\n< & P(X \\geq 42.8) \\\\\n= & 1-P(X<42.8) \\\\\n= & 1-75.8 \\% \\\\\n= & 0.242 \\\\\n< & 0.2743 \\\\\n\\therefore & \\text { School } A \\text { has less students passing the test. }\n\\end{aligned}\n$$\n（ii）  Let $X$ be the scores of students in school $A, \\mu$ and $\\sigma$ be the mean and the standard deviation of the scores of the students in school $A$ respectively，then $X \\sim \\mathrm{~N}\\left(\\mu, \\sigma^{2}\\right)$ ．\n$$\n\\begin{aligned}\nP(X>29) & =0.997 \\\\\nP\\left(Z>\\frac{29-\\mu}{\\sigma}\\right) & =0.997 \\\\\n\\frac{29-\\mu}{\\sigma} & =-2.75 \\\\\n29-\\mu & =-2.75 \\sigma \\\\\nP(X<42.8) & =0.758 \\\\\nP\\left(Z<\\frac{42.8-\\mu}{\\sigma}\\right) & =0.758 \\\\\n\\frac{42.8-\\mu}{\\sigma} & =0.7 \\\\\n42.8-\\mu & =0.7 \\sigma \\ldots .\n\\end{aligned}\n$$\n\n(2)\nSolving（1）and（2），$\\mu=40$ and $\\sigma=4$\n[圖表請見下附原答案頁影像]\n$$\n\\begin{aligned}\n& P(X \\geq 45) \\\\\n& =P\\left(Z \\geq \\frac{45-40}{4}\\right) \\\\\n& =P(Z \\geq 1.25) \\\\\n& =0.5-0.3944 \\\\\n& =0.1056\n\\end{aligned}\n$$\n[圖表請見下附原答案頁影像]\n\n1A\nThe required probability\n$$\n\\begin{aligned}\n& =C_{2}^{4}(0.1056)^{3}(1-0.1056)^{2} \\\\\n& =\\underline{\\underline{0.0057}} \\text { (cor. to } 4 \\text { d. p.) }\n\\end{aligned}\n$$\n\n1A\n（b）  For School $A$ ，\n$$\n\\begin{aligned}\nP(X \\leq k) & \\leq \\frac{51}{500} \\\\\nP\\left(Z \\leq \\frac{k-40}{4}\\right) & \\leq 0.102 \\\\\n\\frac{k-40}{4} & \\leq-1.27 \\\\\nk & \\leq 34.92\n\\end{aligned}\n$$\n[圖表請見下附原答案頁影像]\n1A\nFor School $B$ ，\n$$\nP(Y \\leq k) \\leq \\frac{51}{500}\n$$\n$$\n\\begin{aligned}\nP\\left(Z \\leq \\frac{k-42}{5}\\right) & \\leq 0.102 \\\\\n\\frac{k-42}{5} & \\leq-1.27 \\\\\nk & \\leq 35.65\n\\end{aligned}\n$$\nSince $k \\leq 35.65$ and $k \\leq 34.92$ ，the greatest value of $k$ is 34 ．\n1A\n（4）\n\n原答案頁影像（保留原圖、評分及可能的原書錯誤）：\n![原答案PDF第5頁](assets/883e5e286b33ffe2625df893685dfdb2a25c9fa7aa8eddbf3823219a58faa06d.png)\n![原答案PDF第6頁](assets/125240b40743ce5fab908028f94bb23e628a79af2b8a73cbda257b4025875e1a.png)"
+        }
+      ],
+      "assets": {
+        "assets/a9e4e31c91971c5fdb5ab6fcdc68af8bdcf7ea3721fdedf1eeb2583b153d3a1d.png": {
+          "derivation": "Rasterized original PDF page.",
+          "sha256": "a9e4e31c91971c5fdb5ab6fcdc68af8bdcf7ea3721fdedf1eeb2583b153d3a1d",
+          "source_sha256": "04f2294cada7ae40fc87c76a4fc542de72e16b93f1f06f3fa08b3c551d8f066c",
+          "verified_against_pdf_page": 57
+        }
+      },
+      "draft_author": "estimation_qd",
+      "erratum": {
+        "basis": "原PDF題文、來源解答與作者數學復算；Joy本地模型補充或勘誤，非出版社或官方勘誤。 用戶本次已明確選擇，答覆記於data/staging/expanded-intake-20261102/user-confirmed-choices.json。",
+        "correction_summary": "用戶確認(b)限制每校補課的期望人數至多51，保留答案34；不把期望上限冒稱實際人數保證。",
+        "kind": "joy_local_erratum_v1",
+        "not_publisher_erratum": true,
+        "original_provenance_sha256": "b13aa4d68f7fdb819e3f2aff972492b4a58972389f6b32c9dcc2a874952c51ca",
+        "original_record_sha256": "f603e5ddad2c082543cab66f41ced9c478b7abc5c5b9d9a7531945802e446fe2",
+        "reason": "用戶確認(b)限制每校補課的期望人數至多51，保留答案34；不把期望上限冒稱實際人數保證。",
+        "revision_type": "local_correction"
+      },
+      "held_reason": "原題(b)要求每所學校至多51人，來源解以500P(X≤k)≤51代替，是期望人數條件，不能保證實際人數上限。改為期望人數須明確選擇。",
+      "independent_solution": {
+        "author": "Joy-confirmed-content-assembly-20261102",
+        "kind": "joy_corrected_solution",
+        "not_official": true,
+        "text": "(a)(i) A：P(≥45)<P(≥42.8)=.242<B的P(Z≥.6)=.2743，故A較少。(ii) (29−μ)/σ=−2.75，(42.8−μ)/σ=.7；μ=40,σ=4，A及格率.1056。第5人為第3位及格概率C(4,2).1056³.8944²=.0057。(b) 原題不能由正態模型保證實際人數上限。已按用戶確認改為期望人數≤51：500Φ((k−40)/4)≤51及500Φ((k−42)/5)≤51，得k≤34.92及k≤35.65，最大整數34。"
+      },
+      "joy_topics": [],
+      "marks": 12,
+      "printed_answer_pages": [
+        "B(III)-5",
+        "B(III)-6"
       ],
       "source_notes": [
         "原PDF全頁影像保留；轉錄不含全部排版提示及評分標記。教材評分非官方評分。"
@@ -31999,6 +32129,54 @@
       "assets": [
         {
           "asset_type": "other",
+          "caption": "Source verification page for exercises 38; may contain answers or neighboring items. Not a question illustration; do not insert in a student worksheet.",
+          "pdf_page": 53,
+          "reference": "assets/4c9589c2fa1ea0e880cddd5fdabbbdac151c16dba004e9686e06e9341c5e2cee.png"
+        }
+      ],
+      "canonical_chapter_id": "m1-st-15-applications-binomial-poisson",
+      "difficulty": null,
+      "pdf_page_end": 53,
+      "pdf_page_start": 53,
+      "printed_page_end": "213",
+      "printed_page_start": "213",
+      "publication_status": "candidate",
+      "question_id": "m1qd-ch07-000038",
+      "question_text_normalized": "Joy本地修訂版（非出版社或官方勘誤；原文另存）：\n除特別指明外，數值答案須用真確值或四位小數表示。\nUnless otherwise specified, numerical answers should be either exact or given to 4 decimal places.\n\nIn a salon，the probability for a female customer is twice that for a male customer．From past records，the probability for a female customer to spend at least $\\$ 1000$ is 0.7365 ， while the probability for a male customer to spend at least $\\$ 1000$ is 0．3285．\n（a）  Find the probability that a customer spends at least＄1000 in the salon．\n（1 mark）\n（b）  Given that a customer spends less than＄1000 in the salon，find the probability that the customer is a female．\n（2 marks）\n（c）  It is given that the number of customers in the salon per hour follows a Poisson distribution with a mean of 4．3．\n（i）  Find the probability that there are at least 2 customers in a certain hour in the salon．\n（ii）  Find the probability that there are exactly 3 customers in a certain hour in the salon and no one spends at least $\\$ 1000$ ．\n（iii）  Given that there are at most 2 customers and each spends at least $\\$ 1000$ in a certain hour in the salon，find the probability that there is exactly 1 female customer．\n（iv）  Someone has the following claim：\n＇The probability that no customers spend at least＄1000 in a certain hour in the salon is more than 0．075．＇\nIs the claim correct？Explain your answer．\n（10 marks）\n在某髮型屋，女顧客出現的概率為男顧客的兩倍。根據過往記錄，女顧客消費至少$\\$ 1000$ 的概率為 0.7365 ，而男顧客消費至少 $\\$ 1000$ 的概率為 0.3285 。\n（a）  求一顧客在該髮型屋消費至少 $\\$ 1000$ 的概率。\n（1 分）\n（b）  已知一顧客在該髮型屋消費少於 $\\$ 1000$ ，求該顧客是女性的概率。\n（2分）\n（c）  已知該髮型屋每小時的顧客人數依循一平均值為4．3的泊松分佈。\n（i）  求該髮型屋在某小時至少有2名顧客的概率。\n（ii）  求該髮型屋在某小時恰好有3名顧客且沒有人消費至少＄1000的概率。\n（iii）  已知該髮型屋在某小時至多有2名顧客且各人消費至少 $\\$ 1000$ ，求恰有1名女顧客的概率。\n（iv）  某人宣稱：\n「該髮型屋在某小時沒有顧客消費至少＄1000的概率超過0．075。」\n該宣稱是否正確？解釋你的答案。\n（10 分）\n\nJoy模型補充／勘誤：各顧客性別及消費金額按給定的相同聯合分佈獨立抽取，且與每小時顧客人數獨立。",
+      "question_text_raw": "除特別指明外，數值答案須用真確值或四位小數表示。\nUnless otherwise specified, numerical answers should be either exact or given to 4 decimal places.\n\nIn a salon，the probability for a female customer is twice that for a male customer．From past records，the probability for a female customer to spend at least $\\$ 1000$ is 0.7365 ， while the probability for a male customer to spend at least $\\$ 1000$ is 0．3285．\n（a）  Find the probability that a customer spends at least＄1000 in the salon．\n（1 mark）\n（b）  Given that a customer spends less than＄1000 in the salon，find the probability that the customer is a female．\n（2 marks）\n（c）  It is given that the number of customers in the salon per hour follows a Poisson distribution with a mean of 4．3．\n（i）  Find the probability that there are at least 2 customers in a certain hour in the salon．\n（ii）  Find the probability that there are exactly 3 customers in a certain hour in the salon and no one spends at least $\\$ 1000$ ．\n（iii）  Given that there are at most 2 customers and each spends at least $\\$ 1000$ in a certain hour in the salon，find the probability that there is exactly 1 female customer．\n（iv）  Someone has the following claim：\n＇The probability that no customers spend at least＄1000 in a certain hour in the salon is more than 0．075．＇\nIs the claim correct？Explain your answer．\n（10 marks）\n在某髮型屋，女顧客出現的概率為男顧客的兩倍。根據過往記錄，女顧客消費至少$\\$ 1000$ 的概率為 0.7365 ，而男顧客消費至少 $\\$ 1000$ 的概率為 0.3285 。\n（a）  求一顧客在該髮型屋消費至少 $\\$ 1000$ 的概率。\n（1 分）\n（b）  已知一顧客在該髮型屋消費少於 $\\$ 1000$ ，求該顧客是女性的概率。\n（2分）\n（c）  已知該髮型屋每小時的顧客人數依循一平均值為4．3的泊松分佈。\n（i）  求該髮型屋在某小時至少有2名顧客的概率。\n（ii）  求該髮型屋在某小時恰好有3名顧客且沒有人消費至少＄1000的概率。\n（iii）  已知該髮型屋在某小時至多有2名顧客且各人消費至少 $\\$ 1000$ ，求恰有1名女顧客的概率。\n（iv）  某人宣稱：\n「該髮型屋在某小時沒有顧客消費至少＄1000的概率超過0．75。」\n該宣稱是否正確？解釋你的答案。\n（10 分）",
+      "schema_version": "0.3.0",
+      "solution": null,
+      "source_chapter": "Chapter 7",
+      "source_id": "m1qd",
+      "source_part_id": "m1qd-ch07",
+      "source_question_number": "乙部應試特訓3 Q3",
+      "status": "reviewed",
+      "subquestion_labels": [
+        "(a)",
+        "(b)",
+        "(c)(i)",
+        "(c)(ii)",
+        "(c)(iii)",
+        "(c)(iv)"
+      ],
+      "tags": [
+        "exercise",
+        "joy_erratum"
+      ],
+      "teaching_question_text": "Joy本地修訂版（非出版社或官方勘誤；原文另存）：\n除特別指明外，數值答案須用真確值或四位小數表示。\nUnless otherwise specified, numerical answers should be either exact or given to 4 decimal places.\n\nIn a salon，the probability for a female customer is twice that for a male customer．From past records，the probability for a female customer to spend at least $\\$ 1000$ is 0.7365 ， while the probability for a male customer to spend at least $\\$ 1000$ is 0．3285．\n（a）  Find the probability that a customer spends at least＄1000 in the salon．\n（1 mark）\n（b）  Given that a customer spends less than＄1000 in the salon，find the probability that the customer is a female．\n（2 marks）\n（c）  It is given that the number of customers in the salon per hour follows a Poisson distribution with a mean of 4．3．\n（i）  Find the probability that there are at least 2 customers in a certain hour in the salon．\n（ii）  Find the probability that there are exactly 3 customers in a certain hour in the salon and no one spends at least $\\$ 1000$ ．\n（iii）  Given that there are at most 2 customers and each spends at least $\\$ 1000$ in a certain hour in the salon，find the probability that there is exactly 1 female customer．\n（iv）  Someone has the following claim：\n＇The probability that no customers spend at least＄1000 in a certain hour in the salon is more than 0．075．＇\nIs the claim correct？Explain your answer．\n（10 marks）\n在某髮型屋，女顧客出現的概率為男顧客的兩倍。根據過往記錄，女顧客消費至少$\\$ 1000$ 的概率為 0.7365 ，而男顧客消費至少 $\\$ 1000$ 的概率為 0.3285 。\n（a）  求一顧客在該髮型屋消費至少 $\\$ 1000$ 的概率。\n（1 分）\n（b）  已知一顧客在該髮型屋消費少於 $\\$ 1000$ ，求該顧客是女性的概率。\n（2分）\n（c）  已知該髮型屋每小時的顧客人數依循一平均值為4．3的泊松分佈。\n（i）  求該髮型屋在某小時至少有2名顧客的概率。\n（ii）  求該髮型屋在某小時恰好有3名顧客且沒有人消費至少＄1000的概率。\n（iii）  已知該髮型屋在某小時至多有2名顧客且各人消費至少 $\\$ 1000$ ，求恰有1名女顧客的概率。\n（iv）  某人宣稱：\n「該髮型屋在某小時沒有顧客消費至少＄1000的概率超過0．075。」\n該宣稱是否正確？解釋你的答案。\n（10 分）\n\nJoy模型補充／勘誤：各顧客性別及消費金額按給定的相同聯合分佈獨立抽取，且與每小時顧客人數獨立。",
+      "teaching_solution": {
+        "author": "Joy-confirmed-content-assembly-20261102",
+        "kind": "joy_corrected_solution",
+        "not_official": true,
+        "text": "(a) 花費≥1000概率h=(2/3).7365+(1/3).3285=.6005。(b) (2/3)(1−.7365)/(1−h)=62/141。(c)(i) N~Po(4.3)，P(N≥2)=1−e^(−4.3)(1+4.3)=.9281。(ii) e^(−4.3)4.3³/3!×(1−h)³=.0115。(iii) 設f=(2/3).7365=.491、m=(1/3).3285=.1095；條件至多2人包含0人。恰1女性且皆高消費概率P(N=1)f+P(N=2)2fm；除以P(N=0)+P(N=1)h+P(N=2)h²得.4490。(iv) 高消費人數Po(4.3h)，無人高消費概率e^(−4.3h)=.075611264>.075，按已確認的統一門檻0.075，聲稱成立。原中文0.75屬保留的原文，不是本Joy版條件。"
+      },
+      "topic_ids": []
+    },
+    {
+      "answer": null,
+      "assets": [
+        {
+          "asset_type": "other",
           "caption": "Source verification page for exercises 39; may contain answers or neighboring items. Not a question illustration; do not insert in a student worksheet.",
           "pdf_page": 54,
           "reference": "assets/3e73d779f14895161a3e182b8eaaee533d8f45319c9182ede627b671a2d616d2.png"
@@ -32091,6 +32269,51 @@
         "kind": "joy_corrected_solution",
         "not_official": true,
         "text": "(a) P(N=3)=(2/3)P(N=1)給λ²/6=2/3，λ=2。(b) p=P(N>2)=1−5e^(−2)=.323323584。(c)(i) 一批5環中超2瑕疵者至多1，a=(1−p)^5+5p(1−p)^4=.4808。(ii) 接納概率a+(1−a)(1−p)^5=.5545。(iii) 進階接納條件概率(1−a)(1−p)^5/[a+(1−a)(1−p)^5]=.1328。"
+      },
+      "topic_ids": []
+    },
+    {
+      "answer": null,
+      "assets": [
+        {
+          "asset_type": "other",
+          "caption": "Source verification page for exercises 41; may contain answers or neighboring items. Not a question illustration; do not insert in a student worksheet.",
+          "pdf_page": 57,
+          "reference": "assets/a9e4e31c91971c5fdb5ab6fcdc68af8bdcf7ea3721fdedf1eeb2583b153d3a1d.png"
+        }
+      ],
+      "canonical_chapter_id": "m1-st-15-applications-binomial-poisson",
+      "difficulty": null,
+      "pdf_page_end": 57,
+      "pdf_page_start": 57,
+      "printed_page_end": "217",
+      "printed_page_start": "217",
+      "publication_status": "candidate",
+      "question_id": "m1qd-ch07-000041",
+      "question_text_normalized": "Joy本地修訂版（非出版社或官方勘誤；原文另存）：\n除特別指明外，數值答案須用真確值或四位小數表示。\nUnless otherwise specified, numerical answers should be either exact or given to 4 decimal places.\n\nStudents in schools $A$ and $B$ had taken a mathematics test．The number of students in each school is the same and the test scores of the students are assumed to be normally distributed．It is given that the passing mark is 45.\nIn school $A, 99.7 \\%$ of students score more than 29 and $75.8 \\%$ of students score less than 42．8．In school $B$ ，the mean score is 42 and the standard deviation is 5.\n（a）  （i）Which school has less students passing the test？Explain your answer．\n（ii）  In the school with less students passing the test，students are selected at random one by one．What is the probability that the 5th randomly selected student is the 3rd one who passes the test？\n（8 marks）\n（b）  Students in both schools who have $k$ marks or less should attend a remedial program． Suppose that there are 500 students in each school．What should the greatest value of $k$ be so that the expected number of students joining the remedial program in each school is at most 51？ Give your answer in integral value．\n（4 marks）\n學校 $A$ 及學校 $B$ 的學生參加了一數學考試。兩間學校的學生人數相同，並假設學生的考試成績依循正態分佈。已知及格分數為45分。\n在學校 $A, 99.7 \\%$ 的學生分数在 29 分以上， $75.8 \\%$ 的學生分數在 42.8 分以下。學校 $B$ 的平均分為42分，標準差為5分。\n（a）  （i）哪所學校較少學生取得及格？解釋你的答案。\n（ii）  在較少學生取得及格的一所學校中，逐一隨機選出學生。所選出的第 5 位學生為第3位取得及格的學生的概率是多少？\n（8 分）\n（b）  兩所學校中，取得在 $k$ 分或以下的學生須參加補課。假設每所學校均有500位學生。為使每所學校參加補課的期望人數至多為51，$k$ 的最大值應為多少？答案以整數表示。\n（4 分）\n参考：2016Q09\n\n\nJoy模型說明：第(a)(ii)按獨立同分佈抽樣模型計算；第(b)限制期望人數，不保證每次實際人數上限。",
+      "question_text_raw": "除特別指明外，數值答案須用真確值或四位小數表示。\nUnless otherwise specified, numerical answers should be either exact or given to 4 decimal places.\n\nStudents in schools $A$ and $B$ had taken a mathematics test．The number of students in each school is the same and the test scores of the students are assumed to be normally distributed．It is given that the passing mark is 45.\nIn school $A, 99.7 \\%$ of students score more than 29 and $75.8 \\%$ of students score less than 42．8．In school $B$ ，the mean score is 42 and the standard deviation is 5.\n（a）  （i）Which school has less students passing the test？Explain your answer．\n（ii）  In the school with less students passing the test，students are selected at random one by one．What is the probability that the 5th randomly selected student is the 3rd one who passes the test？\n（8 marks）\n（b）  Students in both schools who have $k$ marks or less should attend a remedial program． Suppose that there are 500 students in each school．What should the greatest value of $k$ be so that at most 51 students in each school should join the remedial program？ Give your answer in integral value．\n（4 marks）\n學校 $A$ 及學校 $B$ 的學生參加了一數學考試。兩間學校的學生人數相同，並假設學生的考試成績依循正態分佈。已知及格分數為45分。\n在學校 $A, 99.7 \\%$ 的學生分数在 29 分以上， $75.8 \\%$ 的學生分數在 42.8 分以下。學校 $B$ 的平均分為42分，標準差為5分。\n（a）  （i）哪所學校較少學生取得及格？解釋你的答案。\n（ii）  在較少學生取得及格的一所學校中，逐一隨機選出學生。所選出的第 5 位學生為第3位取得及格的學生的概率是多少？\n（8 分）\n（b）  兩所學校中，取得在 $k$ 分或以下的學生須參加補課。假設每所學校均有500位學生。為使每所學校均有至多51位學生參加補課，$k$ 的最大值應為多少？答案以整數表示。\n（4 分）\n参考：2016Q09",
+      "schema_version": "0.3.0",
+      "solution": null,
+      "source_chapter": "Chapter 7",
+      "source_id": "m1qd",
+      "source_part_id": "m1qd-ch07",
+      "source_question_number": "乙部應試特訓3 Q6",
+      "status": "reviewed",
+      "subquestion_labels": [
+        "(a)(i)",
+        "(a)(ii)",
+        "(b)"
+      ],
+      "tags": [
+        "exercise",
+        "joy_erratum"
+      ],
+      "teaching_question_text": "Joy本地修訂版（非出版社或官方勘誤；原文另存）：\n除特別指明外，數值答案須用真確值或四位小數表示。\nUnless otherwise specified, numerical answers should be either exact or given to 4 decimal places.\n\nStudents in schools $A$ and $B$ had taken a mathematics test．The number of students in each school is the same and the test scores of the students are assumed to be normally distributed．It is given that the passing mark is 45.\nIn school $A, 99.7 \\%$ of students score more than 29 and $75.8 \\%$ of students score less than 42．8．In school $B$ ，the mean score is 42 and the standard deviation is 5.\n（a）  （i）Which school has less students passing the test？Explain your answer．\n（ii）  In the school with less students passing the test，students are selected at random one by one．What is the probability that the 5th randomly selected student is the 3rd one who passes the test？\n（8 marks）\n（b）  Students in both schools who have $k$ marks or less should attend a remedial program． Suppose that there are 500 students in each school．What should the greatest value of $k$ be so that the expected number of students joining the remedial program in each school is at most 51？ Give your answer in integral value．\n（4 marks）\n學校 $A$ 及學校 $B$ 的學生參加了一數學考試。兩間學校的學生人數相同，並假設學生的考試成績依循正態分佈。已知及格分數為45分。\n在學校 $A, 99.7 \\%$ 的學生分数在 29 分以上， $75.8 \\%$ 的學生分數在 42.8 分以下。學校 $B$ 的平均分為42分，標準差為5分。\n（a）  （i）哪所學校較少學生取得及格？解釋你的答案。\n（ii）  在較少學生取得及格的一所學校中，逐一隨機選出學生。所選出的第 5 位學生為第3位取得及格的學生的概率是多少？\n（8 分）\n（b）  兩所學校中，取得在 $k$ 分或以下的學生須參加補課。假設每所學校均有500位學生。為使每所學校參加補課的期望人數至多為51，$k$ 的最大值應為多少？答案以整數表示。\n（4 分）\n参考：2016Q09\n\n\nJoy模型說明：第(a)(ii)按獨立同分佈抽樣模型計算；第(b)限制期望人數，不保證每次實際人數上限。",
+      "teaching_solution": {
+        "author": "Joy-confirmed-content-assembly-20261102",
+        "kind": "joy_corrected_solution",
+        "not_official": true,
+        "text": "(a)(i) A：P(≥45)<P(≥42.8)=.242<B的P(Z≥.6)=.2743，故A較少。(ii) (29−μ)/σ=−2.75，(42.8−μ)/σ=.7；μ=40,σ=4，A及格率.1056。第5人為第3位及格概率C(4,2).1056³.8944²=.0057。(b) 原題不能由正態模型保證實際人數上限。已按用戶確認改為期望人數≤51：500Φ((k−40)/4)≤51及500Φ((k−42)/5)≤51，得k≤34.92及k≤35.65，最大整數34。"
       },
       "topic_ids": []
     },

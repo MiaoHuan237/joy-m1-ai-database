@@ -1,5 +1,5 @@
 {
-  "complete_questions": 391,
+  "complete_questions": 393,
   "default_publication_status": "formal",
   "files": [
     {
@@ -696,6 +696,11 @@
       "bytes": 353349,
       "path": "assets/4b97327861c72c8d1bcd8927338f792ea3c1a340ee3f91d7b5514f379f6470e2.png",
       "sha256": "4b97327861c72c8d1bcd8927338f792ea3c1a340ee3f91d7b5514f379f6470e2"
+    },
+    {
+      "bytes": 489723,
+      "path": "assets/4c9589c2fa1ea0e880cddd5fdabbbdac151c16dba004e9686e06e9341c5e2cee.png",
+      "sha256": "4c9589c2fa1ea0e880cddd5fdabbbdac151c16dba004e9686e06e9341c5e2cee"
     },
     {
       "bytes": 354042,
@@ -1628,6 +1633,11 @@
       "sha256": "a9555f209441a3e58ffaad7e5b6bddd324a02e50e28bd4966d317198362fa8be"
     },
     {
+      "bytes": 414361,
+      "path": "assets/a9e4e31c91971c5fdb5ab6fcdc68af8bdcf7ea3721fdedf1eeb2583b153d3a1d.png",
+      "sha256": "a9e4e31c91971c5fdb5ab6fcdc68af8bdcf7ea3721fdedf1eeb2583b153d3a1d"
+    },
+    {
       "bytes": 106879,
       "path": "assets/a9e7a8034e235e5269ba40f898dcf68efa52f61ccfe9c0134cd4c8463957de8f.png",
       "sha256": "a9e7a8034e235e5269ba40f898dcf68efa52f61ccfe9c0134cd4c8463957de8f"
@@ -2433,9 +2443,9 @@
       "sha256": "fe59d24af7281c743c52d4fb0ba84b513e42570fe23ec7dd5d572a2d39913470"
     },
     {
-      "bytes": 3177275,
+      "bytes": 3208851,
       "path": "questions.json",
-      "sha256": "c93fac185104e78da1a2092563da481316080e8d8e39286924bdda7572ae67fa"
+      "sha256": "692ed03c4f6ab072b30959b148156b20a3d61243d72f28da1eba29c7562e5bad"
     },
     {
       "bytes": 5644,
@@ -2449,6 +2459,6 @@
   "raw_pdfs_included": false,
   "source_page_images_may_contain_answers": true,
   "subject": "M1",
-  "subquestion_labels": 974,
-  "unpublished_candidate_questions": 256
+  "subquestion_labels": 983,
+  "unpublished_candidate_questions": 258
 }
