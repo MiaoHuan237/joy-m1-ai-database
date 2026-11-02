@@ -39,3 +39,5 @@
 - 2026-11-02用户实际回复564题提案SHA `1767b920cf717389faad4014ab92943dbcc90e3e9f59925fb8369888749feb48`，授权本次继任正式发布及既有M1私有GitHub同步。已生成release `c0536e46aee818a5da8c71157304bd640415d08670d9a2a735f4c03819434825`，旧393保持不变，新增2012–2025 M1 PP/MS 171题，正式共564。后续不同提案仍须独立准备与精确批准。
 
 - 2026-11-02用户新增模拟卷配对接入委托：仅处理本项目inbox内十组已核实的学校/年份题卷与MS，完整清单及SHA见data/staging/mock-papers-20261102/manifest.json。学校独立source m1mock-<school>、年份source-part chYYYY，原题号不改；相似题不得借用另一卷答案。HLMSS2023仅甲部，不称整卷齐全；olr文件以原封面识别为Carmel。沿用原PDF/答案/图片绑定、真实独立复核及候选/待审分区；新增候选不构成正式发布批准，本次不改既有564题正式版本。
+
+- 2026-11-02模拟卷11待审题勘误委托：用户要求逐题按理论正确答案复核入库，采用绑定原候选包和all-records SHA的Joy勘误补充包，保留原ID、raw原题、MS与资产。用户已选：DBS2021 Q11改灰松鼠四年净增加量；DBS2022 Q11改独立新模型并求最小k；Carmel2022 Q12改局部关系P=(5/2)exp(w²−1)，非负w且仅最大人口增长时刻附近适用。DBS2022 Q12在本次最小勘误委托内明确P车有向速度而非路程变化率。七题仅修正完整解答，题文不变。教学读取question_text_normalized及provenance.independent_solution，不把已知有错的原MS当Joy正确解答。本次不构成promotion批准。
