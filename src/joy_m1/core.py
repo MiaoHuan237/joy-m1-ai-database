@@ -30,6 +30,9 @@ SOURCE_SETS = (EXPECTED, DIFFERENTIATION_FILES, MATHKING_INTEGRATION_FILES, MATH
                MATHKING_PROBABILITY_FILES, MATHKING_DISCRETE_FILES, MATHKING_NORMAL_FILES, ESTIMATION_FILES, MATHKING_ESTIMATION_FILES, RANDOM_VARIABLE_FILES, MATHKING_DEFINITE_FILES)
 SOURCE_IDENTITIES = {files: ('m1qd', 'M1 Quick Drill') if files in (EXPECTED, DIFFERENTIATION_FILES, PROBABILITY_FILES, ESTIMATION_FILES, RANDOM_VARIABLE_FILES)
                      else ('m1mk', '數學王 M1') for files in SOURCE_SETS}
+PAST_PAPER_YEARS = {(f'{year}_M1.pdf', f'M1_{year}ms.pdf'): year for year in range(2012, 2026)}
+SOURCE_SETS += tuple(PAST_PAPER_YEARS)
+SOURCE_IDENTITIES.update({files: ('m1pp', 'HKDSE Mathematics M1 Past Papers') for files in PAST_PAPER_YEARS})
 FILE_ROLES = {name: ('questions' if i == 0 else 'source_answers') for files in SOURCE_SETS for i, name in enumerate(files)}
 CHECKS = ('mapping', 'boundaries', 'subquestions', 'math', 'assets', 'answers', 'printed_pages', 'reading_order')
 
@@ -181,6 +184,7 @@ class Store:
             if expected not in SOURCE_SETS:
                 raise SafetyError('Unknown authorized module source set')
             source_id, source_title = SOURCE_IDENTITIES[expected]
+            exam_year = PAST_PAPER_YEARS.get(expected)
             sources={sha:e for sha,e in all_sources.items() if e['file_name'] in expected}
             schema=self.json('config/question.schema.json')
             validator=Draft202012Validator(schema)
@@ -191,12 +195,14 @@ class Store:
                 'required':['source_id','subject','source_title','source_type','edition','publisher','publication_year','language','notes'],
                 'properties': {
                     'source_id':{'const':source_id}, 'subject':{'const':'M1'},
-                    'source_title':{'const':source_title}, 'source_type':{'const':'textbook'},
+                    'source_title':{'const':source_title}, 'source_type':{'const':'exam_paper' if exam_year else 'textbook'},
                     'edition':{'type':['string','null']}, 'publisher':{'type':['string','null']},
                     'publication_year':{'type':['integer','null'],'minimum':1000,'maximum':9999},
                     'language':{'type':'string','minLength':1}, 'notes':{'type':['string','null']}}}
             if batch.get('subject') != 'M1' or not Draft202012Validator(source_schema).is_valid(source):
                 issue('E002','Incomplete or invalid M1 logical source registration')
+            if exam_year and (source.get('publication_year') != exam_year or part.get('part_order') != exam_year):
+                issue('E014','Exam year must match the exact annual PP/MS source pair')
             if any(source.get(k) is None for k in ('edition','publisher','publication_year','notes')):
                 issue('W001','Source metadata is incomplete',severity='WARNING')
             if not isinstance(part.get('source_chapter'),str) or not part['source_chapter'].strip():
@@ -291,6 +297,15 @@ class Store:
                     ref=asset['reference']
                     if not ref.startswith('data/raw/'): issue('E009','Assets must be project raw files',qid)
                     if digest(self.read(ref)) != binding['sha256']: issue('E009','Asset bytes changed',qid)
+                for asset in prov.get('supplementary_assets', []):
+                    # Tables supplied elsewhere in the same exam are not stem pages.
+                    ref = asset['reference']
+                    if (asset['source_sha256'] != source_hash
+                        or type(asset.get('pdf_page')) is not int
+                        or not 1 <= asset['pdf_page'] <= part['page_count']
+                        or not ref.startswith('data/raw/')
+                        or digest(self.read(ref)) != asset['sha256']):
+                        issue('E009','Supplementary source table binding invalid',qid)
                 for answer in prov['answers']:
                     entry=sources.get(answer.get('sha256'))
                     if answer.get('kind') not in ('source_final_answer','source_partial_solution','source_full_solution') or not isinstance(answer.get('text'),str) or not answer['text'].strip():

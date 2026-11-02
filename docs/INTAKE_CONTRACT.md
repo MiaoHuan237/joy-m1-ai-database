@@ -64,3 +64,12 @@ schema和taxonomy以及原两章scope均不改动，新来源映射由精确文�
 scope.supplement_of绑定原候选package及全章all-records的项目内路径和SHA；只接受原包held_question_ids中的ID，不能改已接收题。previously_accepted_question_ids必须等于原包真实记录，并与本批candidate及仍held三组互斥穷尽原全章ID。原包不得也是补充包，不创建递归修订链。每次候选查询都重验这些证据；这些已绑定staging文件不可再改写，恢复包必须包含它们。
 
 勘误仅可改变status、tags及question_text_normalized；其他题目字段、来源answers和原provenance保持不变。erratum记录原record/provenance的SHA、问题、修正依据/摘要及not_publisher_erratum=true。保留的held_reason是历史问题说明，当前是否已解决以补充包及erratum为准，不能机械累加旧scope的历史待审数。每批新内容必须重新由真实独立复核者绑定batch/scope SHA；原review不自动批准勘误。发布仍须独立明确批准，本轮仅候选。
+
+
+## Annual M1 past papers (2012–2025)
+
+The independently registered source `m1pp` uses `exam_paper`, exact annual pairs `{year}_M1.pdf` / `M1_{year}ms.pdf`, and publication_year equal to the actual source year. `m1pp-chYYYY` retains the schema-compatible source-part syntax; YYYY denotes the examination year, not a curriculum chapter. Each full printed question receives one six-digit local ID. Language duplicates, answer space, formula tables and examiner comments are not additional questions. Existing QD/MK identities remain unchanged.
+
+The scope binds the annual PDF hashes, complete question boundaries and exact candidate/held partition. The eight independent review checks and exact batch/scope byte hashes remain mandatory. Source answers may be typed excerpts (`source_partial_solution`) with full original MS page images; their marking annotations are source evidence, not Joy-created marking. Unknown printed page numbers remain null.
+
+`provenance.supplementary_assets` may attach an original reference table outside the question stem range. Each entry must carry `reference`, `sha256`, `source_sha256` and `pdf_page`; the validator checks raw file bytes, same question-PDF identity and actual document page range on acceptance and every query. This does not broaden the question stem boundary or imply a new question. No PP promotion is authorized by candidate intake.
