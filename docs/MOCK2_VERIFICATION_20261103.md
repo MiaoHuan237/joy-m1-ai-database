@@ -1,5 +1,7 @@
 # 模拟卷2配对接入核验（2026-11-03）
 
+后续更新：本报告记载的24道待审已全部经Joy勘误、独立复核后进入候选；当前本批待审0。以下保留接入时的历史状态，最新结果见[勘误核验报告](MOCK2_ERRATA_VERIFICATION_20261103.md)。
+
 ## 范围与处理
 
 唯一项目根 `/Users/miaohuanjoy/Desktop/joy-m1-ai-database`；独立Git main。原PDF按原字节保存，未修改M2。本次只接收候选，不执行promotion，也不修改GitHub快照。
