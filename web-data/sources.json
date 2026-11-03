@@ -454,5 +454,233 @@
     "page_count": 19,
     "role": "source_answers",
     "sha256": "61bb89a30fbfab90159b8125e22f74b55d47e918022c209b9112a0dc1f129ef4"
+  },
+  {
+    "file_name": "模拟卷2/Canossa_M1_question paper.pdf",
+    "page_count": 21,
+    "role": "questions",
+    "sha256": "326cdb945afa652f6b3d9a17ca28cb42e56fd58f9551689ebd7ef7015015b222"
+  },
+  {
+    "file_name": "模拟卷2/Canossa_M1_marking.pdf",
+    "page_count": 15,
+    "role": "source_answers",
+    "sha256": "6167cff369e5ebc200bd2558956a58873c5afa7125f3ee576b8a08bbd6da0819"
+  },
+  {
+    "file_name": "模拟卷2/2122F6M1SectionAQAB.pdf",
+    "page_count": 12,
+    "role": "questions",
+    "sha256": "49aa38f014ec87d619e92359a5d248a763b99c202066e3e2ed03702c4c610935"
+  },
+  {
+    "file_name": "模拟卷2/2122F6M1SectionAMS.pdf",
+    "page_count": 9,
+    "role": "source_answers",
+    "sha256": "6f08b4b57540aab25a6a2dc1a5cdf346d042079573fabd0c2a54230b8e9fb0d7"
+  },
+  {
+    "file_name": "模拟卷2/2122F6M1SectionBQAB.pdf",
+    "page_count": 11,
+    "role": "questions",
+    "sha256": "9aa3ac0a1217bd417480743d5052205e9760b3ec80bc968f24a938fea94ab655"
+  },
+  {
+    "file_name": "模拟卷2/2122F6M1SectionBMS.pdf",
+    "page_count": 6,
+    "role": "source_answers",
+    "sha256": "2c1bf48f8b94c09ba42895b8f2e5ca32c4157b1f37ba053e59b83c36eb993d62"
+  },
+  {
+    "file_name": "模拟卷2/12_2016-17_HYE_S6_Math_M1_Q.pdf",
+    "page_count": 22,
+    "role": "questions",
+    "sha256": "6dad653a0c06c0480c4a768ae93af94581629697f6546ed72b27c35d3863cf12"
+  },
+  {
+    "file_name": "模拟卷2/12_2016-17_HYE_S6_Math_M1_Ans.pdf",
+    "page_count": 8,
+    "role": "source_answers",
+    "sha256": "2f6f244a1f48b9361cdf0dfe79a0a7b429179c93ee86527850580e627749bb97"
+  },
+  {
+    "file_name": "模拟卷2/F6M(1)1617ME_AB.pdf",
+    "page_count": 28,
+    "role": "questions",
+    "sha256": "c434162b85cf4b2a25bf555472aebccdaccf72ab4ba6d8748476d0e6a5d189b2"
+  },
+  {
+    "file_name": "模拟卷2/F6M(1)1617ME_MS.pdf",
+    "page_count": 14,
+    "role": "source_answers",
+    "sha256": "66f3e8c4a73185fa1e831f162aecde07f4d49126b516a3cab916daee5a8339af"
+  },
+  {
+    "file_name": "模拟卷2/F6M(1)1718ME_AB.pdf",
+    "page_count": 24,
+    "role": "questions",
+    "sha256": "7b27ed50390dbd1a07f584e86b181e5c87b5a6f6e774f19159f5bbd4cf0b6adc"
+  },
+  {
+    "file_name": "模拟卷2/F6M(1)1718ME_MS.pdf",
+    "page_count": 11,
+    "role": "source_answers",
+    "sha256": "7563d9c068418423d2bb969ca2b9d21712a43b21df86dfae77d059bddad6673c"
+  },
+  {
+    "file_name": "模拟卷2/1819s6m1mock.pdf",
+    "page_count": 20,
+    "role": "questions",
+    "sha256": "5a450a5a80876afa5751dbf4ec0c9f082fd6e5f77805152a89ad2085131b6275"
+  },
+  {
+    "file_name": "模拟卷2/1819s6m1mocksol.pdf",
+    "page_count": 10,
+    "role": "source_answers",
+    "sha256": "96e0db9e04632406fcd15a4f729a08dbd103e521c4d3f8de0fb8c141c4f8c563"
+  },
+  {
+    "file_name": "模拟卷2/S6 M1 mock 19-20.pdf",
+    "page_count": 19,
+    "role": "questions",
+    "sha256": "1d29194e084bc874c677625cc2b1f263a93911a834775a5383a84fef5674080b"
+  },
+  {
+    "file_name": "模拟卷2/S6 M1 Mock 19-20 soln.pdf",
+    "page_count": 19,
+    "role": "source_answers",
+    "sha256": "6cbd3775fb6204694b9db5939483b3512fe1f3943a6b545dc6254be39a6409dc"
+  },
+  {
+    "file_name": "模拟卷2/1920 S6 M1 Mock Exam 2.pdf",
+    "page_count": 28,
+    "role": "questions",
+    "sha256": "17aa362c41f4ac0182d98f54912218979c70374a5610736888757e63c92fc09f"
+  },
+  {
+    "file_name": "模拟卷2/1920 S6 M1 Mock Exam 2 Marking.pdf",
+    "page_count": 11,
+    "role": "source_answers",
+    "sha256": "bae7bec86a476a04eac4ef202120b9f74142a58d32fd13df4d5a512bcf925a28"
+  },
+  {
+    "file_name": "模拟卷2/Mock_EC_M1_Question Paper.pdf",
+    "page_count": 24,
+    "role": "questions",
+    "sha256": "e033c5b73356f3e7025ff27f18c12c810d282752a77bc69f718d9067cd3b7b5a"
+  },
+  {
+    "file_name": "模拟卷2/Mock_EC_M1_Answer.pdf",
+    "page_count": 12,
+    "role": "source_answers",
+    "sha256": "c1962fb72afda148c2afbfd016d9c2604c5693a90b9f3b28bc3c28cc6d385b35"
+  },
+  {
+    "file_name": "模拟卷2/Mock_SMS_M1_Question Paper.pdf",
+    "page_count": 24,
+    "role": "questions",
+    "sha256": "b709ccca05582887cafac80c70327a645ac5547ebf717dd75ddae82881972806"
+  },
+  {
+    "file_name": "模拟卷2/Mock_SMS_M1_Answer.pdf",
+    "page_count": 11,
+    "role": "source_answers",
+    "sha256": "7d31fab13d340d1db5e050215415d43a1acf4b38bb95fb83aa3b75136134486f"
+  },
+  {
+    "file_name": "模拟卷2/_root_sy-pastpaper_bin_files_2019_F6_M1_MOCK_PAPER1_QUESTION_PAPER (1).pdf",
+    "page_count": 20,
+    "role": "questions",
+    "sha256": "f766268f43c4978e273d5837739e5a5d2c944b9bd2baa560bc53f9c227afff86"
+  },
+  {
+    "file_name": "模拟卷2/_root_sy-pastpaper_bin_files_2019_F6_M1_MOCK_PAPER1_ANSWER_KEY (1).pdf",
+    "page_count": 8,
+    "role": "source_answers",
+    "sha256": "cbe8a68608cdf0ae480503d57ac5abc29bf144487d154d404edbf89ee4ee2b45"
+  },
+  {
+    "file_name": "模拟卷2/M1 模拟卷2122.pdf",
+    "page_count": 24,
+    "role": "questions",
+    "sha256": "f71c657377aa5088fdcdb64d7271f7da2971b6df37094296d36502d796c4971c"
+  },
+  {
+    "file_name": "模拟卷2/M1模拟卷2122MS.pdf",
+    "page_count": 18,
+    "role": "source_answers",
+    "sha256": "1f1feaea7a93abbeec3c318ccd6f0bf5a5634e7bcf5e9bd587c3253109d674f6"
+  },
+  {
+    "file_name": "模拟卷2/M1 set1.pdf",
+    "page_count": 20,
+    "role": "questions",
+    "sha256": "9d473e10cf20bc23261f2dee8c8fc31ed14eca4abec4d13b5d835e7d2b071740"
+  },
+  {
+    "file_name": "模拟卷2/M1模拟卷1解析.pdf",
+    "page_count": 6,
+    "role": "source_answers",
+    "sha256": "fce8447f33d7f0891a12bee230b937a7134f9853327d19340a127ab93b6232b4"
+  },
+  {
+    "file_name": "模拟卷2/M1 set2.pdf",
+    "page_count": 20,
+    "role": "questions",
+    "sha256": "c2179ec88f69a218ee89a2aa478376b1cd7935f14c9be474a9ef372a3faa96bd"
+  },
+  {
+    "file_name": "模拟卷2/M1模拟卷2解析.pdf",
+    "page_count": 7,
+    "role": "source_answers",
+    "sha256": "1863efddfbe35ea9211d9b88aebbbbf05109c0443341fc28882bcf12d3eb1b44"
+  },
+  {
+    "file_name": "模拟卷2/M1 set3.pdf",
+    "page_count": 20,
+    "role": "questions",
+    "sha256": "2081663854231efc1f23fb81a7a897c411dd65f77762da8490e02b93dca25b71"
+  },
+  {
+    "file_name": "模拟卷2/M1模拟卷3解析.pdf",
+    "page_count": 7,
+    "role": "source_answers",
+    "sha256": "541290cc2569256691b873149bdee5f5a572b889aef114878aec1cc4bdbdd1b3"
+  },
+  {
+    "file_name": "模拟卷2/M1 set4.pdf",
+    "page_count": 20,
+    "role": "questions",
+    "sha256": "3a89afccaa622133959ec6a67daff4ae7d89f7a1263527e55070816a4dd9ebae"
+  },
+  {
+    "file_name": "模拟卷2/M1模拟卷4解析.pdf",
+    "page_count": 7,
+    "role": "source_answers",
+    "sha256": "f13d5050970609e71edfad40d597300fc141d84e516c12d61e3578ad939429dd"
+  },
+  {
+    "file_name": "模拟卷2/M1 set5.pdf",
+    "page_count": 20,
+    "role": "questions",
+    "sha256": "ad3bfd666c9b85c0eb4aa8a7bc689659142be9c50fe4316fff8221d06a1d804d"
+  },
+  {
+    "file_name": "模拟卷2/M1模拟卷5解析.pdf",
+    "page_count": 6,
+    "role": "source_answers",
+    "sha256": "7a4c30dfdef20ac8c00265f38c5eb0fc406fb54cb0f80298e4af26f444a06204"
+  },
+  {
+    "file_name": "模拟卷2/M1 set6.pdf",
+    "page_count": 20,
+    "role": "questions",
+    "sha256": "eb24a6c3341b71149d95de4b7df694ca03b73746e47c7acde9d120770b760362"
+  },
+  {
+    "file_name": "模拟卷2/M1模拟卷6解析.pdf",
+    "page_count": 7,
+    "role": "source_answers",
+    "sha256": "2697f33f8c906823c1c4bf4da9d4a18e8ff09b4a3d0677721f9fcc6b236fbaf0"
   }
 ]
