@@ -45,9 +45,39 @@ MOCK_PAPERS = {
     ('hlmss_2223_maths m1 section A  - Jeff Yau.pdf', 'hlmss_2223_maths m1 section A answer - Jeff Yau.pdf'): ('m1mock-hlmss', 'M1 School Mock Papers (HLMSS)', 2023),
     ('olr_2122_M1_Paper1_Q - ng kenneth.pdf', 'olr_2122_M1_Paper1_A - ng kenneth.pdf'): ('m1mock-carmel', 'M1 School Mock Papers (CARMEL)', 2022),
     ('spc_1819_M1 - Nicole Lam.pdf', 'spc_1819_M1_marking - Nicole Lam.pdf'): ('m1mock-spc', 'M1 School Mock Papers (SPC)', 2019),
+    ('模拟卷2/Canossa_M1_question paper.pdf', '模拟卷2/Canossa_M1_marking.pdf'): ('m1mock-canossa', 'M1 School Mock Papers (Canossa College)', 2022),
+    ('模拟卷2/2122F6M1SectionAQAB.pdf', '模拟卷2/2122F6M1SectionAMS.pdf'): ('m1mock-spc', 'M1 School Mock Papers (SPC)', 2022),
+    ('模拟卷2/2122F6M1SectionBQAB.pdf', '模拟卷2/2122F6M1SectionBMS.pdf'): ('m1mock-spc', 'M1 School Mock Papers (SPC)', 2022),
+    ('模拟卷2/12_2016-17_HYE_S6_Math_M1_Q.pdf', '模拟卷2/12_2016-17_HYE_S6_Math_M1_Ans.pdf'): ('m1mock-qc', 'M1 Mock Papers (Queen’s College)', 2017),
+    ('模拟卷2/F6M(1)1617ME_AB.pdf', '模拟卷2/F6M(1)1617ME_MS.pdf'): ('m1mock-waying', 'M1 Mock Papers (Wa Ying College)', 2017),
+    ('模拟卷2/F6M(1)1718ME_AB.pdf', '模拟卷2/F6M(1)1718ME_MS.pdf'): ('m1mock-waying', 'M1 Mock Papers (Wa Ying College)', 2018),
+    ('模拟卷2/1819s6m1mock.pdf', '模拟卷2/1819s6m1mocksol.pdf'): ('m1mock-shcc', 'M1 Mock Papers (Sacred Heart Canossian College)', 2019),
+    ('模拟卷2/S6 M1 mock 19-20.pdf', '模拟卷2/S6 M1 Mock 19-20 soln.pdf'): ('m1mock-shcc', 'M1 Mock Papers (Sacred Heart Canossian College)', 2020),
+    ('模拟卷2/1920 S6 M1 Mock Exam 2.pdf', '模拟卷2/1920 S6 M1 Mock Exam 2 Marking.pdf'): ('m1mock-siuming', 'M1 Mock Papers (Siu Ming Catholic Secondary School)', 2020),
+    ('模拟卷2/Mock_EC_M1_Question Paper.pdf', '模拟卷2/Mock_EC_M1_Answer.pdf'): ('m1mock-evangel', 'M1 Mock Papers (Evangel College)', 2020),
+    ('模拟卷2/Mock_SMS_M1_Question Paper.pdf', '模拟卷2/Mock_SMS_M1_Answer.pdf'): ('m1mock-sms-unidentified', 'M1 Mock Papers (Unidentified school; SMS filename)', 2020),
+    ('模拟卷2/_root_sy-pastpaper_bin_files_2019_F6_M1_MOCK_PAPER1_QUESTION_PAPER (1).pdf', '模拟卷2/_root_sy-pastpaper_bin_files_2019_F6_M1_MOCK_PAPER1_ANSWER_KEY (1).pdf'): ('m1mock-singyin', 'M1 Mock Papers (Sing Yin Secondary School)', 2020),
+    ('模拟卷2/M1 模拟卷2122.pdf', '模拟卷2/M1模拟卷2122MS.pdf'): ('m1mock-unidentified-feb15', 'M1 Mock Papers (Unidentified school; 15 February 2022)', 2022),
+    ('模拟卷2/M1 set1.pdf', '模拟卷2/M1模拟卷1解析.pdf'): ('m1mock-panlloyds', 'Pan Lloyds M1 Mock Papers', 2012),
+    ('模拟卷2/M1 set2.pdf', '模拟卷2/M1模拟卷2解析.pdf'): ('m1mock-panlloyds', 'Pan Lloyds M1 Mock Papers', 2012),
+    ('模拟卷2/M1 set3.pdf', '模拟卷2/M1模拟卷3解析.pdf'): ('m1mock-panlloyds', 'Pan Lloyds M1 Mock Papers', 2012),
+    ('模拟卷2/M1 set4.pdf', '模拟卷2/M1模拟卷4解析.pdf'): ('m1mock-panlloyds', 'Pan Lloyds M1 Mock Papers', 2012),
+    ('模拟卷2/M1 set5.pdf', '模拟卷2/M1模拟卷5解析.pdf'): ('m1mock-panlloyds', 'Pan Lloyds M1 Mock Papers', 2012),
+    ('模拟卷2/M1 set6.pdf', '模拟卷2/M1模拟卷6解析.pdf'): ('m1mock-panlloyds', 'Pan Lloyds M1 Mock Papers', 2012),
 }
 SOURCE_SETS += tuple(MOCK_PAPERS)
 SOURCE_IDENTITIES.update({files: metadata[:2] for files, metadata in MOCK_PAPERS.items()})
+# Exact split-paper boundaries. Order encodes year/section; native numbers stay unchanged.
+MOCK_PARTS = {
+    ('模拟卷2/2122F6M1SectionAQAB.pdf', '模拟卷2/2122F6M1SectionAMS.pdf'): (202201, 1),
+    ('模拟卷2/2122F6M1SectionBQAB.pdf', '模拟卷2/2122F6M1SectionBMS.pdf'): (202202, 9),
+    ('模拟卷2/M1 set1.pdf', '模拟卷2/M1模拟卷1解析.pdf'): (1, 1),
+    ('模拟卷2/M1 set2.pdf', '模拟卷2/M1模拟卷2解析.pdf'): (2, 1),
+    ('模拟卷2/M1 set3.pdf', '模拟卷2/M1模拟卷3解析.pdf'): (3, 1),
+    ('模拟卷2/M1 set4.pdf', '模拟卷2/M1模拟卷4解析.pdf'): (4, 1),
+    ('模拟卷2/M1 set5.pdf', '模拟卷2/M1模拟卷5解析.pdf'): (5, 1),
+    ('模拟卷2/M1 set6.pdf', '模拟卷2/M1模拟卷6解析.pdf'): (6, 1),
+}
 FILE_ROLES = {name: ('questions' if i == 0 else 'source_answers') for files in SOURCE_SETS for i, name in enumerate(files)}
 CHECKS = ('mapping', 'boundaries', 'subquestions', 'math', 'assets', 'answers', 'printed_pages', 'reading_order')
 
@@ -133,7 +163,9 @@ class Store:
 
     def register(self, filename):
         p = self.path(filename)
-        if p.parent != self.root / 'data/inbox' or p.name not in FILE_ROLES:
+        inbox = self.root / 'data/inbox'
+        name = p.relative_to(inbox).as_posix() if p.is_relative_to(inbox) else None
+        if name not in FILE_ROLES:
             raise SafetyError('Only explicitly authorized module files in data/inbox may be registered')
         data = self.read(p)
         if not data.startswith(b'%PDF-'):
@@ -146,13 +178,13 @@ class Store:
             raise SafetyError('Unreadable PDF: ' + str(exc)) from exc
         if pages < 1: raise SafetyError('Empty PDF')
         sha = digest(data)
-        entry = {'file_name':p.name, 'origin_path':str(p), 'sha256':sha,
+        entry = {'file_name':name, 'origin_path':str(p), 'sha256':sha,
                  'raw_path':f'data/raw/{sha}.pdf', 'page_count':pages,
-                 'role':FILE_ROLES[p.name]}
+                 'role':FILE_ROLES[name]}
         with self.lock():
             registry = self.registry()
             for previous in registry:
-                if previous['file_name'] == p.name:
+                if previous['file_name'] == name:
                     if previous['sha256'] != sha:
                         raise SafetyError('Changed source identity; preserve old registration and review')
                     if digest(self.read(previous['raw_path'])) != sha:
@@ -202,6 +234,7 @@ class Store:
             exam_year = PAST_PAPER_YEARS.get(expected)
             if expected in MOCK_PAPERS:
                 exam_year = MOCK_PAPERS[expected][2]
+            part_order, first_number = MOCK_PARTS.get(expected, (exam_year, 1))
             sources={sha:e for sha,e in all_sources.items() if e['file_name'] in expected}
             schema=self.json('config/question.schema.json')
             validator=Draft202012Validator(schema)
@@ -218,7 +251,7 @@ class Store:
                     'language':{'type':'string','minLength':1}, 'notes':{'type':['string','null']}}}
             if batch.get('subject') != 'M1' or not Draft202012Validator(source_schema).is_valid(source):
                 issue('E002','Incomplete or invalid M1 logical source registration')
-            if exam_year and (source.get('publication_year') != exam_year or part.get('part_order') != exam_year):
+            if exam_year and (source.get('publication_year') != exam_year or part.get('part_order') != part_order):
                 issue('E014','Exam year must match the exact authorized question/MS source pair')
             if any(source.get(k) is None for k in ('edition','publisher','publication_year','notes')):
                 issue('W001','Source metadata is incomplete',severity='WARNING')
@@ -247,7 +280,7 @@ class Store:
                 issue('E014','Part identity/order mismatch')
             full_ids=scope.get('question_ids',[])
             candidate_ids=scope.get('candidate_question_ids',full_ids)
-            if not isinstance(full_ids,list) or not full_ids or full_ids != [f"{part['source_part_id']}-{n:06d}" for n in range(1,len(full_ids)+1)]:
+            if not isinstance(full_ids,list) or not full_ids or full_ids != [f"{part['source_part_id']}-{n:06d}" for n in range(first_number,first_number+len(full_ids))]:
                 issue('R_SCOPE','Full chapter identity sequence is incomplete',severity='REVIEW')
             original_records = original_provenance = None
             previous = scope.get('previously_accepted_question_ids', [])
